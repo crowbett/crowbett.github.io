@@ -132,3 +132,11 @@
 }
 .case-body table.timeline td:first-child { white-space: nowrap; font: 400 var(--t-meta)/1.9 var(--mono); color: var(--text-2); }
 .case .sheet-in > *, .case-body > * { min-width: 0; }
+/* Screen mock-ups in a figure keep their own colours in both themes: a dark
+   wall is dark whatever the page around it. */
+.case-fig .f-tv { fill: #16140f; }
+.case-fig .f-tv-umber { fill: #2b231d; }
+.case-fig .f-tv-light { fill: #f3f1ec; }
+.case-fig .f-tv-mark { fill: #9b968c; }
+.case-fig .s-tv-line { stroke: #6f6a61; fill: none; }
+.case-fig .s-tv-edge { stroke: #3a3630; }
