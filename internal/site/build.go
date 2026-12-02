@@ -50,7 +50,10 @@ type pageData struct {
 	Projects  []Project
 	Project   *Project
 	Cases     []Case // every case study, by order
-	Case      *Case  // a case page: its case
+	Case      *Case  // a case page: its case; a chapter page: its hub
+	Chapter   *Chapter
+	ChPrev    *chapterLink // a chapter page: the page before (the hub for chapter 1)
+	ChNext    *chapterLink // a chapter page: the page after (none after the last)
 	Year      int
 	LiveCount int
 	Groups    []groupView
@@ -72,6 +75,11 @@ const WallCap = 4
 type pagerLink struct {
 	Rel, Label string
 	P          *Project
+}
+
+// chapterLink is one previous / next card at the foot of a chapter page.
+type chapterLink struct {
+	Rel, Label, URL, Title string
 }
 
 type groupView struct {
@@ -282,6 +290,9 @@ func Build(cfg Config) error {
 		if err := render("case", "/cases/"+c.Slug+"/", c.Title, nil, c); err != nil {
 			return err
 		}
+		if err := renderChapters(cfg, tmpl, base, c); err != nil {
+			return err
+		}
 	}
 	if err := render("numbers", "/numbers/", "Numbers", nil); err != nil {
 		return err
@@ -467,6 +478,33 @@ func demoSizes(src fs.FS) (map[string]demoSize, error) {
 	return sizes, nil
 }
 
+// renderChapters writes each chapter of c at /cases/<case>/<chapter>/, with
+// the hub before chapter 1 and the next chapter after each.
+func renderChapters(cfg Config, tmpl *template.Template, base pageData, c *Case) error {
+	for i := range c.Chapters {
+		ch := &c.Chapters[i]
+		d := base
+		d.Title, d.Path, d.Case, d.Chapter = ch.Title, ch.URL(), c, ch
+		d.Canonical = cfg.Owner.URL + d.Path
+		d.ChPrev = &chapterLink{Rel: "prev", Label: "Overview", URL: "/cases/" + c.Slug + "/", Title: c.Title}
+		if p := c.Chapter(ch.N - 1); p != nil {
+			d.ChPrev = &chapterLink{Rel: "prev", Label: fmt.Sprintf("Chapter %d", p.N), URL: p.URL(), Title: p.Title}
+		}
+		if n := c.Chapter(ch.N + 1); n != nil {
+			d.ChNext = &chapterLink{Rel: "next", Label: fmt.Sprintf("Chapter %d", n.N), URL: n.URL(), Title: n.Title}
+		}
+		var b bytes.Buffer
+		if err := tmpl.ExecuteTemplate(&b, "chapter", d); err != nil {
+			return fmt.Errorf("render %s: %w", d.Path, err)
+		}
+		file := filepath.Join(cfg.Out, filepath.FromSlash(strings.TrimPrefix(d.Path, "/")), "index.html")
+		if err := writeFile(file, b.Bytes()); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
 func writeSitemap(cfg Config, projects []Project, cases []Case, wall bool) error {
 	var b strings.Builder
 	b.WriteString(`<?xml version="1.0" encoding="UTF-8"?>` + "\n" + `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">` + "\n")
@@ -482,6 +520,9 @@ func writeSitemap(cfg Config, projects []Project, cases []Case, wall bool) error
 	}
 	for _, c := range cases {
 		urls = append(urls, "/cases/"+c.Slug+"/")
+		for _, ch := range c.Chapters {
+			urls = append(urls, ch.URL())
+		}
 	}
 	for _, u := range urls {
 		fmt.Fprintf(&b, "  <url><loc>%s%s</loc></url>\n", cfg.Owner.URL, u)

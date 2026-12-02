@@ -27,6 +27,9 @@ func CheckCases(cases []Case) error {
 }
 
 func checkCase(c Case) []string {
+	if c.Hub() {
+		return append(checkLong(c.md, c.src, c.figure), checkChapters(c)...)
+	}
 	var bad []string
 	heads := h2s(c.md)
 	var seen []string
@@ -43,9 +46,20 @@ func checkCase(c Case) []string {
 	if want := slices.DeleteFunc(slices.Clone(CaseSections), func(s string) bool { return !slices.Contains(seen, s) }); !slices.Equal(seen, want) {
 		bad = append(bad, fmt.Sprintf("sections out of order: found %s, want %s", strings.Join(seen, " > "), strings.Join(want, " > ")))
 	}
-	body, sources := c.md, ""
+	bad = append(bad, checkCitations(c.md, heads)...)
+	if u := Unpublishable(c.src); u != "" {
+		bad = append(bad, u)
+	}
+	return bad
+}
+
+// checkCitations matches every [n] in the body to Sources item n and every
+// item to a citation; items must run 1, 2, 3.
+func checkCitations(md string, heads []heading) []string {
+	var bad []string
+	body, sources := md, ""
 	if i := slices.IndexFunc(heads, func(h heading) bool { return h.name == "Sources" }); i >= 0 {
-		body, sources = c.md[:heads[i].at], c.md[heads[i].at:]
+		body, sources = md[:heads[i].at], md[heads[i].at:]
 	}
 	items := map[int]bool{}
 	var order []int
@@ -77,9 +91,6 @@ func checkCase(c Case) []string {
 		if !cited[n] {
 			bad = append(bad, fmt.Sprintf("Sources item %d is never cited", n))
 		}
-	}
-	if u := Unpublishable(c.src); u != "" {
-		bad = append(bad, u)
 	}
 	return bad
 }

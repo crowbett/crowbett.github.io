@@ -6,17 +6,17 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>{{if .Title}}{{.Title}} · {{end}}{{.Owner.Name}}</title>
-<meta name="description" content="{{if .Project}}{{.Project.Tagline}}{{else if .Case}}{{.Case.Summary}}{{else if eq .Path "/cases/"}}Case studies: what I built, the decisions, what broke and what I would change, with a source for every number.{{else}}{{.Owner.Name}}, {{.Owner.Role}}. Databases, caches, queues, code search, game netcode and a path tracer I built and measured.{{end}}">
+<meta name="description" content="{{if .Project}}{{.Project.Tagline}}{{else if .Chapter}}{{.Chapter.Summary}}{{else if .Case}}{{.Case.Summary}}{{else if eq .Path "/cases/"}}Case studies: what I built, the decisions, what broke and what I would change, with a source for every number.{{else}}{{.Owner.Name}}, {{.Owner.Role}}. Databases, caches, queues, code search, game netcode and a path tracer I built and measured.{{end}}">
 <link rel="canonical" href="{{.Canonical}}">
 <meta property="og:title" content="{{if .Title}}{{.Title}}{{else}}{{.Owner.Name}}{{end}}">
-<meta property="og:description" content="{{if .Project}}{{.Project.Tagline}}{{else if .Case}}{{.Case.Summary}}{{else}}Databases, caches, queues, code search, game netcode and a path tracer I built and measured.{{end}}">
+<meta property="og:description" content="{{if .Project}}{{.Project.Tagline}}{{else if .Chapter}}{{.Chapter.Summary}}{{else if .Case}}{{.Case.Summary}}{{else}}Databases, caches, queues, code search, game netcode and a path tracer I built and measured.{{end}}">
 <meta property="og:url" content="{{.Canonical}}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{{.Owner.Name}}">
 <meta property="og:image" content="{{.Owner.URL}}/og/{{if .Project}}{{.Project.Slug}}{{else if and .Case .Case.Project}}{{.Case.Project}}{{else}}home{{end}}.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{{if .Project}}{{.Project.Title}}: {{.Project.Tagline}}{{else if .Case}}{{.Case.Title}}: {{.Case.Summary}}{{else}}{{.Owner.Name}} builds databases, consensus, caches, queues and rate limiters.{{end}}">
+<meta property="og:image:alt" content="{{if .Project}}{{.Project.Title}}: {{.Project.Tagline}}{{else if .Chapter}}{{.Chapter.Title}}: {{.Chapter.Summary}}{{else if .Case}}{{.Case.Title}}: {{.Case.Summary}}{{else}}{{.Owner.Name}} builds databases, consensus, caches, queues and rate limiters.{{end}}">
 <meta name="twitter:card" content="summary_large_image">
 {{if eq .Path "/404.html"}}<meta name="robots" content="noindex">
 {{end}}<meta name="color-scheme" content="light dark">

@@ -12,12 +12,16 @@
         <div><dt>stack</dt><dd>{{.Stack}}</dd></div>
         <div><dt>status</dt><dd>{{.Status}}</dd></div>
       </dl>
-      {{with .Project}}<p class="case-go"><a href="/projects/{{.}}/">The project page</a></p>{{end}}
+      {{with .Project}}<p class="case-go"><a href="/projects/{{.}}/">The project page</a></p>{{end}}{{with .Chapter 1}}
+      <p class="case-start"><a href="{{.URL}}"><span>Start reading</span> Chapter 1: {{.Title}}</a></p>{{end}}
     </div>
   </header>
   <div class="sheet">
     <div class="sheet-in">
-      <div class="case-body">{{.Body}}</div>
+      <div class="case-body">{{.Body}}{{if .Hub}}
+        <ol class="ch-list">{{range .Chapters}}
+          <li><a class="ch-card" href="{{.URL}}"><span class="ch-n">{{printf "%02d" .N}}</span><span class="ch-t">{{.Title}}</span><span class="ch-s">{{.Summary}}</span></a></li>{{end}}
+        </ol>{{.BodyRest}}{{end}}</div>
       <section class="case-sources" aria-labelledby="sources">{{.Sources}}</section>
     </div>
   </div>
@@ -43,3 +47,24 @@
   </div>
 </article>
 {{template "foot" .}}{{end}}
+
+{{define "chapter"}}{{template "head" .}}
+<article class="case chapter">
+  <header class="case-head">
+    <div class="case-in">
+      <p class="crumb"><a href="/cases/">Case studies</a> <span aria-hidden="true">/</span> <a href="/cases/{{.Case.Slug}}/">{{.Case.Slug}}</a> <span aria-hidden="true">/</span> chapter {{.Chapter.N}} of {{len .Case.Chapters}}</p>
+      <h1>{{.Chapter.Title}}</h1>
+      <p class="lede">{{.Chapter.Summary}}</p>
+    </div>
+  </header>
+  <div class="sheet">
+    <div class="sheet-in">
+      <div class="case-body">{{.Chapter.Body}}</div>
+      <nav class="pager ch-pager" aria-label="Chapters">{{with .ChPrev}}{{template "chpg" .}}{{end}}{{with .ChNext}}{{template "chpg" .}}{{end}}</nav>
+      <section class="case-sources" aria-labelledby="sources">{{.Chapter.Sources}}</section>
+    </div>
+  </div>
+</article>
+{{template "foot" .}}{{end}}
+
+{{define "chpg"}}<a href="{{.URL}}" rel="{{.Rel}}"><span class="pg-k">{{.Label}}</span> <span class="pg-t">{{.Title}}</span></a>{{end}}

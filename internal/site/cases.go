@@ -12,14 +12,19 @@ import (
 	"strings"
 
 	"github.com/yuin/goldmark"
+	"github.com/yuin/goldmark/extension"
 )
 
 // Case is one entry in content/cases/<slug>.md: front matter, then Markdown.
 //
 // Keys: title, project (a project slug, or empty), summary, role, timeline,
 // stack, status (all required) and order (int >= 1; lower first). The body
-// holds the CaseSections as H2 headings, in that order. A number is cited
-// with a literal [n] that points at item n of the numbered Sources list.
+// holds the CaseSections as H2 headings, in that order, unless the case has
+// chapters (content/cases/<slug>/): then it is a hub, its body needs only a
+// closing Sources section and a ::chapters line where the chapter index goes,
+// and front matter figure captions fig/index.svg, placed by a ::figure line.
+// A number is cited with a literal [n] that points at item n of the numbered
+// Sources list.
 type Case struct {
 	Slug     string
 	Title    string
@@ -31,9 +36,24 @@ type Case struct {
 	Status   string
 	Order    int
 	Body     template.HTML // everything before Sources, citations linked
+	BodyRest template.HTML // a case with chapters: the body after its index
 	Sources  template.HTML // the Sources section, items anchored #src-n
+	Chapters []Chapter     // content/cases/<slug>/NN-*.md, in order
 	src      string        // the whole file
 	md       string        // the Markdown after the front matter
+	figure   *diagram
+	caption  string // front matter figure: the caption of fig/index.svg
+}
+
+// Hub reports whether the case is a hub over chapters rather than one page.
+func (c Case) Hub() bool { return len(c.Chapters) > 0 }
+
+// Chapter returns chapter n (from 1), or nil.
+func (c Case) Chapter(n int) *Chapter {
+	if n < 1 || n > len(c.Chapters) {
+		return nil
+	}
+	return &c.Chapters[n-1]
 }
 
 // CaseSections are the H2 headings every case carries, in order.
@@ -62,6 +82,12 @@ func LoadCases(fsys fs.FS, projects []Project) ([]Case, error) {
 		}
 		c, err := parseCase(strings.TrimSuffix(path.Base(f), ".md"), b)
 		if err != nil {
+			return nil, fmt.Errorf("%s: %w", f, err)
+		}
+		if c.Chapters, err = loadChapters(fsys, c.Slug); err != nil {
+			return nil, err
+		}
+		if err := c.renderHub(fsys); err != nil {
 			return nil, fmt.Errorf("%s: %w", f, err)
 		}
 		if c.Project != "" && !slices.ContainsFunc(projects, func(p Project) bool { return p.Slug == c.Project }) {
@@ -103,6 +129,8 @@ func parseCase(slug string, src []byte) (Case, error) {
 			c.Stack = v
 		case "status":
 			c.Status = v
+		case "figure":
+			c.caption = v
 		case "order":
 			if c.Order, err = strconv.Atoi(v); err != nil {
 				return c, fmt.Errorf("order %q: %w", v, err)
@@ -143,9 +171,35 @@ func parseCase(slug string, src []byte) (Case, error) {
 	return c, nil
 }
 
+// renderHub re-renders a case that has chapters: its figure in place and its
+// body split at the chapter index.
+func (c *Case) renderHub(fsys fs.FS) error {
+	if !c.Hub() {
+		if c.caption != "" {
+			return fmt.Errorf("only a case with chapters carries a figure")
+		}
+		return nil
+	}
+	var err error
+	if c.figure, err = loadFigure(fsys, c.Slug, "index", c.caption); err != nil {
+		return err
+	}
+	body, sources, err := renderLong(c.md, c.figure)
+	if err != nil {
+		return err
+	}
+	before, after, _ := strings.Cut(string(body), chaptersMark)
+	c.Body, c.BodyRest, c.Sources = template.HTML(before), template.HTML(after), sources //nolint:gosec // rendered from our own content
+	return nil
+}
+
+// caseMarkdown is goldmark with GFM tables: cases carry tables of numbers.
+// Raw HTML stays escaped.
+var caseMarkdown = goldmark.New(goldmark.WithExtensions(extension.Table))
+
 func renderMarkdown(md string) (template.HTML, error) {
 	var html bytes.Buffer
-	if err := goldmark.Convert([]byte(md), &html); err != nil {
+	if err := caseMarkdown.Convert([]byte(md), &html); err != nil {
 		return "", err
 	}
 	return template.HTML(html.String()), nil //nolint:gosec // our own content files, not user input

@@ -81,13 +81,14 @@ func (e Excerpt) CallLabels() []string {
 func (e Excerpt) CallList() string { return strings.Join(e.Calls, "|") }
 
 var (
-	unpublishable = regexp.MustCompile(`(?i)jouett|[a-z0-9._%+-]+@[a-z0-9-]+\.[a-z]{2,}|-----BEGIN|\b(api[_-]?key|secret|password|token)\s*[:=]\s*["'][^"']{8,}`)
+	unpublishable = regexp.MustCompile(`(?i)jouett|[a-z0-9-]+\.myshopify\.com|\.railway\.internal|\.up\.railway\.app|[a-z0-9._%+-]+@[a-z0-9-]+\.[a-z]{2,}|-----BEGIN|\b(api[_-]?key|secret|password|token)\s*[:=]\s*["'][^"']{8,}`)
 	callSpec      = regexp.MustCompile(`^[A-Za-z_][\w.]*( [A-Za-z_]\w*=[^\s|=]*)*$`)
 	codeTag       = regexp.MustCompile(`^(?:[^<]|<span class="t[ckstnfa]">[^<]*</span>)*$`)
 )
 
 // Unpublishable names what in s must never ship (the owner's surname or old
-// handle, an email address, a key or a literal credential), or "".
+// handle, an email address, a store or internal hostname, a key or a literal
+// credential), or "".
 func Unpublishable(s string) string {
 	if m := unpublishable.FindString(s); m != "" {
 		return fmt.Sprintf("must not publish %q", m)

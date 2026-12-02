@@ -183,6 +183,9 @@ func TestSite(t *testing.T) {
 	}
 	for _, c := range cases {
 		pages = append(pages, "/cases/"+c.Slug+"/")
+		for _, ch := range c.Chapters {
+			pages = append(pages, ch.URL())
+		}
 	}
 	// E2E_PAGE=/projects/<slug>/ runs one page, for iterating on one demo.
 	if only := os.Getenv("E2E_PAGE"); only != "" {
