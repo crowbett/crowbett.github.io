@@ -1,0 +1,81 @@
+<svg viewBox="0 0 720 520" role="img" aria-labelledby="fig-index-t fig-index-d">
+<title id="fig-index-t">The company on one system</title>
+<desc id="fig-index-d">Twelve stores send orders into AnchorFlow and carriers return labels. Six departments sit around it: fulfillment, customer service and inventory on the left; production, management and marketing on the right. Below it, Slack, ReturnGO and the production system exchange data with it.</desc>
+<defs>
+<marker id="fig-index-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="f-dim" d="M0 0L8 4L0 8z"/></marker>
+</defs>
+<g>
+<rect class="f-surface s-line" x="20" y="12" width="210" height="52" rx="10"/>
+<text class="t-head" x="36" y="34">12 stores</text>
+<text class="t-dim" x="36" y="52">11 Shopify, 1 WooCommerce</text>
+<rect class="f-surface s-line" x="490" y="12" width="210" height="52" rx="10"/>
+<text class="t-head" x="506" y="34">Carriers</text>
+<text class="t-dim" x="506" y="52">USPS and UPS, via ShipStation</text>
+<path class="s-dim w-2" d="M230 38H300V92" marker-end="url(#fig-index-a)"/>
+<text class="t-dim t-mono" x="240" y="30">orders in</text>
+<path class="s-dim w-2" d="M420 92V38H490" marker-end="url(#fig-index-a)"/>
+<text class="t-dim t-mono end" x="480" y="30">labels out</text>
+</g>
+<g>
+<rect class="f-block" x="262" y="96" width="196" height="316" rx="14"/>
+<text class="t-on t-big mid" x="360" y="140">AnchorFlow</text>
+<text class="t-on mid" x="360" y="176">one Go service</text>
+<text class="t-on mid" x="360" y="198">PostgreSQL and Redis</text>
+<text class="t-on mid" x="360" y="220">a Next.js app on every screen</text>
+<text class="t-on mid" x="360" y="242">print agents at pack stations</text>
+<line class="s-faint" x1="290" y1="268" x2="430" y2="268"/>
+<text class="t-on mid" x="360" y="296">one database</text>
+<text class="t-on mid" x="360" y="318">for every department</text>
+</g>
+<g>
+<rect class="f-surface s-line" x="20" y="96" width="210" height="96" rx="10"/>
+<text class="t-head" x="36" y="120">Fulfillment</text>
+<text class="t-2" x="36" y="142">pick by QR scan on phones</text>
+<text class="t-2" x="36" y="160">label at the pack station PC</text>
+<text class="t-2" x="36" y="178">the wall TV</text>
+<rect class="f-surface s-line" x="20" y="206" width="210" height="96" rx="10"/>
+<text class="t-head" x="36" y="230">Customer service</text>
+<text class="t-2" x="36" y="252">order investigation</text>
+<text class="t-2" x="36" y="270">manual orders as priority</text>
+<text class="t-2" x="36" y="288">tracking</text>
+<rect class="f-surface s-line" x="20" y="316" width="210" height="96" rx="10"/>
+<text class="t-head" x="36" y="340">Inventory</text>
+<text class="t-2" x="36" y="362">unshipped units by SKU</text>
+<text class="t-2" x="36" y="380">receiving and bins</text>
+<text class="t-2" x="36" y="398">products and costs</text>
+<line class="s-dim w-2" x1="230" y1="144" x2="262" y2="144"/>
+<line class="s-dim w-2" x1="230" y1="254" x2="262" y2="254"/>
+<line class="s-dim w-2" x1="230" y1="364" x2="262" y2="364"/>
+</g>
+<g>
+<rect class="f-surface s-line" x="490" y="96" width="210" height="96" rx="10"/>
+<text class="t-head" x="506" y="120">Production</text>
+<text class="t-2" x="506" y="142">midnight roster of what</text>
+<text class="t-2" x="506" y="160">came in and what to make</text>
+<text class="t-2" x="506" y="178">priority and the Bridge</text>
+<rect class="f-surface s-line" x="490" y="206" width="210" height="96" rx="10"/>
+<text class="t-head" x="506" y="230">Management</text>
+<text class="t-2" x="506" y="252">reports in under a second</text>
+<text class="t-2" x="506" y="270">the 06:00 Daily</text>
+<text class="t-2" x="506" y="288">MCP and the Slack agent</text>
+<rect class="s-dim dash" x="490" y="316" width="210" height="96" rx="10"/>
+<text class="t-head" x="506" y="340">Marketing</text>
+<text class="t-2" x="506" y="362">the data it collected</text>
+<text class="t-dim" x="506" y="380">no screen of its own</text>
+<line class="s-dim w-2" x1="458" y1="144" x2="490" y2="144"/>
+<line class="s-dim w-2" x1="458" y1="254" x2="490" y2="254"/>
+<line class="s-dim w-2 dash" x1="458" y1="364" x2="490" y2="364"/>
+</g>
+<g>
+<path class="s-dim w-2" d="M360 412V440M125 440H595M125 440V456M360 440V456M595 440V456"/>
+<rect class="f-sunken" x="20" y="456" width="210" height="52" rx="10"/>
+<text class="t-head" x="36" y="478">Slack</text>
+<text class="t-dim" x="36" y="496">alerts, the Daily, the agent</text>
+<rect class="f-sunken" x="255" y="456" width="210" height="52" rx="10"/>
+<text class="t-head" x="271" y="478">ReturnGO</text>
+<text class="t-dim" x="271" y="496">returns, mirrored in</text>
+<rect class="f-sunken" x="490" y="456" width="210" height="52" rx="10"/>
+<text class="t-head" x="506" y="478">Production system</text>
+<text class="t-dim" x="506" y="496">the night's demand, sent out</text>
+</g>
+</svg>
