@@ -174,6 +174,16 @@ func TestSite(t *testing.T) {
 	for _, p := range projects {
 		pages = append(pages, "/projects/"+p.Slug+"/")
 	}
+	cases, err := site.LoadCases(os.DirFS(root), projects)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(cases) > 0 {
+		pages = append(pages, "/cases/")
+	}
+	for _, c := range cases {
+		pages = append(pages, "/cases/"+c.Slug+"/")
+	}
 	// E2E_PAGE=/projects/<slug>/ runs one page, for iterating on one demo.
 	if only := os.Getenv("E2E_PAGE"); only != "" {
 		pages = slices.DeleteFunc(pages, func(p string) bool { return p != only })

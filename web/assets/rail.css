@@ -56,3 +56,4 @@
 @keyframes rail-fade { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .rail[data-open], .rail-scrim { animation: none; } .rail-fly { transition: none; } }
 .rail-fly[hidden] { display: none; }
+@media (max-width: 40rem) { .top nav .nav-cases { display: none; } }
