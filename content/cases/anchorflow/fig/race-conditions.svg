@@ -1,0 +1,88 @@
+<svg viewBox="0 0 720 680" role="img" aria-labelledby="fig-race-conditions-t fig-race-conditions-d">
+<title id="fig-race-conditions-t">Seven guards on the label-purchase path</title>
+<desc id="fig-race-conditions-d">Two ways into a label purchase. A person clicking Ship passes the idempotency key and the batch check. A committed batch passes the one-live-job-per-order index and is run by driver workers. Both meet at the claim, a single conditional UPDATE that also refuses when another bench holds the pack lease. The batch path then checks that the driver still holds its lease and asks the carrier for an existing label before buying. Below the carrier sits a unique index on the label id, which only catches a second label after it is bought.</desc>
+<defs>
+<marker id="fig-race-conditions-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="f-dim" d="M0 0L8 4L0 8z"/></marker>
+</defs>
+<g>
+<rect class="f-sunken" x="20" y="16" width="320" height="56" rx="10"/>
+<text class="t-head" x="36" y="40">A person clicks Ship</text>
+<text class="t-dim" x="36" y="60">pack station or office order page</text>
+<rect class="f-sunken" x="380" y="16" width="320" height="56" rx="10"/>
+<text class="t-head" x="396" y="40">A batch is committed</text>
+<text class="t-dim" x="396" y="60">the batch driver buys its labels</text>
+</g>
+<g>
+<path class="s-dim w-2" d="M180 72V94" marker-end="url(#fig-race-conditions-a)"/>
+<path class="s-dim w-2" d="M180 152V174" marker-end="url(#fig-race-conditions-a)"/>
+<path class="s-dim w-2" d="M180 232V262" marker-end="url(#fig-race-conditions-a)"/>
+<path class="s-dim w-2" d="M540 72V94" marker-end="url(#fig-race-conditions-a)"/>
+<path class="s-dim w-2" d="M540 152V174" marker-end="url(#fig-race-conditions-a)"/>
+<path class="s-dim w-2" d="M540 232V262" marker-end="url(#fig-race-conditions-a)"/>
+</g>
+<g>
+<rect class="f-surface s-acc w-2" x="20" y="96" width="320" height="56" rx="10"/>
+<circle class="f-acc" cx="44" cy="124" r="12"/>
+<text class="t-on mid" x="44" y="129">1</text>
+<text class="t-head" x="66" y="119">Idempotency key</text>
+<text class="t-2" x="66" y="139">a repeat replays; Redis down refuses</text>
+<rect class="f-surface s-acc w-2" x="20" y="176" width="320" height="56" rx="10"/>
+<circle class="f-acc" cx="44" cy="204" r="12"/>
+<text class="t-on mid" x="44" y="209">2</text>
+<text class="t-head" x="66" y="199">Batch check</text>
+<text class="t-2" x="66" y="219">an order a batch owns waits for it</text>
+</g>
+<g>
+<rect class="f-surface s-acc w-2" x="380" y="96" width="320" height="56" rx="10"/>
+<circle class="f-acc" cx="404" cy="124" r="12"/>
+<text class="t-on mid" x="404" y="129">5</text>
+<text class="t-head" x="426" y="119">One live batch job per order</text>
+<text class="t-2" x="426" y="139">a partial unique index on batch_jobs</text>
+<rect class="f-surface s-line dash" x="380" y="176" width="320" height="56" rx="10"/>
+<text class="t-head" x="396" y="199">Driver workers</text>
+<text class="t-dim" x="396" y="219">run a batch's orders in parallel</text>
+</g>
+<g>
+<rect class="f-acc-tint s-acc w-2" x="20" y="264" width="680" height="88" rx="12"/>
+<circle class="f-acc" cx="44" cy="300" r="12"/>
+<text class="t-on mid" x="44" y="305">3</text>
+<text class="t-head" x="66" y="295">The claim</text>
+<text class="t-2" x="66" y="316">one conditional UPDATE in Postgres</text>
+<text class="t-2" x="66" y="336">zero rows: another caller won</text>
+<rect class="f-surface s-acc w-2" x="380" y="278" width="306" height="60" rx="10"/>
+<circle class="f-acc" cx="404" cy="308" r="12"/>
+<text class="t-on mid" x="404" y="313">4</text>
+<text class="t-head" x="426" y="302">Pack lease, inside the claim</text>
+<text class="t-2" x="426" y="322">another bench has the box: refuse</text>
+</g>
+<g>
+<path class="s-dim w-2" d="M180 352V530" marker-end="url(#fig-race-conditions-a)"/>
+<text class="t-dim" x="196" y="436">a person's ship goes</text>
+<text class="t-dim" x="196" y="454">straight to the carrier</text>
+<path class="s-dim w-2" d="M540 352V374" marker-end="url(#fig-race-conditions-a)"/>
+<path class="s-dim w-2" d="M540 432V450" marker-end="url(#fig-race-conditions-a)"/>
+<path class="s-dim w-2" d="M540 508V530" marker-end="url(#fig-race-conditions-a)"/>
+</g>
+<g>
+<rect class="f-surface s-acc w-2" x="380" y="376" width="320" height="56" rx="10"/>
+<circle class="f-acc" cx="404" cy="404" r="12"/>
+<text class="t-on mid" x="404" y="409">6</text>
+<text class="t-head" x="426" y="399">The driver's lease</text>
+<text class="t-2" x="426" y="419">lost it? stop before the carrier call</text>
+<rect class="f-surface s-acc w-2" x="380" y="452" width="320" height="56" rx="10"/>
+<circle class="f-acc" cx="404" cy="480" r="12"/>
+<text class="t-on mid" x="404" y="485">7</text>
+<text class="t-head" x="426" y="475">Ask the carrier first</text>
+<text class="t-2" x="426" y="495">a retry recovers a label, never rebuys</text>
+</g>
+<g>
+<rect class="f-block" x="20" y="532" width="680" height="56" rx="12"/>
+<text class="t-on t-head mid" x="360" y="566">The carrier: label bought, account charged</text>
+</g>
+<g>
+<path class="s-dim w-2 dash" d="M360 588V610"/>
+<rect class="s-dim dash" fill="none" x="20" y="612" width="680" height="56" rx="10"/>
+<text class="t-head mid" x="360" y="636">Not a guard: a unique index on the label id</text>
+<text class="t-dim mid" x="360" y="656">it catches a second label only after it is bought</text>
+</g>
+</svg>

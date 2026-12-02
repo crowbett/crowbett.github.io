@@ -1,0 +1,132 @@
+<svg viewBox="0 0 720 440" role="img" aria-labelledby="fig-screens-on-the-floor-t fig-screens-on-the-floor-d">
+<title id="fig-screens-on-the-floor-t">The wall's design rounds, August to September 2026</title>
+<desc id="fig-screens-on-the-floor-d">Eight simplified frames of the wall TV, left to right and top to bottom: a dark ranked table, light scorecards, six looks auditioned with console kept, the rotating Pit Wall slots, a near-black board in the floor's own words, the Asphalt front page, cards given graphical forms, and the Main TV rebuild of sky and floor, which stayed on a branch. Above them, the earlier floor screens that were removed.</desc>
+<defs>
+<marker id="fig-screens-on-the-floor-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path class="f-dim" d="M0 0L8 4L0 8z"/></marker>
+</defs>
+<g>
+<text class="t-dim" x="24" y="22">Before the wall</text>
+<rect class="s-dim dash" x="24" y="32" width="210" height="30" rx="6"/>
+<text class="t-2" x="36" y="52">Jan: the alpha's TV board</text>
+<rect class="s-dim dash" x="255" y="32" width="210" height="30" rx="6"/>
+<text class="t-2" x="267" y="52">Apr: live view, pulled</text>
+<rect class="s-dim dash" x="486" y="32" width="210" height="30" rx="6"/>
+<text class="t-2" x="498" y="52">Jun: wallboard mode, a day</text>
+</g>
+<g>
+<rect class="f-ink" x="24" y="84" width="150" height="84" rx="4"/>
+<rect class="f-dim" x="36" y="96" width="126" height="7"/>
+<rect class="f-dim o-3" x="36" y="109" width="126" height="7"/>
+<rect class="f-dim o-3" x="36" y="122" width="126" height="7"/>
+<rect class="f-dim o-3" x="36" y="135" width="126" height="7"/>
+<rect class="f-dim o-3" x="36" y="148" width="126" height="7"/>
+<text class="t-dim t-mono" x="24" y="186">7 Aug</text>
+<text class="t-head" x="24" y="204">Ranked table</text>
+<text class="t-dim" x="24" y="222">the first build</text>
+</g>
+<g>
+<rect class="f-surface s-ink" x="198" y="84" width="150" height="84" rx="4"/>
+<rect class="s-dim" x="210" y="94" width="28" height="30" rx="2"/>
+<rect class="s-dim" x="243" y="94" width="28" height="30" rx="2"/>
+<rect class="s-dim" x="276" y="94" width="28" height="30" rx="2"/>
+<rect class="s-dim" x="309" y="94" width="28" height="30" rx="2"/>
+<rect class="s-dim" x="210" y="129" width="28" height="30" rx="2"/>
+<rect class="s-dim" x="243" y="129" width="28" height="30" rx="2"/>
+<rect class="s-dim" x="276" y="129" width="28" height="30" rx="2"/>
+<rect class="s-dim" x="309" y="129" width="28" height="30" rx="2"/>
+<text class="t-dim t-mono" x="198" y="186">9 Aug</text>
+<text class="t-head" x="198" y="204">Scorecards, light</text>
+<text class="t-dim" x="198" y="222">one card per packer</text>
+</g>
+<g>
+<rect class="f-surface s-ink" x="372" y="84" width="150" height="84" rx="4"/>
+<rect class="f-dim o-1" x="384" y="94" width="18" height="64"/>
+<rect class="f-dim o-2" x="405" y="94" width="18" height="64"/>
+<rect class="f-dim o-3" x="426" y="94" width="18" height="64"/>
+<rect class="f-dim o-4" x="447" y="94" width="18" height="64"/>
+<rect class="f-ink" x="468" y="94" width="18" height="64"/>
+<rect class="f-dim o-2" x="489" y="94" width="18" height="64"/>
+<text class="t-dim t-mono" x="372" y="186">17 to 20 Aug</text>
+<text class="t-head" x="372" y="204">Six looks</text>
+<text class="t-dim" x="372" y="222">console kept</text>
+</g>
+<g>
+<rect class="f-sunken" x="546" y="84" width="150" height="84" rx="4"/>
+<rect class="s-ink" x="546" y="84" width="150" height="84" rx="4"/>
+<rect class="s-dim" x="556" y="94" width="66" height="64" rx="2"/>
+<rect class="s-dim" x="628" y="94" width="58" height="29" rx="2"/>
+<rect class="s-dim" x="628" y="129" width="58" height="29" rx="2"/>
+<path class="s-acc w-2" d="M600 112a14 14 0 1 1 -2 -9" marker-end="url(#fig-screens-on-the-floor-a)"/>
+<text class="t-dim t-mono" x="546" y="186">20 Aug</text>
+<text class="t-head" x="546" y="204">Pit Wall</text>
+<text class="t-dim" x="546" y="222">cards rotate in slots</text>
+</g>
+<g>
+<path class="s-faint w-2" d="M176 126H196M350 126H370M524 126H544" marker-end="url(#fig-screens-on-the-floor-a)"/>
+</g>
+<g>
+<rect class="f-ink" x="24" y="252" width="150" height="84" rx="4"/>
+<rect class="f-dim" x="34" y="262" width="62" height="6"/>
+<rect class="f-dim o-3" x="34" y="273" width="62" height="6"/>
+<rect class="f-dim o-3" x="34" y="284" width="62" height="6"/>
+<rect class="f-dim o-3" x="34" y="295" width="62" height="6"/>
+<rect class="f-dim o-3" x="34" y="306" width="62" height="6"/>
+<rect class="s-faint" x="104" y="262" width="60" height="30"/>
+<rect class="s-faint" x="104" y="296" width="60" height="30"/>
+<text class="t-dim t-mono" x="24" y="354">20 Aug, night</text>
+<text class="t-head" x="24" y="372">Near-black</text>
+<text class="t-dim" x="24" y="390">the floor's own words</text>
+</g>
+<g>
+<rect class="f-ink" x="198" y="252" width="150" height="84" rx="4"/>
+<rect class="s-acc w-3" x="196" y="250" width="154" height="88" rx="5"/>
+<line class="s-acc w-2" x1="208" y1="262" x2="338" y2="262"/>
+<rect class="f-dim" x="208" y="270" width="70" height="6"/>
+<rect class="f-dim o-3" x="208" y="281" width="70" height="6"/>
+<rect class="f-dim o-3" x="208" y="292" width="70" height="6"/>
+<rect class="f-dim o-3" x="208" y="303" width="70" height="6"/>
+<rect class="s-faint" x="286" y="270" width="52" height="40"/>
+<rect class="f-dim o-2" x="208" y="318" width="130" height="8"/>
+<text class="t-dim t-mono" x="198" y="354">21 Aug</text>
+<text class="t-head" x="198" y="372">Asphalt</text>
+<text class="t-dim" x="198" y="390">chosen from pixels</text>
+</g>
+<g>
+<rect class="f-ink" x="372" y="252" width="150" height="84" rx="4"/>
+<rect class="s-faint" x="382" y="262" width="62" height="30"/>
+<rect class="s-faint" x="450" y="262" width="62" height="30"/>
+<rect class="s-faint" x="382" y="296" width="62" height="30"/>
+<rect class="s-faint" x="450" y="296" width="62" height="30"/>
+<path class="s-acc w-2" d="M388 286V278M396 286V272M404 286V280M456 278H504M462 284H492"/>
+<path class="s-dim w-2" d="M388 320L404 308L420 314L436 302M456 318H476V306H496"/>
+<text class="t-dim t-mono" x="372" y="354">24 Aug</text>
+<text class="t-head" x="372" y="372">Forms</text>
+<text class="t-dim" x="372" y="390">a mark on every card</text>
+</g>
+<g>
+<rect class="s-dim dash w-2" x="546" y="252" width="150" height="84" rx="4"/>
+<line class="s-faint" x1="556" y1="304" x2="686" y2="304"/>
+<circle class="f-dim" cx="572" cy="270" r="2"/>
+<circle class="f-dim" cx="610" cy="280" r="2"/>
+<circle class="f-dim" cx="652" cy="266" r="2"/>
+<circle class="f-dim" cx="676" cy="284" r="2"/>
+<rect class="f-dim o-3" x="566" y="286" width="10" height="18"/>
+<rect class="f-dim o-3" x="588" y="292" width="10" height="12"/>
+<rect class="f-dim o-3" x="610" y="280" width="10" height="24"/>
+<rect class="f-dim o-3" x="632" y="290" width="10" height="14"/>
+<rect class="f-dim o-3" x="654" y="296" width="10" height="8"/>
+<text class="t-dim t-mono" x="546" y="354">2 to 9 Sep</text>
+<text class="t-head" x="546" y="372">Main TV</text>
+<text class="t-dim" x="546" y="390">a branch, paused</text>
+</g>
+<g>
+<path class="s-faint w-2" d="M176 294H196M350 294H370M524 294H544" marker-end="url(#fig-screens-on-the-floor-a)"/>
+</g>
+<g>
+<line class="s-line" x1="24" y1="410" x2="696" y2="410"/>
+<rect class="s-acc w-3" x="24" y="420" width="18" height="12" rx="2"/>
+<text class="t-dim" x="50" y="431">the look on main at the end</text>
+<rect class="s-dim dash w-2" x="300" y="420" width="18" height="12" rx="2"/>
+<text class="t-dim" x="326" y="431">never merged</text>
+</g>
+</svg>

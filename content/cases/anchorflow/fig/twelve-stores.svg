@@ -1,0 +1,67 @@
+<svg viewBox="0 0 720 560" role="img" aria-labelledby="fig-twelve-stores-t fig-twelve-stores-d">
+<title id="fig-twelve-stores-t">The path of a Shopify order webhook, as it stood in September 2026</title>
+<desc id="fig-twelve-stores-d">A delivery from Shopify passes four checks at the door: its signature, its age, whether its delivery id has been seen, and whether it was sent for the store it addressed. It then takes a per-order lock, and the order is written together with a claim in one transaction, which the database refuses to repeat. An hourly sweep re-reads recently updated orders from Shopify into the same step.</desc>
+<defs>
+<marker id="fig-twelve-stores-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="f-dim" d="M0 0L8 4L0 8z"/></marker>
+</defs>
+<g>
+<rect class="f-sunken" x="210" y="14" width="300" height="42" rx="10"/>
+<text class="t-head mid" x="360" y="40">Shopify sends a webhook</text>
+<line class="s-dim w-2" x1="360" y1="56" x2="360" y2="82" marker-end="url(#fig-twelve-stores-a)"/>
+</g>
+<g>
+<rect class="f-surface s-line" x="170" y="84" width="380" height="48" rx="8"/>
+<text class="t-head" x="186" y="104">Signature checks out</text>
+<text class="t-dim" x="186" y="122">HMAC with the store's app secret</text>
+<line class="s-dim w-2" x1="360" y1="132" x2="360" y2="146" marker-end="url(#fig-twelve-stores-a)"/>
+<rect class="f-surface s-line" x="170" y="148" width="380" height="48" rx="8"/>
+<text class="t-head" x="186" y="168">Fresh enough</text>
+<text class="t-dim" x="186" y="186">under six hours; a retry keeps its first time</text>
+<line class="s-dim w-2" x1="360" y1="196" x2="360" y2="210" marker-end="url(#fig-twelve-stores-a)"/>
+<rect class="f-surface s-line" x="170" y="212" width="380" height="48" rx="8"/>
+<text class="t-head" x="186" y="232">Delivery id not seen before</text>
+<text class="t-dim" x="186" y="250">the ledger; fails closed if it cannot tell</text>
+<line class="s-dim w-2" x1="360" y1="260" x2="360" y2="274" marker-end="url(#fig-twelve-stores-a)"/>
+<rect class="f-surface s-line" x="170" y="276" width="380" height="48" rx="8"/>
+<text class="t-head" x="186" y="296">Sent for the store it addressed</text>
+<text class="t-dim" x="186" y="314">shop domain must match the store's own</text>
+</g>
+<g>
+<path class="s-line" d="M154 88H146V320H154"/>
+<text class="t-head end" x="136" y="198">the door</text>
+<text class="t-dim end" x="136" y="216">four checks</text>
+<line class="s-faint" x1="550" y1="108" x2="574" y2="108"/>
+<text class="t-dim" x="580" y="112">refused</text>
+<line class="s-faint" x1="550" y1="172" x2="574" y2="172"/>
+<text class="t-dim" x="580" y="176">refused</text>
+<line class="s-faint" x1="550" y1="236" x2="574" y2="236"/>
+<text class="t-dim" x="580" y="232">seen: answered,</text>
+<text class="t-dim" x="580" y="248">nothing done</text>
+<line class="s-faint" x1="550" y1="300" x2="574" y2="300"/>
+<text class="t-dim" x="580" y="304">refused</text>
+</g>
+<line class="s-dim w-2" x1="360" y1="324" x2="360" y2="352" marker-end="url(#fig-twelve-stores-a)"/>
+<g>
+<rect class="f-surface s-line" x="170" y="354" width="380" height="48" rx="8"/>
+<text class="t-head" x="186" y="374">Per-order lock</text>
+<text class="t-dim" x="186" y="392">Redis, owned by a token; expiry a backstop</text>
+<line class="s-dim w-2" x1="360" y1="402" x2="360" y2="416" marker-end="url(#fig-twelve-stores-a)"/>
+<rect class="f-block" x="170" y="418" width="380" height="48" rx="8"/>
+<text class="t-on t-head" x="186" y="438">Claim and order, one transaction</text>
+<text class="t-on" x="186" y="456">the database refuses a second claim</text>
+<path class="s-line" d="M154 358H146V462H154"/>
+<text class="t-head end" x="136" y="408">the referee</text>
+<text class="t-dim end" x="136" y="426">correctness</text>
+</g>
+<g>
+<rect class="s-dim dash" x="578" y="418" width="128" height="48" rx="8"/>
+<text class="t-2" x="590" y="438">hourly sweep</text>
+<text class="t-dim" x="590" y="456">recent updates</text>
+<line class="s-dim w-2 dash" x1="578" y1="442" x2="552" y2="442" marker-end="url(#fig-twelve-stores-a)"/>
+</g>
+<line class="s-dim w-2" x1="360" y1="466" x2="360" y2="494" marker-end="url(#fig-twelve-stores-a)"/>
+<g>
+<rect class="f-acc-tint s-acc" x="210" y="496" width="300" height="46" rx="10"/>
+<text class="t-head mid" x="360" y="524">An order in the floor's queue</text>
+</g>
+</svg>
