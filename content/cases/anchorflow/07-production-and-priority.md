@@ -1,11 +1,11 @@
 ---
 title: Production, the midnight roster and priority
-summary: A 00:05 roster told production exactly what to make. A netting rule I added in June withheld units; after I removed it, units never sent fell from 8.2% to 1.1%.
+summary: Every night a 00:05 report, the midnight roster, told the apparel department exactly what to make. A netting rule I added in June withheld units; after I removed it, units never sent fell from 8.2% to 1.1%.
 figure: Order arrivals by weekday and hour, Chicago time; the dark column on the left is the midnight subscription batch the roster was built for.
 ---
-The company made much of its apparel in-house, after the order arrived, and most of its orders were supplement subscriptions that renewed in the midnight hour: 213,739 of the 395,650 orders arrived between 00:00 and 00:59 Chicago time [2]. By my account, the two people in production worked out every morning, by hand, what had come in overnight and which shirts it needed [1].
+Production was the department that made the company's clothes, in-house and after the order arrived, and most of its orders were supplement subscriptions that renewed in the midnight hour: 213,739 of the 395,650 orders arrived between 00:00 and 00:59 Chicago time [2]. By my account, the two people in production worked out every morning, by hand, what had come in overnight and which shirts it needed [1].
 
-From 19 May a job at 00:05 did that work instead. The midnight roster sent production every unshipped line from the day before and recorded exactly what it had asked for [3]. Its worst stretch was my own doing: from 10 June to 3 July, a rule I added to the roster held back units that should have gone to production [29][24].
+From 19 May a job at 00:05 did that work instead. The midnight roster was the report AnchorFlow pushed into the production system every night so production could make the units: every unshipped line from the day before. It recorded exactly what it had asked for [3]. Its worst stretch was my own doing: from 10 June to 3 July, a rule I added to the roster held back units that should have gone to production [29][24].
 
 ::figure
 
@@ -29,7 +29,7 @@ By August the system was asking production for 107,363 units a month, against 10
 
 ## Five designs for priority
 
-Priority is the rush queue: units asked for ahead of the roster, for orders already waiting on them. Between April and August it went through five designs.
+Priority was the workflow for missing apparel units: orders already waiting on a shirt the roster had not covered, asked for ahead of the next night. Between April and August it went through five designs.
 
 1. **A wall** (13 April). I ported the alpha's numbered priority shelf, with wall slots 1 to 100 [9]. On 24 April I deleted it, about 1,750 lines of code, because production's job list now showed the whole pipeline: "The priority wall existed only because we lacked that visibility" [10].
 2. **An export and a button** (24 and 28 April). AnchorFlow computed the deficit, demand minus inventory minus what was already in the pipeline, and showed it on screen [10]. A Push to Production button replaced the CSV download [11].
