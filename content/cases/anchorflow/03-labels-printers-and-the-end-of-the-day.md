@@ -1,7 +1,143 @@
 ---
 title: Labels, printers and the end of the day
-summary: Moving the label to the last responsible moment, the print agent, and closing the day with one SCAN form.
+summary: I moved the label purchase from order import to the packer's Enter until none was bought before the pack station, and closed each day's USPS mail in one run.
+figure: The five places AnchorFlow bought a label, from earliest in an order's life to latest; the three before the pack station were all retired by April.
 ---
-This chapter is being written.
+On ShippingEasy the label came first. It printed with the packing slip before anyone knew whether the items were on the shelf. In AnchorFlow I moved the purchase later, a step at a time, until the product doc could state the rule plainly: "Labels never print before the pack station" [2]. A small Go agent on each pack station's PC put the label on paper, and at the end of the day one person closed out the USPS mail. Over the system's life that close filed 765 SCAN forms (the carrier's end-of-day manifest) covering 119,180 labels [3].
+
+## Before: print first, find out later
+
+By my account, labels had to be printed before we even knew what was there, and they misprinted [1]. The first commit of AnchorFlow lists it as a pain point: "Labels must print BEFORE picking (causes verification issues)" [4]. On 13 March the project notes put it in floor terms. Apparel was made in-house, so orders often arrived before their items were ready, and the old workflow "printed labels with packing slips upfront, causing missing labels and overflow when items weren't ready" [5].
+
+There was no SCAN form either. I wrote manifest code on 3 February [6], and it sat unused: on 30 June the `manifests` table was still empty [7].
+
+## When the label is born
+
+AnchorFlow's first design repeated the habit it was built to end. The first commit bought a label when the picker scanned an order's last item [4]. The printer design of 2 February added a purchase on order import, before anyone had touched the order [8]. On 19 February cart picking bought labels for a whole cart when the picker finished it [9].
+
+Then the moment moved later:
+
+- **24 February.** Finishing a cart stopped buying labels. The cart went to the pack station, where the packer scanned each tote and bought its label [10].
+- **3 March.** "Orders now import without auto-shipping" [11], before the warehouse went live on 18 March [12].
+- **11 April.** The picker's last scan stopped buying labels: "Labels are ONLY created at the pack station, never during picking" [13]. On 25 March I had formalised that very path, "picker scans last item → auto-buy label", so this reversed my own decision [14].
+- **10 June.** Serial Pack: the label is bought when the packer presses Enter on the one order in their hands [15].
+
+::figure
+
+The product doc gives the reason: "Label creation is a money-spending, hard-to-reverse action" [2]. My own line in the serial-pack plan was blunter: "pre-batched would also limit our skepticism against ourselves". A pre-bought stack asks packers to trust a decision made minutes ago that they can't question. The plan also found why labels came out of order: "nothing orders BETWEEN bursts", which one label per Enter "dissolves … by construction" [16].
+
+It was not fast at first. The first serial print in production measured 6.5 s from Enter to paper; the fix the next day expected 2 to 2.5 s, a projection [17]. By September a ground label on the one-call path took a median 1.65 s from commit to stored label, measured on production [18].
+
+Bulk printing never went away: an admin could still stage a run and print it at once [19]. The rule the code enforces is "never before the pack station". "Only on Enter" holds for serial packing alone.
+
+## Closing the day
+
+On 30 June I switched the manifest code on. A lead pressed "Close out for pickup" when the truck came, and every unmanifested USPS label went onto forms of up to 500 [7]. The screen said "No manifests yet" because the UI read the wrong response shape, and the chunks ran one after another until the request timed out with "~1000 of ~1800" labels manifested [20]. All 15 forms that day sat "frozen at status='created'", because nothing recorded acceptance [21].
+
+Then the close multiplied. By 23 July the driver was being handed 19–37 SCAN forms a day. Labels bought between 15:00 and 17:00 often never reached a form (386 of 581 on 21 July), and about 40% of closes happened after the truck had gone [22]. Part of the splitting was upstream. Labels bought with an inline ship-from address were filed under hidden per-address warehouse records, so one 228-label close came back as 8 forms. Sending an explicit `warehouse_id` fixed it, and ShipStation's support confirmed the mechanism [23].
+
+On 23 July I cut over to "Close day & print SCAN forms": one person, one print run, at truck time [22][24]. Over the 30 days to 21 August the median form was filed at 14:57 Chicago time [25].
+
+## Decisions
+
+### A Go agent on every station, not a Java plug-in
+
+The first printing path was QZ Tray, a per-user Java install that turned HTML into ZPL through headless Chrome [8]. On 18 February I replaced it with a Go binary that dials out to the server over a WebSocket and sends raw ZPL to the Zebra printer [26]. The commit pitched "a single binary per warehouse"; in practice it became one per pack-station PC, 11 agents by May [26][27]. The server never talks to a printer: if an agent is offline, its jobs wait in `print_queue` [28]. From 25 February the agent updated itself, verifying a SHA-256 checksum before swapping the binary [29]. The same day I found ZPL going to "Microsoft Print to PDF", "which accepted it silently"; setup now filters out virtual printers [30].
+
+### Printer ownership is a table
+
+On 22 June, 3 of ~1,200 jobs printed at the wrong station, across 2 operators. The server had matched a job's printer name against every connected agent's self-reported printer list and round-robined between them, so a PC that briefly saw a neighbour's network printer could win [31]. I routed each job only to the printer's owner of record, and the next day made ownership its own table, `printer_bindings` [31][32]. A stray print then traced to a cold cache ~7 minutes after a deploy. Now a cold cache fails closed, because "a DB that can't serve bindings can't serve label content either, so there's nothing to misprint, only to defer" [33]. From 1 July the server compared the agent that acknowledged each print with the owner it had routed to, and alarmed on a mismatch [34].
+
+### PDF from the carrier, ZPL to the printer
+
+The default label format flipped three times: ZPL to PDF on 27 February, back to ZPL on 10 March, and PDF for good on 14 April, when I found that "When requesting ZPL, ShipStation only generates a tracking strip" [35][36][37]. That stub, ~300-800 bytes with no address block, had printed blank [38]. The server asks the carrier for a PDF and rasterises it into ZPL for the Zebra. The same converter crops the USPS SCAN form onto a thermal label, so the day's forms print at a station like any other job [39][22].
+
+### Tomorrow's labels wait for tomorrow
+
+A single close was only safe with next-day stamping. Once the day's first close has run, a label bought afterwards carries the next business day's ship date and cannot join today's forms [24][22]. In August, 48,242 of 48,314 USPS labels rode a real SCAN form, against 48,278 of 60,576 in July [40]. The plan projected ~4–7 forms a day [22]; from the cutover to the last form on 14 September the close filed 388 forms over 37 days, 10.5 a day [41].
+
+## What broke
+
+### An update that never came back
+
+On 16 April, version 1.8.0 of the agent updated itself and stopped. "ApplyUpdate called os.Exit(0) which Windows SCM treats as clean stop", so Windows never restarted the service, and "agents that auto-updated never came back online" [42]. Version 1.8.1 exits with os.Exit(1) so Windows restarts it, sets restart-on-failure at install, and repairs that setting on every start. Stations already dark got a manual PowerShell upgrade script [42].
+
+The updater had a quieter failure too. On 4 August I found that "v1.9.0 and v1.10.0 were published and never reached a single agent" [43]. The installer job ran on Linux, failed on every tag, and left the release with no assets [44]. No server screen showed a station's version; agents now report it when they connect [43].
+
+### The printer loop that blinded Sentry
+
+On 12 August a station was deleted and re-enrolled under a new name. Its printer binding went with it, but four users' default printer still carried the old name. One job inherited it on 19 August, and the 5s retry sweep "logged an error plus a Sentry event ~17k times a day" [45]. On 20 August I typed the case as unroutable, so the job fails where an operator can see it [45]. By then the quota was gone: "6,213 identical events in a day", and "Sentry has been dark since 2026-08-20T02:10Z" [46]. The 1 September audit found 6,213 of 6,220 events in 14 days came from that one loop [47]. Capture is now throttled to once an hour per printer [46].
+
+## What it measured
+
+| What | Measured |
+|---|---|
+| Real SCAN forms, 30 June to 14 September | 765, covering 119,180 labels [3] |
+| USPS labels on a real SCAN form, August | 48,242 of 48,314 [40] |
+| SCAN forms a day before the one-run close | 19–37 [22] |
+| SCAN forms a day after it | 10.5 (388 over 37 days) [41] |
+| First serial print, Enter to paper | 6.5 s [17] |
+| Ground label, one-call path, commit to stored, median | 1.65 s [18] |
+| Jobs printed at the wrong station, 22 June | 3 of ~1,200 [31] |
+| Sentry events from one unbound printer in a day | 6,213 [46] |
+| Print agents on the floor, May | 11 [27] |
+
+## What I'd change
+
+- **Make the fleet visible on day one.** The agent updated itself from February, but the server could not see a station's version until August [29][43].
+- **Sign the binary and roll back a bad start.** The agent checks a checksum the server sends, and restores the old binary only if the new one cannot be moved into place [48]. A version that installs and then crashes stays installed.
+- **Record failed reprints.** A reprint goes straight to the agent and writes no `print_queue` row, so one that reaches no printer leaves no trace. I named the fix on 3 September and left it as an open decision [49].
 
 ## Sources
+
+1. My own account, recorded 2026-12-02 — not a measurement. Labels printed before we knew what was there; labels misprinting on ShippingEasy.
+2. `anchorflow` PRODUCT.md:64@4460c5f9e — "Labels never print before the pack station. Label creation is a money-spending, hard-to-reverse action."
+3. `anchorflow` final production database, aggregate query — 765 real SCAN forms (one synthetic seed row excluded) covering 119,180 labels, ship dates 2026-06-30 to 2026-09-14, measured 2026-12-02
+4. `anchorflow` e0ca18220 MIGRATION_PLAN.md and internal/services/pick_service.go — first commit; "Labels must print BEFORE picking (causes verification issues)"; a label created when an order's last item is picked, 2026-01-27
+5. `anchorflow` de0cee89b .planning/PROJECT.md — orders "frequently arrive before items are ready"; "Old workflow printed labels with packing slips upfront, causing missing labels and overflow when items weren't ready", 2026-03-13
+6. `anchorflow` e59a60a5c — carrier manifest client and service, 2026-02-03
+7. `anchorflow` f6a36d83c — USPS end-of-day SCAN form close-out, "Close out for pickup", chunked at 500 per form; "manifests table currently empty", 2026-06-30
+8. `anchorflow` b16ed4a1e docs/plans/2026-02-02-zebra-printer-integration-design.md — label purchased on order import; QZ Tray, HTML rendered to ZPL, 2026-02-02
+9. `anchorflow` d1f51df02 internal/services/wave_service.go — labels created for every picked order when a cart's picking completes, 2026-02-19
+10. `anchorflow` eb0b1be1e — "Pickers no longer create shipping labels on wave complete"; per-tote labels at the pack station, 2026-02-24
+11. `anchorflow` 5ae81e68f — "Orders now import without auto-shipping", 2026-03-03
+12. `anchorflow` internal/coverage/registry.go:77-80@4460c5f9e — the ShippingEasy cutover, first AnchorFlow shipped order on 2026-03-18
+13. `anchorflow` c71b3112b internal/services/pick_service.go — "Labels are ONLY created at the pack station, never during picking", 2026-04-11
+14. `anchorflow` bba90b6cd — "picker scans last item → auto-buy label", 2026-03-25
+15. `anchorflow` ba8a1c294 — Serial Pack Mode, the label bought on the packer's Enter, 2026-06-10
+16. `anchorflow` ba8a1c294 docs/plans/2026-06-10-serial-pack-mode.md — §1 "pre-batched would also limit our skepticism against ourselves"; §3 "nothing orders BETWEEN bursts … Serial mode dissolves this by construction", 2026-06-10
+17. `anchorflow` e31efe302 — first serial print measured 6.5s Enter to paper in production; ~2-2.5s expected after the fix (projected), 2026-06-11
+18. `anchorflow` 94f426292 — one-call ground labels p50 1.65s commit to persist, measured on production 2026-09-02 to 2026-09-04
+19. `anchorflow` 0c2248c8b — staged pack batches: an admin stages and prints a run, 2026-06-29
+20. `anchorflow` 7755478af — "No manifests yet"; sequential chunks timed out, "manifested ~1000 of ~1800", 2026-06-30
+21. `anchorflow` 4f4af42dc — "6/30: 15 forms, all frozen at status='created'", 2026-07-01
+22. `anchorflow` 3d2a05e97 docs/superpowers/plans/2026-07-23-scanform-consolidated-close.md — 19–37 SCAN forms a day handed to the driver; labels created 15:00–17:00 stranded (07-21: 386/581); ~40% of closes after the truck; one person, one print run, at truck time; ~4–7 forms a day projected; the SCAN form cropped and re-encoded as 4x6 ZPL; measured 2026-07-23
+23. `anchorflow` 99e9d1eb5 — hidden per-address warehouse records split SCAN forms, one 228-label close returned 8 forms; explicit warehouse_id, mechanism confirmed by ShipStation support, 2026-07-23
+24. `anchorflow` c2acb29ed — consolidated close-day cutover with post-close next-day ship_date stamping, 2026-07-23
+25. `anchorflow` 12b687b41 — trailing 30 days: 237 manifests, median 14:57 Chicago, measured on production 2026-08-21
+26. `anchorflow` e671297d7 — Go print agent replaces the per-user QZ Tray Java install with "a single binary per warehouse"; WebSocket and raw ZPL, 2026-02-18
+27. `anchorflow` ab58ac40c — "Once all 11 agents report v1.9.0", 2026-05-13
+28. `anchorflow` docs/runbooks/print-pipeline.md:27@4460c5f9e — the backend never pushes to a printer; an offline agent's jobs queue in print_queue
+29. `anchorflow` 663ce6592 — agent auto-update: download, verify SHA256 checksum, restart, 2026-02-25
+30. `anchorflow` 6f6b91cb6 — ZPL sent to "Microsoft Print to PDF", "which accepted it silently"; virtual printers filtered, 2026-02-25
+31. `anchorflow` 9745c0ced — round-robin among self-reporting agents, "3 of ~1,200 jobs misrouted today across 2 operators"; route only to the owning agent, 2026-06-22
+32. `anchorflow` 978b2c1c0 — route by authoritative printer_bindings, never self-report, 2026-06-23
+33. `anchorflow` afddf75c9 — cold binding cache "~7 min after a deploy"; fail closed, 2026-06-24
+34. `anchorflow` 900029b89 — alert when the acking agent is not the routed printer's owner, 2026-07-01
+35. `anchorflow` a92e6f214 — default label format changed from ZPL to PDF, 2026-02-27
+36. `anchorflow` 0b38cda9e — ZPL instead of PDF at the pack station, 2026-03-10
+37. `anchorflow` 9a337fabf — "When requesting ZPL, ShipStation only generates a tracking strip"; labels requested as PDF, 2026-04-14
+38. `anchorflow` aa82527b1 — tracking-strip stub "~300-800 bytes, no address block", "printed blank", 2026-04-16
+39. `anchorflow` internal/services/pdf_to_zpl.go:145@4460c5f9e — a cropped SCAN form region rendered to ZPL with a header
+40. `anchorflow` final production database, aggregate query — USPS labels (GlobalPost excluded) on a real SCAN form: 48,278 of 60,576 in July 2026, 48,242 of 48,314 in August, measured 2026-12-02
+41. `anchorflow` final production database, aggregate query — real SCAN forms after the 2026-07-23 close-day cutover, to 2026-09-14: 388 forms over 37 days, 10.5 a day, 83,732 labels, measured 2026-12-02
+42. `anchorflow` 4effbc508 — v1.8.0 "ApplyUpdate called os.Exit(0) which Windows SCM treats as clean stop … agents that auto-updated never came back online"; v1.8.1 uses os.Exit(1), 2026-04-16
+43. `anchorflow` 95d793a8a — "v1.9.0 and v1.10.0 were published and never reached a single agent"; agents report their version on connect, 2026-08-04
+44. `anchorflow` 96af70fdd — installer job on ubuntu-latest failed on every tag, so the release had no assets, 2026-08-04
+45. `anchorflow` 9f3d4fd20 — station re-enrolled under a new name while four default printers kept the old one; the 5s sweep "logged an error plus a Sentry event ~17k times a day"; unroutable jobs now fail, 2026-08-20
+46. `anchorflow` ade7e96e3 — "6,213 identical events in a day", "Sentry has been dark since 2026-08-20T02:10Z"; capture throttled to once per hour per printer, 2026-09-01
+47. `anchorflow` docs/audits/2026-09-01-ops-surface-audit.md:19@4460c5f9e — "6,213 of 6,220 events in 14d are that loop"
+48. `anchorflow` internal/printagent/updater_windows.go:20-30@4460c5f9e — the old binary renamed to .old and restored only if the install fails
+49. `anchorflow` 95da8b352 — a reprint writes no print_queue row; the record left as an open decision, 2026-09-03
+
+Source is private; available on request.

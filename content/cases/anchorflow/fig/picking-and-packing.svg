@@ -1,0 +1,196 @@
+<svg viewBox="0 0 720 272" role="img" aria-labelledby="fig-picking-and-packing-t fig-picking-and-packing-d">
+<title id="fig-picking-and-packing-t">Labels bought by weekday and hour, Chicago time</title>
+<desc id="fig-picking-and-packing-d">labels by weekday and hour, 319,584 in all; the busiest weekday-hour cell holds 11,221.</desc>
+<text class="t-dim t-mono" x="48.0" y="24">00:00</text>
+<text class="t-dim t-mono" x="130.8" y="24">03:00</text>
+<text class="t-dim t-mono" x="213.5" y="24">06:00</text>
+<text class="t-dim t-mono" x="296.3" y="24">09:00</text>
+<text class="t-dim t-mono" x="379.0" y="24">12:00</text>
+<text class="t-dim t-mono" x="461.8" y="24">15:00</text>
+<text class="t-dim t-mono" x="544.5" y="24">18:00</text>
+<text class="t-dim t-mono" x="627.3" y="24">21:00</text>
+<text class="t-dim t-mono end" x="38" y="51.0">Mon</text>
+<rect class="f-sunken" x="46.0" y="34.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="73.6" y="34.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="101.2" y="34.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="128.8" y="34.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="156.3" y="34.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="183.9" y="34.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="211.5" y="34.0" width="25.6" height="24"/>
+<rect class="f-acc o-3" x="239.1" y="34.0" width="25.6" height="24"/>
+<rect class="f-acc" x="266.7" y="34.0" width="25.6" height="24"/>
+<rect class="f-acc" x="294.3" y="34.0" width="25.6" height="24"/>
+<rect class="f-acc" x="321.8" y="34.0" width="25.6" height="24"/>
+<rect class="f-acc" x="349.4" y="34.0" width="25.6" height="24"/>
+<rect class="f-acc o-3" x="377.0" y="34.0" width="25.6" height="24"/>
+<rect class="f-acc" x="404.6" y="34.0" width="25.6" height="24"/>
+<rect class="f-acc" x="432.2" y="34.0" width="25.6" height="24"/>
+<rect class="f-acc o-4" x="459.8" y="34.0" width="25.6" height="24"/>
+<rect class="f-acc o-4" x="487.3" y="34.0" width="25.6" height="24"/>
+<rect class="f-acc o-1" x="514.9" y="34.0" width="25.6" height="24"/>
+<rect class="f-acc o-1" x="542.5" y="34.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="570.1" y="34.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="597.7" y="34.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="625.3" y="34.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="652.8" y="34.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="680.4" y="34.0" width="25.6" height="24"/>
+<text class="t-dim t-mono end" x="38" y="77.0">Tue</text>
+<rect class="f-sunken" x="46.0" y="60.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="73.6" y="60.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="101.2" y="60.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="128.8" y="60.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="156.3" y="60.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="183.9" y="60.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="211.5" y="60.0" width="25.6" height="24"/>
+<rect class="f-acc o-3" x="239.1" y="60.0" width="25.6" height="24"/>
+<rect class="f-acc" x="266.7" y="60.0" width="25.6" height="24"/>
+<rect class="f-acc" x="294.3" y="60.0" width="25.6" height="24"/>
+<rect class="f-acc" x="321.8" y="60.0" width="25.6" height="24"/>
+<rect class="f-acc" x="349.4" y="60.0" width="25.6" height="24"/>
+<rect class="f-acc o-3" x="377.0" y="60.0" width="25.6" height="24"/>
+<rect class="f-acc o-4" x="404.6" y="60.0" width="25.6" height="24"/>
+<rect class="f-acc" x="432.2" y="60.0" width="25.6" height="24"/>
+<rect class="f-acc o-4" x="459.8" y="60.0" width="25.6" height="24"/>
+<rect class="f-acc o-3" x="487.3" y="60.0" width="25.6" height="24"/>
+<rect class="f-acc o-1" x="514.9" y="60.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="542.5" y="60.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="570.1" y="60.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="597.7" y="60.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="625.3" y="60.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="652.8" y="60.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="680.4" y="60.0" width="25.6" height="24"/>
+<text class="t-dim t-mono end" x="38" y="103.0">Wed</text>
+<rect class="f-sunken" x="46.0" y="86.0" width="25.6" height="24"/>
+<rect class="f-acc o-1" x="73.6" y="86.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="101.2" y="86.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="128.8" y="86.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="156.3" y="86.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="183.9" y="86.0" width="25.6" height="24"/>
+<rect class="f-acc o-1" x="211.5" y="86.0" width="25.6" height="24"/>
+<rect class="f-acc o-3" x="239.1" y="86.0" width="25.6" height="24"/>
+<rect class="f-acc" x="266.7" y="86.0" width="25.6" height="24"/>
+<rect class="f-acc" x="294.3" y="86.0" width="25.6" height="24"/>
+<rect class="f-acc" x="321.8" y="86.0" width="25.6" height="24"/>
+<rect class="f-acc o-4" x="349.4" y="86.0" width="25.6" height="24"/>
+<rect class="f-acc o-3" x="377.0" y="86.0" width="25.6" height="24"/>
+<rect class="f-acc o-4" x="404.6" y="86.0" width="25.6" height="24"/>
+<rect class="f-acc o-4" x="432.2" y="86.0" width="25.6" height="24"/>
+<rect class="f-acc o-3" x="459.8" y="86.0" width="25.6" height="24"/>
+<rect class="f-acc o-3" x="487.3" y="86.0" width="25.6" height="24"/>
+<rect class="f-acc o-1" x="514.9" y="86.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="542.5" y="86.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="570.1" y="86.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="597.7" y="86.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="625.3" y="86.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="652.8" y="86.0" width="25.6" height="24"/>
+<rect class="f-acc o-1" x="680.4" y="86.0" width="25.6" height="24"/>
+<text class="t-dim t-mono end" x="38" y="129.0">Thu</text>
+<rect class="f-sunken" x="46.0" y="112.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="73.6" y="112.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="101.2" y="112.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="128.8" y="112.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="156.3" y="112.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="183.9" y="112.0" width="25.6" height="24"/>
+<rect class="f-acc o-1" x="211.5" y="112.0" width="25.6" height="24"/>
+<rect class="f-acc o-3" x="239.1" y="112.0" width="25.6" height="24"/>
+<rect class="f-acc" x="266.7" y="112.0" width="25.6" height="24"/>
+<rect class="f-acc" x="294.3" y="112.0" width="25.6" height="24"/>
+<rect class="f-acc" x="321.8" y="112.0" width="25.6" height="24"/>
+<rect class="f-acc o-4" x="349.4" y="112.0" width="25.6" height="24"/>
+<rect class="f-acc o-3" x="377.0" y="112.0" width="25.6" height="24"/>
+<rect class="f-acc o-4" x="404.6" y="112.0" width="25.6" height="24"/>
+<rect class="f-acc o-4" x="432.2" y="112.0" width="25.6" height="24"/>
+<rect class="f-acc o-3" x="459.8" y="112.0" width="25.6" height="24"/>
+<rect class="f-acc o-3" x="487.3" y="112.0" width="25.6" height="24"/>
+<rect class="f-acc o-1" x="514.9" y="112.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="542.5" y="112.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="570.1" y="112.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="597.7" y="112.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="625.3" y="112.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="652.8" y="112.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="680.4" y="112.0" width="25.6" height="24"/>
+<text class="t-dim t-mono end" x="38" y="155.0">Fri</text>
+<rect class="f-sunken" x="46.0" y="138.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="73.6" y="138.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="101.2" y="138.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="128.8" y="138.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="156.3" y="138.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="183.9" y="138.0" width="25.6" height="24"/>
+<rect class="f-acc o-1" x="211.5" y="138.0" width="25.6" height="24"/>
+<rect class="f-acc o-2" x="239.1" y="138.0" width="25.6" height="24"/>
+<rect class="f-acc" x="266.7" y="138.0" width="25.6" height="24"/>
+<rect class="f-acc" x="294.3" y="138.0" width="25.6" height="24"/>
+<rect class="f-acc" x="321.8" y="138.0" width="25.6" height="24"/>
+<rect class="f-acc o-4" x="349.4" y="138.0" width="25.6" height="24"/>
+<rect class="f-acc o-3" x="377.0" y="138.0" width="25.6" height="24"/>
+<rect class="f-acc o-4" x="404.6" y="138.0" width="25.6" height="24"/>
+<rect class="f-acc o-4" x="432.2" y="138.0" width="25.6" height="24"/>
+<rect class="f-acc o-3" x="459.8" y="138.0" width="25.6" height="24"/>
+<rect class="f-acc o-3" x="487.3" y="138.0" width="25.6" height="24"/>
+<rect class="f-acc o-1" x="514.9" y="138.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="542.5" y="138.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="570.1" y="138.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="597.7" y="138.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="625.3" y="138.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="652.8" y="138.0" width="25.6" height="24"/>
+<rect class="f-acc o-1" x="680.4" y="138.0" width="25.6" height="24"/>
+<text class="t-dim t-mono end" x="38" y="181.0">Sat</text>
+<rect class="f-sunken" x="46.0" y="164.0" width="25.6" height="24"/>
+<rect class="f-acc o-1" x="73.6" y="164.0" width="25.6" height="24"/>
+<rect class="f-acc o-1" x="101.2" y="164.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="128.8" y="164.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="156.3" y="164.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="183.9" y="164.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="211.5" y="164.0" width="25.6" height="24"/>
+<rect class="f-acc o-1" x="239.1" y="164.0" width="25.6" height="24"/>
+<rect class="f-acc o-2" x="266.7" y="164.0" width="25.6" height="24"/>
+<rect class="f-acc o-2" x="294.3" y="164.0" width="25.6" height="24"/>
+<rect class="f-acc o-2" x="321.8" y="164.0" width="25.6" height="24"/>
+<rect class="f-acc o-2" x="349.4" y="164.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="377.0" y="164.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="404.6" y="164.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="432.2" y="164.0" width="25.6" height="24"/>
+<rect class="f-acc o-1" x="459.8" y="164.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="487.3" y="164.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="514.9" y="164.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="542.5" y="164.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="570.1" y="164.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="597.7" y="164.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="625.3" y="164.0" width="25.6" height="24"/>
+<rect class="f-acc o-1" x="652.8" y="164.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="680.4" y="164.0" width="25.6" height="24"/>
+<text class="t-dim t-mono end" x="38" y="207.0">Sun</text>
+<rect class="f-sunken" x="46.0" y="190.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="73.6" y="190.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="101.2" y="190.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="128.8" y="190.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="156.3" y="190.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="183.9" y="190.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="211.5" y="190.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="239.1" y="190.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="266.7" y="190.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="294.3" y="190.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="321.8" y="190.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="349.4" y="190.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="377.0" y="190.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="404.6" y="190.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="432.2" y="190.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="459.8" y="190.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="487.3" y="190.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="514.9" y="190.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="542.5" y="190.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="570.1" y="190.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="597.7" y="190.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="625.3" y="190.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="652.8" y="190.0" width="25.6" height="24"/>
+<rect class="f-sunken" x="680.4" y="190.0" width="25.6" height="24"/>
+<text class="t-dim t-mono" x="46" y="251">fewer</text>
+<rect class="f-acc o-1" x="94" y="238" width="20" height="18"/>
+<rect class="f-acc o-2" x="116" y="238" width="20" height="18"/>
+<rect class="f-acc o-3" x="138" y="238" width="20" height="18"/>
+<rect class="f-acc o-4" x="160" y="238" width="20" height="18"/>
+<rect class="f-acc" x="182" y="238" width="20" height="18"/>
+<text class="t-dim t-mono" x="210" y="251">more (busiest hour: 11,221)</text>
+<text class="t-dim t-mono end" x="708" y="251">319,584 labels, Chicago time</text>
+
+</svg>
