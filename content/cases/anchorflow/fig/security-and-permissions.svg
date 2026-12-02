@@ -1,0 +1,59 @@
+<svg viewBox="0 0 720 500" role="img" aria-labelledby="fig-security-and-permissions-t fig-security-and-permissions-d">
+<title id="fig-security-and-permissions-t">The path of one request through sign-in and permission checks</title>
+<desc id="fig-security-and-permissions-d">On the left, identity: the session cookie, a session lookup in the database, then the person and their assurance level. On the right, a ladder of permission rungs for one key: owner-only key, in-app admin, explicit flag, role grant, catalogue default, legacy column. The first rung with an answer decides; if none answers, the request is denied with a 403.</desc>
+<defs>
+<marker id="fig-security-and-permissions-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="f-dim" d="M0 0L8 4L0 8z"/></marker>
+</defs>
+<g>
+<text class="t-head" x="20" y="20">Who is it?</text>
+<text class="t-dim" x="20" y="38">every request, before any handler</text>
+<rect class="f-surface s-line" x="20" y="52" width="280" height="66" rx="10"/>
+<text class="t-head" x="36" y="76">Session cookie</text>
+<text class="t-2" x="36" y="98">httpOnly, sent with every request</text>
+<rect class="f-surface s-line" x="20" y="150" width="280" height="110" rx="10"/>
+<text class="t-head" x="36" y="176">Session lookup</text>
+<text class="t-2" x="36" y="198">opaque token, stored hashed</text>
+<text class="t-2" x="36" y="218">checked in the database each time</text>
+<text class="t-2" x="36" y="238">revoked means signed out at once</text>
+<rect class="f-surface s-line" x="20" y="292" width="280" height="90" rx="10"/>
+<text class="t-head" x="36" y="318">Person and assurance</text>
+<text class="t-2" x="36" y="340">enrolled a second factor?</text>
+<text class="t-2" x="36" y="360">then prove it before anything else</text>
+<path class="s-dim w-2" d="M160 118V148" marker-end="url(#fig-security-and-permissions-a)"/>
+<path class="s-dim w-2" d="M160 260V290" marker-end="url(#fig-security-and-permissions-a)"/>
+<text class="t-dim" x="20" y="412">no live session: 401, sign in again</text>
+<text class="t-dim" x="20" y="432">factor not proven: the step-up screen</text>
+</g>
+<path class="s-dim w-2" d="M300 337H330V77H358" marker-end="url(#fig-security-and-permissions-a)"/>
+<g>
+<text class="t-head" x="360" y="20">May they do this?</text>
+<text class="t-dim" x="360" y="38">the first rung with an answer decides</text>
+<rect class="f-acc-tint s-acc" x="360" y="52" width="340" height="50" rx="8"/>
+<text class="t-head" x="376" y="73">1. Owner-only key?</text>
+<text class="t-2" x="376" y="92">only the person's own stored flag decides</text>
+<rect class="f-surface s-line" x="360" y="112" width="340" height="50" rx="8"/>
+<text class="t-head" x="376" y="133">2. In-app admin?</text>
+<text class="t-2" x="376" y="152">yes: allowed</text>
+<rect class="f-surface s-line" x="360" y="172" width="340" height="50" rx="8"/>
+<text class="t-head" x="376" y="193">3. Explicit flag for this person?</text>
+<text class="t-2" x="376" y="212">yes or no, set on their own row</text>
+<rect class="f-surface s-line" x="360" y="232" width="340" height="50" rx="8"/>
+<text class="t-head" x="376" y="253">4. Granted by a role they hold?</text>
+<text class="t-2" x="376" y="272">roles only grant; a role never denies</text>
+<rect class="f-surface s-line" x="360" y="292" width="340" height="50" rx="8"/>
+<text class="t-head" x="376" y="313">5. On by default in the catalogue?</text>
+<text class="t-2" x="376" y="332">by the end, a few views only</text>
+<rect class="f-surface s-line" x="360" y="352" width="340" height="50" rx="8"/>
+<text class="t-head" x="376" y="373">6. Old permission column set?</text>
+<text class="t-2" x="376" y="392">the first booleans, kept as a fallback</text>
+<path class="s-dim" d="M530 102V110"/>
+<path class="s-dim" d="M530 162V170"/>
+<path class="s-dim" d="M530 222V230"/>
+<path class="s-dim" d="M530 282V290"/>
+<path class="s-dim" d="M530 342V350"/>
+<path class="s-dim w-2" d="M530 402V422" marker-end="url(#fig-security-and-permissions-a)"/>
+<rect class="f-danger-tint s-danger" x="360" y="426" width="340" height="56" rx="8"/>
+<text class="t-head" x="376" y="449">Nothing answered: denied, 403</text>
+<text class="t-2" x="376" y="470">the gate refuses before the handler runs</text>
+</g>
+</svg>

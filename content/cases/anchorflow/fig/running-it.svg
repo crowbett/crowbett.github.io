@@ -1,0 +1,70 @@
+<svg viewBox="0 0 720 500" role="img" aria-labelledby="fig-running-it-t fig-running-it-d">
+<title id="fig-running-it-t">How a commit reached production, and how the data would come back</title>
+<desc id="fig-running-it-d">Top: a push to main passes one CI gate, Railway waits for green CI, and production runs migrations first on one backend replica. Middle: three nets added around Railway's deploy step; the reconciler and the scheduled verifier each caused an incident. Bottom: the recovery order at handoff, a point-in-time fork, then volume backups, then the offsite dump, each with how it failed first, and no scheduled restore drill.</desc>
+<defs>
+<marker id="fig-running-it-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="f-dim" d="M0 0L8 4L0 8z"/></marker>
+</defs>
+<g>
+<text class="t-dim t-mono" x="20" y="30">THE ONLY PATH TO PRODUCTION</text>
+<rect class="f-surface s-line" x="20" y="44" width="152" height="84" rx="10"/>
+<text class="t-head" x="36" y="70">Push to main</text>
+<text class="t-2" x="36" y="92">one concern</text>
+<text class="t-2" x="36" y="110">per commit</text>
+<rect class="f-surface s-line" x="196" y="44" width="152" height="84" rx="10"/>
+<text class="t-head" x="212" y="70">CI</text>
+<text class="t-2" x="212" y="92">one Gate job</text>
+<text class="t-2" x="212" y="110">must be green</text>
+<rect class="f-surface s-line" x="372" y="44" width="152" height="84" rx="10"/>
+<text class="t-head" x="388" y="70">Railway</text>
+<text class="t-2" x="388" y="92">waits for CI</text>
+<text class="t-2" x="388" y="110">no staging step</text>
+<rect class="f-block" x="548" y="44" width="152" height="84" rx="10"/>
+<text class="t-on t-head" x="564" y="70">Production</text>
+<text class="t-on" x="564" y="92">migrations first</text>
+<text class="t-on" x="564" y="110">one backend replica</text>
+<path class="s-dim w-2" d="M172 86H192" marker-end="url(#fig-running-it-a)"/>
+<path class="s-dim w-2" d="M348 86H368" marker-end="url(#fig-running-it-a)"/>
+<path class="s-dim w-2" d="M524 86H544" marker-end="url(#fig-running-it-a)"/>
+</g>
+<g>
+<path class="s-dim dash" d="M448 128V150M126 150H593M126 150V176M359 150V176M593 150V176"/>
+<text class="t-dim t-mono" x="20" y="166">NETS ADDED AROUND IT</text>
+<rect class="f-surface s-line" x="20" y="176" width="213" height="96" rx="10"/>
+<text class="t-head" x="36" y="202">Status override</text>
+<text class="t-2" x="36" y="224">CI posts its own green</text>
+<text class="t-2" x="36" y="242">after a Railway</text>
+<text class="t-2" x="36" y="260">cancel-loop</text>
+<rect class="f-danger-tint s-danger" x="253" y="176" width="213" height="96" rx="10"/>
+<text class="t-head" x="269" y="202">Reconciler</text>
+<text class="t-2" x="269" y="224">rescues skipped deploys</text>
+<text class="t-sig" x="269" y="242">deployed over one in</text>
+<text class="t-sig" x="269" y="260">flight: prod went dark</text>
+<rect class="f-danger-tint s-danger" x="487" y="176" width="213" height="96" rx="10"/>
+<text class="t-head" x="503" y="202">Scheduled verifier</text>
+<text class="t-2" x="503" y="224">redeploys a stale prod</text>
+<text class="t-sig" x="503" y="242">picked an old commit:</text>
+<text class="t-sig" x="503" y="260">served an old build</text>
+</g>
+<g>
+<text class="t-dim t-mono" x="20" y="312">RECOVERY ORDER AT HANDOFF</text>
+<rect class="f-sunken s-line" x="20" y="324" width="200" height="104" rx="10"/>
+<text class="t-head" x="36" y="350">PITR fork</text>
+<text class="t-2" x="36" y="372">into a new service</text>
+<text class="t-dim" x="36" y="396">failed first:</text>
+<text class="t-sig" x="36" y="414">the runbooks denied it</text>
+<rect class="f-sunken s-line" x="260" y="324" width="200" height="104" rx="10"/>
+<text class="t-head" x="276" y="350">Volume backups</text>
+<text class="t-2" x="276" y="372">daily and weekly</text>
+<text class="t-dim" x="276" y="396">failed first:</text>
+<text class="t-sig" x="276" y="414">lost at the cutover</text>
+<rect class="f-sunken s-line" x="500" y="324" width="200" height="104" rx="10"/>
+<text class="t-head" x="516" y="350">Offsite dump</text>
+<text class="t-2" x="516" y="372">nightly, off Railway</text>
+<text class="t-dim" x="516" y="396">failed first:</text>
+<text class="t-sig" x="516" y="414">crashed on its first run</text>
+<path class="s-dim w-2" d="M220 376H256" marker-end="url(#fig-running-it-a)"/>
+<path class="s-dim w-2" d="M460 376H496" marker-end="url(#fig-running-it-a)"/>
+<rect class="s-danger dash" x="20" y="448" width="680" height="40" rx="10" fill="none"/>
+<text class="t-sig mid" x="360" y="473">No restore drill on a schedule, from any tier</text>
+</g>
+</svg>

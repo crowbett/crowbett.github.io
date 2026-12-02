@@ -1,0 +1,54 @@
+<svg viewBox="0 0 720 440" role="img" aria-labelledby="fig-how-i-built-it-t fig-how-i-built-it-d">
+<title id="fig-how-i-built-it-t">The working loop</title>
+<desc id="fig-how-i-built-it-d">Six steps in a loop: my plan, a Claude Code session, review agents, the gate, production while the floor works, and a measurement that feeds the next plan. In the middle sits the first rule: inference is not measurement.</desc>
+<defs>
+<marker id="fig-how-i-built-it-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="f-dim" d="M0 0L8 4L0 8z"/></marker>
+</defs>
+<g>
+<rect class="f-surface s-line" x="20" y="16" width="200" height="76" rx="10"/>
+<text class="t-head" x="36" y="40">My plan</text>
+<text class="t-2" x="36" y="60">the problem, the design</text>
+<text class="t-2" x="36" y="78">what done looks like</text>
+<rect class="f-surface s-line" x="260" y="16" width="200" height="76" rx="10"/>
+<text class="t-head" x="276" y="40">Claude Code session</text>
+<text class="t-2" x="276" y="60">one concern per commit</text>
+<text class="t-2" x="276" y="78">sessions run in parallel</text>
+<rect class="f-surface s-line" x="500" y="16" width="200" height="76" rx="10"/>
+<text class="t-head" x="516" y="40">Review agents</text>
+<text class="t-2" x="516" y="60">read the diff for faults</text>
+<text class="t-2" x="516" y="78">fix, then review again</text>
+</g>
+<g>
+<rect class="f-surface s-line" x="500" y="348" width="200" height="76" rx="10"/>
+<text class="t-head" x="516" y="372">The gate</text>
+<text class="t-2" x="516" y="392">build, tests, integration</text>
+<text class="t-2" x="516" y="410">red holds the deploy</text>
+<rect class="f-acc-tint s-acc" x="260" y="348" width="200" height="76" rx="10"/>
+<text class="t-head" x="276" y="372">Production</text>
+<text class="t-2" x="276" y="392">main deploys itself</text>
+<text class="t-2" x="276" y="410">while the floor works</text>
+<rect class="f-surface s-line" x="20" y="348" width="200" height="76" rx="10"/>
+<text class="t-head" x="36" y="372">Measure</text>
+<text class="t-2" x="36" y="392">count it on production</text>
+<text class="t-2" x="36" y="410">or label it a guess</text>
+</g>
+<g>
+<path class="s-dim w-2" d="M220 54H256" marker-end="url(#fig-how-i-built-it-a)"/>
+<path class="s-dim w-2" d="M460 54H496" marker-end="url(#fig-how-i-built-it-a)"/>
+<path class="s-dim w-2" d="M600 92V344" marker-end="url(#fig-how-i-built-it-a)"/>
+<path class="s-dim w-2" d="M500 386H464" marker-end="url(#fig-how-i-built-it-a)"/>
+<path class="s-dim w-2" d="M260 386H224" marker-end="url(#fig-how-i-built-it-a)"/>
+<path class="s-dim w-2" d="M120 348V96" marker-end="url(#fig-how-i-built-it-a)"/>
+<text class="t-dim t-mono" x="610" y="224">if green</text>
+<text class="t-dim t-mono" x="128" y="224">next plan</text>
+</g>
+<g>
+<rect class="f-block" x="204" y="128" width="312" height="184" rx="14"/>
+<text class="t-on mid" x="360" y="168">the first rule</text>
+<text class="t-on t-big mid" x="360" y="208">Inference is not</text>
+<text class="t-on t-big mid" x="360" y="238">measurement</text>
+<line class="s-faint" x1="250" y1="258" x2="470" y2="258"/>
+<text class="t-on mid" x="360" y="282">every claim says what was</text>
+<text class="t-on mid" x="360" y="300">run, read or guessed</text>
+</g>
+</svg>

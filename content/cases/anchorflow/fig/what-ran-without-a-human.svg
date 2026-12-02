@@ -1,0 +1,71 @@
+<svg viewBox="0 0 720 512" role="img" aria-labelledby="fig-what-ran-without-a-human-t fig-what-ran-without-a-human-d">
+<title id="fig-what-ran-without-a-human-t">Work that ran on its own, and how it reached a person</title>
+<desc id="fig-what-ran-without-a-human-d">At every deploy an old and a new process run side by side, so a Redis leader lock decides which one runs the timed work. Inside one Go process, timed workers and the alert checker run only on the leader, while queue consumers run anywhere. Reports go to Slack, alerts to a Discord channel and errors to Sentry, which went dark when its quota ran out. Managers read the reports; alerts and errors help only if someone reads them, and fixes went back into the checks by hand.</desc>
+<defs>
+<marker id="fig-what-ran-without-a-human-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="f-dim" d="M0 0L8 4L0 8z"/></marker>
+</defs>
+<g>
+<rect class="f-surface s-line" x="20" y="16" width="320" height="56" rx="10"/>
+<text class="t-head" x="36" y="39">Every deploy</text>
+<text class="t-dim" x="36" y="58">old and new process side by side</text>
+<rect class="f-surface s-acc" x="380" y="16" width="320" height="56" rx="10"/>
+<text class="t-head" x="396" y="39">Redis leader lock</text>
+<text class="t-dim" x="396" y="58">one holder runs the clock</text>
+<path class="s-dim w-2" d="M340 44H378" marker-end="url(#fig-what-ran-without-a-human-a)"/>
+</g>
+<g>
+<rect class="s-line dash" fill="none" x="12" y="98" width="696" height="168" rx="12"/>
+<text class="t-dim t-mono" x="146" y="117">one Go process</text>
+<path class="s-acc w-2" d="M540 72V86M134 86H586" fill="none"/>
+<path class="s-acc w-2" d="M134 86V128" marker-end="url(#fig-what-ran-without-a-human-a)"/>
+<path class="s-acc w-2" d="M586 86V128" marker-end="url(#fig-what-ran-without-a-human-a)"/>
+<text class="t-acc" x="548" y="79">gates</text>
+<rect class="f-surface s-line" x="28" y="130" width="212" height="120" rx="10"/>
+<text class="t-head" x="44" y="154">Timed workers</text>
+<text class="t-acc" x="44" y="176">leader only</text>
+<text class="t-2" x="44" y="200">roster, sweeps,</text>
+<text class="t-2" x="44" y="220">reconcilers, reports</text>
+<rect class="f-surface s-line" x="254" y="130" width="212" height="120" rx="10"/>
+<text class="t-head" x="270" y="154">Queue consumers</text>
+<text class="t-dim" x="270" y="176">any process</text>
+<text class="t-2" x="270" y="200">webhooks, imports,</text>
+<text class="t-2" x="270" y="220">writeback</text>
+<rect class="f-acc-tint s-acc" x="480" y="130" width="212" height="120" rx="10"/>
+<text class="t-head" x="496" y="154">Alert checker</text>
+<text class="t-acc" x="496" y="176">leader only</text>
+<text class="t-2" x="496" y="200">every check, each tick</text>
+<text class="t-2" x="496" y="220">speaks when it changes</text>
+</g>
+<g>
+<path class="s-dim w-2" d="M134 250V306" marker-end="url(#fig-what-ran-without-a-human-a)"/>
+<path class="s-dim w-2" d="M360 250V306" marker-end="url(#fig-what-ran-without-a-human-a)"/>
+<path class="s-dim w-2" d="M586 250V306" marker-end="url(#fig-what-ran-without-a-human-a)"/>
+<text class="t-dim" x="144" y="284">reports</text>
+<text class="t-dim" x="370" y="284">errors</text>
+<text class="t-dim" x="596" y="284">alerts</text>
+<rect class="f-sunken" x="28" y="308" width="212" height="64" rx="10"/>
+<text class="t-head" x="44" y="332">Slack</text>
+<text class="t-dim" x="44" y="352">the Daily, the digests</text>
+<rect class="f-danger-tint s-danger dash" x="254" y="308" width="212" height="64" rx="10"/>
+<text class="t-head" x="270" y="332">Sentry</text>
+<text class="t-dim" x="270" y="352">until its quota ran out</text>
+<rect class="f-sunken" x="480" y="308" width="212" height="64" rx="10"/>
+<text class="t-head" x="496" y="332">Discord</text>
+<text class="t-dim" x="496" y="352">the alert channel</text>
+</g>
+<g>
+<path class="s-dim w-2" d="M134 372V420" marker-end="url(#fig-what-ran-without-a-human-a)"/>
+<path class="s-danger w-2 dash" d="M360 372V420" marker-end="url(#fig-what-ran-without-a-human-a)"/>
+<path class="s-dim w-2" d="M586 372V420" marker-end="url(#fig-what-ran-without-a-human-a)"/>
+<rect class="f-surface s-line" x="28" y="422" width="212" height="74" rx="10"/>
+<text class="t-head" x="44" y="446">Managers</text>
+<text class="t-2" x="44" y="468">read it each morning</text>
+<rect class="f-surface s-line" x="254" y="422" width="438" height="74" rx="10"/>
+<text class="t-head" x="270" y="446">A person on the other end</text>
+<text class="t-2" x="270" y="468">an alert helps only if someone reads it</text>
+<text class="t-2" x="270" y="486">nothing checked that Sentry still listened</text>
+<path class="s-acc w-2 dash" d="M692 460H706V190H694" fill="none" marker-end="url(#fig-what-ran-without-a-human-a)"/>
+<text class="t-acc end" x="700" y="402">fixes,</text>
+<text class="t-acc end" x="700" y="418">by hand</text>
+</g>
+</svg>
