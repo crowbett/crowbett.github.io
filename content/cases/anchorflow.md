@@ -24,7 +24,7 @@ This is the story of that system: built around how one company actually worked, 
 Each line below is my account of how the department worked on ShippingEasy, paired with what replaced it. [1]
 
 - **Fulfillment** (my department). Batches were assigned by hand, and I put bin locations on packing slips "so we kind of had a chance". Labels were printed before anyone knew whether the items were on the shelf. Afterwards, pickers scanned QR codes on phones and iPads [1], and a label was bought only at the pack station, once the order was in hand [7].
-- **Production**. Every morning someone exported an unshipped-products report and parsed it in Excel to decide which apparel to make. From 19 May a job at 00:05 pushed the night's full demand to production, replacing that upload [8].
+- **Production**. Every morning someone exported an unshipped-products report and parsed it in Excel to decide which apparel to make. From late May a job at 00:05 pushed the night's full demand to production, replacing that upload [8].
 - **Priority**. An order missing a unit got a sticky note with the SKU written on it, and a Google Sheet listed what production had to rush. It became a ledger that never pushes the same order line twice [25], and then the Bridge, which netted demand against stock and work already in progress [26].
 - **Customer service**. CS created manual orders in ShippingEasy, and once a manual label was printed that unit silently became a priority. Manual orders became their own explicit class in AnchorFlow [9].
 - **Inventory**. "How many of this are in the queue?" meant exporting a CSV, pasting it into Excel and building a pivot table for one product, about five minutes each time, by my count [1]. An unshipped-units-by-SKU report answered it for every product at once [10].
@@ -70,7 +70,7 @@ AnchorFlow is one Go service over PostgreSQL and Redis, a Next.js app on every s
 | 2026-01-27 | First commit of AnchorFlow [4] |
 | 2026-03-18 | The warehouse goes live on AnchorFlow, alongside ShippingEasy [5] |
 | 2026-05 | Orders labelled outside AnchorFlow fall to 55 for the month, from 16,660 in April [6] |
-| 2026-05-19 | The midnight roster replaces the morning upload [8] |
+| 2026-05-21 | The midnight roster fires every night at 00:05, replacing the morning upload [8] |
 | 2026-08-25 | Clerk is removed; sign-in runs on my own auth [22] |
 | 2026-09-01 | A read-only audit of everything that runs in production [23] |
 | 2026-09-08 | My last day |
@@ -96,7 +96,7 @@ I built it with Claude Code as my pair programmer throughout. I chose the proble
 5. `anchorflow` internal/coverage/registry.go:80 and internal/coverage/prompt.go:16 @4460c5f9e — the ShippingEasy cutover on 2026-03-18, first AnchorFlow shipped order at 2026-03-18 21:35:25Z
 6. `anchorflow` final production database, aggregate query — orders shipped with no AnchorFlow label: 16,660 placed in April 2026, 55 in May, measured 2026-12-02
 7. `anchorflow` fc12ee52f, c71b3112b — QR codes for bins (2026-03-03); "Labels are ONLY created at the pack station, never during picking" (2026-04-11)
-8. `anchorflow` 9e30c30f7 — midnight roster push at 00:05 replaces the operator-driven CSV upload, 2026-05-19
+8. `anchorflow` 9e30c30f7, 854aaf926 — midnight roster push at 00:05 replaces the operator-driven CSV upload, code landed 2026-05-19; firing nightly by 2026-05-21
 9. `anchorflow` b0911fb69 — manual order creation, and tracking which user packed each order, 2026-02-26
 10. `anchorflow` 46b77d232 — unshipped-products report by SKU, rebuilt 2026-04-21
 11. `anchorflow` f7a547cb0 — Shipped Products rollup, year to date 5,292 ms to 87 ms, measured on production, 2026-07-15

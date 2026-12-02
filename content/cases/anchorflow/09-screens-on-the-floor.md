@@ -1,15 +1,15 @@
 ---
 title: Screens on the floor
-summary: The wall TV went through fourteen design rounds between 7 and 24 August, judged from the floor at ten feet, under one rule: a person compares only to their own history.
+summary: The wall TV went through fourteen design rounds between 7 and 24 August, under one rule: a person compares only to their own history.
 figure: The wall's design rounds from 7 August to 9 September, read left to right and top to bottom; the outlined frame is the look on main at the end, the dashed one never merged.
 ---
-On ShippingEasy nobody on the floor could see their own work. It could not track users, so who had picked or packed what lived nowhere a picker could read it, by my account [1]. The alpha fixed that first: from January a TV on the floor showed a podium leaderboard, sized for all 11 workers [2].
+On ShippingEasy nobody on the floor could see their own work. ShippingEasy could not track users, by my account [1]. The alpha fixed that first: from January a TV on the floor showed a podium leaderboard, sized for all 11 workers [2].
 
-AnchorFlow's own wall went up on 7 August 2026 [3]. By 24 August it had been through fourteen design rounds on main, and a fifteenth, a rebuild on a branch, was paused at the handoff [4][5]. I judged every round on the TV itself, from where the floor stood [1]. The result I care about most is not in the database: the pickers and packers loved seeing their own data, by my account [1].
+AnchorFlow's own wall went up on 7 August 2026 [3]. By 24 August it had been through fourteen design rounds on main, and a fifteenth, a rebuild on a branch, was paused at the handoff [4][5]. The result I care about most is not in the database: the pickers and packers loved seeing their own data, by my account [1].
 
 ## Before the wall
 
-The January board belonged to the alpha. In AnchorFlow's first months each person's numbers lived on desk pages, and my attempts at a floor screen did not last. A hidden live view went through three looks in one night, a radar, a pipeline and a generic one, and I rejected all three; the commit that pulled it on 25 April says so in one line [6]. A wallboard TV mode for the dashboard shipped on 4 June and was gone the next day [7].
+The January board belonged to the alpha. In AnchorFlow's first months my attempts at a live screen did not last. A hidden live view went through three looks in one night, a radar, a pipeline and a generic one, and I rejected all three; the commit that pulled it on 25 April says so in one line [6]. A wallboard TV mode for the dashboard shipped on 4 June and was gone the next day [7].
 
 ## The dashboard, rebuilt until it held
 
@@ -19,20 +19,20 @@ The home dashboard was the first screen everyone saw, and I kept rebuilding it: 
 - **June.** Tiles you could drag and pin, and the one-day wallboard mode. On 30 June I removed the drag-and-drop for a static KPI grid [7].
 - **4 August.** The command center that lasted, built from one open-orders pass "so no two bands can disagree". It ran for admins for a day, then went to everyone, because "Two live dashboards would mean two sets of numbers to keep honest" [10].
 
-It ended as two objects, a table of stores and a shipped trend, and its header carries the rule that split the screens: "No named people anywhere — per-person output lives on the Team tab only." [11] Three days later the names went somewhere else: the wall.
+The rule was there from 4 August [10], and by the handoff the page was two objects, a table of stores and a shipped trend, under a header that still carries it: "No named people anywhere — per-person output lives on the Team tab only." [11] Three days later the names went somewhere else: the wall.
 
 ## The wall, round by round
 
-The repo records the room as "facts about the room and the hardware, not design decisions", established "by measurement and by failures on the glass": a fixed 1920×1080 canvas, no input device, and a screen "read at ten feet, mid-stride, by people walking past" [12]. The room was bright, where "blacks go grey; browser contrast ≠ room contrast" [13]. I designed it by watching the floor and looking at the glass during shifts, by my account [1].
+The repo records the room as "facts about the room and the hardware, not design decisions", established "by measurement and by failures on the glass": a fixed 1920×1080 canvas, no input device, and a screen "read at ten feet, mid-stride, by people walking past" [12]. The room was bright, where "blacks go grey; browser contrast ≠ room contrast" [13].
 
 ::figure
 
 - **7 August.** A dark ranked table that drew its own liveness lamp, "because a wall display that silently freezes is worse than one that is obviously broken" [3].
-- **9 August.** One scorecard per packer, because the table put five numbers on every row and "a passer-by had to parse all of them to find the one they came for" [14]. That evening I asked for a light board. The commit retracted an earlier comment, "a light board on a wall TV is glare", as "my inference about a room I have never seen, from someone who has" [15]. It is the plainest case of a rule I kept: inference is not measurement.
-- **17 to 20 August.** Six looks and five colourways went in as auditions. "Console was on the wall when the call came", and 1,118 lines of the rest came out [16].
+- **9 August.** One scorecard per packer, because the table put five numbers on every row and "a passer-by had to parse all of them to find the one they came for" [14]. That evening I asked for a light board. The assistant's commit retracted its own earlier comment, "a light board on a wall TV is glare", as "my inference about a room I have never seen, from someone who has" [15]. It is the plainest case of a rule I kept: inference is not measurement.
+- **17 to 20 August.** Six looks and five colourways went in as auditions. "Console was on the wall when the call came", and the rest came out, 1,118 lines from one file [16].
 - **20 August.** A generative wall: cards rotating through five slots, each on its own clock, in a look called Pit Wall [17]. The racing metaphor went too far, and that night I asked: "what is a LAP? it's an order. we have never used the word lap." Every racing word came off the glass [18].
 - **21 August.** My verdict that morning was "it just looks like every other dashboard. the goal was 1 of 1". The brief that followed set the method: "MOCK THE REAL OUTPUT first; he decides from pixels" [13]. I picked a dark umber ground called Asphalt, and the wall's design document was rewritten from the built wall [19].
-- **24 August.** A census found 20 of the wall's 26 cards were only a word and a number, so the cards got graphical forms. The same day a card titled "AGAINST THE BOOK", "our own codename leaked onto the glass", became "TODAY · LAST 90 DAYS" [20].
+- **24 August.** A census found 20 of the wall's 26 cards were only a word and a number, so the first cards got graphical forms. The same day a card titled "AGAINST THE BOOK", "our own codename leaked onto the glass", became "TODAY · LAST 90 DAYS" [20].
 - **2 September.** A rebuild called Main TV, one composed picture instead of a grid of cards, started on a branch. I paused it; the handoff records it as "Paused by the owner, not abandoned" [5].
 
 Taste set the look; measurement set the content. A carrier-mix card died because 90.3% of a week's labels were one service, and an inventory-motion card because 78% of tracked SKUs read out of stock. The day-rank card exists because only 6 of 63 days came within 20% of the record, so a gap would sit dead most days while a rank climbs all afternoon. Even the typeface was measured: Libre Franklin's digit widths differ ~28%, so every number that ticks in place uses Archivo [21].
@@ -41,7 +41,7 @@ Taste set the look; measurement set the content. A carrier-mix card died because
 
 ### Show today, even when it leaves the wall blank
 
-On 9 August I widened the board to 30 days and measured what that cost. A 30-day window moves 2-4% a day, and a live pack is "invisible against a total of 6,729". Today-only had its own problem: over 14 days not one pack landed on a Saturday or Sunday, and 90% of a weekday fell between 07:00 and 16:00 [22]. A board that switched modes on output came next, the same evening [22]. On 10 August I chose today only, with its cost written down: "the board is empty most evenings and every weekend… That is the honest state of the day it names." [23] I reversed it later for the live band alone, where an empty band had become a defect: "the wire is never empty" [24].
+On 9 August I widened the board to 30 days and measured what that cost. A 30-day window moves 2-4% a day, and a live pack is "invisible against a total of 6,729". Today-only had its own problem: over 14 days not one pack landed on a Saturday or Sunday, and 90% of a weekday fell between 07:00 and 16:00 [22]. A board that switched modes on output came next, the same evening [22]. On 10 August I chose today only, with its cost written down: "the board is empty most evenings and every weekend… That is the honest state of the day it names." [23] On 21 August I reversed a later rule, that an idle band shows nothing, for the live band alone: "an empty band is a defect" [24].
 
 ### Rank on units, and compare a person only to their own history
 
@@ -49,7 +49,7 @@ On 11 August I moved the ranking from orders to units, because "ranking on order
 
 ### The server decides; a phone steers
 
-The first wall picked its own board. On 10 August the desired state became a row per display that a phone writes and the screen rereads on every reconnect, and pins carry an expiry the server enforces, so "a slide nobody remembers setting cannot outlive the meeting" [28]. The reason was physical: the TV had "one power button and no remote", so every setting sat behind a menu nothing could reach [29]. By 24 August the wall's 32 cards could be switched on and off a screen without a deploy [30].
+The first wall picked its own board. On 10 August the desired state became a row per display that a phone writes and the screen rereads on every reconnect, and pins carry an expiry the server enforces, so "a slide nobody remembers setting cannot outlive the meeting" [28]. Separately, the TV had "one power button and no remote", so the Pi that drives it learned to reach the TV's own settings over the network [29]. By 24 August every one of the 32 entries in the wall's card registry could be switched on and off a screen without a deploy [30].
 
 ## What broke
 
@@ -66,7 +66,7 @@ On 21 August the wall carried "shipped today 2238" and "shipped so far today 223
 | What | Measured |
 |---|---|
 | commits to the home dashboard page by the handoff | 112 [8] |
-| wall design rounds merged to main, plus one paused branch | fourteen [4] |
+| wall design rounds merged to main | fourteen, plus one paused branch [4] |
 | the 30-day pack total a live pack disappeared into | 6,729 [22] |
 | wall open-work query vs the dashboard-shaped one | 6,984 vs 353,216 buffers, ~110 vs 635 ms [28] |
 | picks on the wall, matching the picker rows | 1,542 across nine hours [33] |
@@ -83,12 +83,12 @@ On 21 August the wall carried "shipped today 2238" and "shipped so far today 223
 
 ## Sources
 
-1. My own account, recorded 2026-12-02 — not a measurement. ShippingEasy could not track users; I judged the wall from the floor; pickers and packers loved seeing their own data.
+1. My own account, recorded 2026-12-02 — not a measurement. ShippingEasy could not track users; pickers and packers loved seeing their own data.
 2. `worker-dashboard-go` (the Go alpha) 440a2be, c33ebac — kiosk podium leaderboard on the floor TV, sized for all 11 workers, 2026-01-08
 3. `anchorflow` b9a722df6 — the `/kiosk` packer board with its own liveness lamp, 2026-08-07
 4. `anchorflow` main history, b9a722df6 to 71b00e1df — fourteen design rounds of the wall merged to main, 2026-08-07 to 2026-08-24, counted 2026-12-02 from commit history
 5. `anchorflow` docs/HANDOFF.md:106@4460c5f9e — the Main TV rebuild on an unmerged branch as one composed picture, "Paused by the owner, not abandoned"; the fifteenth round, with branch commits dated 2026-09-02 to 2026-09-09
-6. `anchorflow` faf54e90c — hidden live view removed: "User rejected three visual swings (radar, pipeline, generic)", 2026-04-25
+6. `anchorflow` 1d2ba4325, 8be413474, cbaf076b6, faf54e90c — three looks for a hidden live ops view, 2026-04-24 23:42 to 2026-04-25 00:45; removed: "User rejected three visual swings (radar, pipeline, generic)", 2026-04-25
 7. `anchorflow` 21c333f28, 74c028a7c, 9f673ea72 — tile drag and wallboard TV mode (2026-06-04), the view-mode control removed (2026-06-05), static KPI grid with edit-layout dropped (2026-06-30)
 8. `anchorflow` main history — 112 commits to web/app/dashboard/page.tsx up to 4460c5f9e, measured 2026-12-02 by `git log --follow`
 9. `anchorflow` f787add75, 7d0fbce32 — dashboard as launchpad with 4 action cards (2026-04-02); dense command center, all 6 sections (2026-04-03)
@@ -106,7 +106,7 @@ On 21 August the wall carried "shipped today 2238" and "shipped so far today 223
 21. `anchorflow` web/components/kiosk/DESIGN.md:161-165,355-356,363-366@4460c5f9e — Libre Franklin digit widths differ ~28%; 6 of 63 days within 20% of the record; 90.3% of a week's labels one service; 78% of tracked SKUs out of stock
 22. `anchorflow` 54f839c85, 0d8d721e7 — 30-day window, then a two-mode board (2026-08-09); the window moves 2-4% a day against 6,729 packs; no pack on a weekend in 14 days, 90% of a weekday 07:00-16:00, measured on production
 23. `anchorflow` 5de2774ea — daily-only board, 2026-08-10
-24. `anchorflow` 9004ef754 — "the wire is never empty", 2026-08-22
+24. `anchorflow` 9004ef754 — "the wire is never empty"; "2026-08-21: an empty band is a defect", committed 2026-08-22
 25. `anchorflow` acd6f9146 — ranking moves from orders to units, 2026-08-11
 26. `anchorflow` web/components/kiosk/DESIGN.md:94-95,261,395-396@4460c5f9e — own-pace green for a person above their own 30-day pace, the leader never bigger, "a person compares only to their own history"
 27. `anchorflow` 563932990 — rosters page through themselves, "+13 more" (owner, 2026-08-24)
@@ -116,6 +116,6 @@ On 21 August the wall carried "shipped today 2238" and "shipped so far today 223
 31. `anchorflow` c8f95fe2e — the wall said reconnecting for an hour; photographed 07:09 on 2026-08-12; 150s stale watchdog
 32. `anchorflow` b9b02d106 — "shipped today 2238" vs "shipped so far today 2239" (2,238 vs 2,239); seven registry entries on TTLs 1m to 15m, measured on production 2026-08-21
 33. `anchorflow` 459af7c61 — picking on the wall: 1,542 picks across nine hours, matching the picker rows; the wall once said 2,660 queued over a real queue of 218, 2026-08-17
-34. `anchorflow` f19e8c2ab — wall cold start 18.5s serial to 5.8s measured on production, 2026-08-24
+34. `anchorflow` f19e8c2ab — wall cold start 18.5s serial, measured against production; 5.8s after, 2026-08-24
 
 Source is private; available on request.

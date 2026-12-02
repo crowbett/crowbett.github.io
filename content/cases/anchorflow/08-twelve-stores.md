@@ -3,7 +3,7 @@ title: Twelve stores and the Shopify integration
 summary: I swapped the Shopify integration for the label vendor's connector, restored it about 27 hours later, then rewrote its webhook lock four times.
 figure: The path of a Shopify order webhook by September 2026, with four checks at the door, then a lock and a claim table that decide whether an order is new.
 ---
-The company sold through twelve online stores: eleven on Shopify and one on WooCommerce [2]. Eleven of them sent orders, unevenly. The largest sent 49.7% of all orders, the top three 80.9% and the top five 96.5%, and four stores sent under 1% each [3]. Every order the floor picked came through the store integration, and for about 27 hours in March 2026 I gave it away: I deleted it in favour of the label vendor's connector, then restored it the next afternoon [9][10].
+The company sold through twelve online stores: eleven on Shopify and one on WooCommerce [2]. Eleven of them sent orders, unevenly. Over the orders received to 8 October, the largest sent 49.7%, the top three 80.9% and the top five 96.5%, and four stores sent under 1% each [3]. Nearly every order the floor picked came through the store integration, and for about 27 hours in March 2026 I gave it away: I deleted it in favour of the label vendor's connector, then restored it the next afternoon [9][10].
 
 Keeping it meant keeping its hardest problem: receiving each order exactly once. The lock that guarded it was rewritten four times between 26 March and 9 June [18][19][20][22], and the fix that held was to stop trusting the lock and let the database refuse a second claim on the same order [22].
 
@@ -17,7 +17,7 @@ The early integration trusted the network. Fulfillment and tracking went back to
 
 On the morning of 12 March, the week before go-live, I wrote a design to replace the direct integration with ShipStation/ShipEngine's Order Sources: stores connected in the vendor's dashboard, orders read through its API, writeback handled for us. Its case was "Single API key. No per-store credentials. No token refresh." [8] By 11:11 it was implemented, and the commit "Removed ~9,300 lines of Shopify client, sync service, OAuth handlers" [9].
 
-At 13:05 the next day a new design appeared, a rebuild, with the line "Replaces: ShipEngine Order Sources approach (removed)". Within the hour the Shopify client was back from git history and the vendor's order-source code was gone [10]. The commits record no reason. By my account, the vendor's Shopify order source was poor, and a full Shopify module of our own could be tailored to how the company worked. Restoring it "ended up being the right choice" [1].
+At 13:05 the next day a new design appeared, a rebuild, with the line "Replaces: ShipEngine Order Sources approach (removed)". Within about an hour the Shopify client was back from git history and the vendor's order-source code was gone [10]. The commits record no reason. By my account, the vendor's Shopify order source was poor, and a full Shopify module of our own could be tailored to how the company worked. Restoring it "ended up being the right choice" [1].
 
 The tailoring shows in what the module became: by 1 September `shopify_sync.go` was 4,281 lines and the most-churned file in the repository, with 83 touches since June. I split it into nine files by what it did: order ingest, bundle expansion, product sync, webhook registration, fulfillment writeback, reconciliation, digital-line fulfillment, and importing orders shipped elsewhere [11].
 
@@ -25,7 +25,7 @@ The tailoring shows in what the module became: by 1 September `shopify_sync.go` 
 
 ::figure
 
-Four checks sit at the door, in the order the handler runs them: the signature, an age limit of six hours, the delivery-id ledger, and a check that the delivery was minted for the store it addressed [23]. The last came from the 1 September security audit, after a delivery signed for one store was shown to verify when replayed at another store's URL [24]. Behind the door, a lock and a claim table decide whether an order is new. The lock took four rewrites.
+Four checks sit at the door, in the order the handler runs them: the signature, an age limit of six hours, the delivery-id ledger, and a check that the delivery was minted for the store it addressed [23]. The last came from the 1 September security audit, after a delivery signed for one store was shown to verify when replayed at another store's URL, if both stores shared the fallback client secret [24]. Behind the door, a lock and a claim table decide whether an order is new. The lock took four rewrites.
 
 - **26 March.** Concurrent webhooks for one order could both pass a check-then-create, so I serialized them with a Postgres advisory lock [18].
 - **27 March.** The blocking lock hit the 10s `lock_timeout`, so it became a try-lock that returned at once [18].
@@ -33,7 +33,7 @@ Four checks sit at the door, in the order the handler runs them: the signature, 
 - **2 May.** The Redis lock failed fast. Shopify retries and upsell apps fire bursts for one order, so the second webhook of every burst went to a dead-letter table: "15,590 unresolved entries had accumulated", and about 12-15 live orders were missing upsell items the packer never saw [20]. The lock became blocking, with a 25s wait. Replaying the backlog then returned "984/1000 failures": an update for an unknown order redirected to create, which tried to take the lock it already held [21].
 - **9 June.** The lock value became an ownership token, released by compare-and-delete, and its TTL went from 30s to 120s [22].
 
-The same 9 June commit made the lock matter less. When I partitioned `orders` by month in March, Postgres could no longer enforce the unique index on store and Shopify order id, because it left out the partition key. From then on an exists-check behind the lock was the only protection, and it searched only the last 90 days, so a webhook for an older order could re-create it. Production held 16 duplicate orders from before the lock, created 2 ms apart [22].
+The same 9 June commit made the lock matter less. When I partitioned `orders` by month in March [33], Postgres could no longer enforce the unique index on store and Shopify order id, because it left out the partition key. From then on an exists-check behind the lock was the only protection, and it searched only the last 90 days, so a webhook for an older order could re-create it. Production held 16 duplicate orders from before the lock, created 2 ms apart [22].
 
 ## Decisions
 
@@ -63,7 +63,7 @@ Registration now deletes extras and keeps the original [30], migration 390 put a
 
 ### The five-minute gate
 
-On 28 April I added replay protection that refused any webhook whose `X-Shopify-Triggered-At` was more than five minutes old [25]. That header is the event time and does not change on redelivery, and Shopify retries a failed delivery 8x over 4 hours. So every retry of a webhook fired during a restart was refused. On 28 May two orders created minutes after a backend restart were lost this way, and stayed invisible until the customer called 13 days later; production logs showed the same burst of rejections after every deploy [26]. On 10 June I widened the gate to 6 hours, leaving replays of processed deliveries to the ledger [26], and added the hourly sweep for anything retries can't cover [27].
+On 28 April I added replay protection that refused any webhook whose `X-Shopify-Triggered-At` was more than five minutes old [25]. That header is the event time and does not change on redelivery, and Shopify retries a failed delivery 8x over 4 hours. So every retry of a webhook fired during a restart or outage longer than five minutes was refused [26]. On 28 May two orders created minutes after a backend restart were lost this way, and stayed invisible until the customer called 13 days later; production logs showed the same burst of rejections after every deploy [26]. On 10 June I widened the gate to 6 hours, leaving replays of processed deliveries to the ledger [26], and added the hourly sweep for anything retries can't cover [27].
 
 ## What it measured
 
@@ -90,7 +90,7 @@ On 28 April I added replay protection that refused any webhook whose `X-Shopify-
 
 1. My own account, recorded 2026-12-02 — not a measurement. ShippingEasy's pains; why I restored the Shopify module (the vendor's Shopify order source was poor; our own could be tailored to the company); restoring it "ended up being the right choice".
 2. `anchorflow` final production database, aggregate query — 12 stores: 11 Shopify, 1 WooCommerce; 11 sent orders; the WooCommerce store sent 4 orders, 2026-06-03 to 2026-08-27, measured 2026-12-02
-3. `anchorflow` final production database, aggregate query — orders per store by rank: largest 49.7%, top three 80.9%, top five 96.5%; four stores under 1% each, measured 2026-12-02
+3. `anchorflow` final production database, aggregate query — orders per store by rank: largest 49.7%, top three 80.9%, top five 96.5%; four stores under 1%; not-deleted orders 2026-03-18 to 2026-10-08 each, measured 2026-12-02
 4. `anchorflow` e0ca18220 MIGRATION_PLAN.md — "Sync lag (labels print before orders appear in system)", "12 separate store syncs with rate limiting issues (120 req/min)", order sync by polling with a 30s lag, 2026-01-27
 5. `anchorflow` 28e2ce936 — Shopify order sync with OAuth and webhooks, 2026-01-27
 6. `anchorflow` 408ad284a — fulfillment and tracking pushed to Shopify "as a best-effort async call", 2026-02-23
@@ -120,5 +120,6 @@ On 28 April I added replay protection that refused any webhook whose `X-Shopify-
 30. `anchorflow` f85cc02cd, 4d40e061e — webhook registration was create-only; eight duplicate subscription rows across five stores, 2026-03-18 to 2026-05-27; registration now deletes extras and keeps the original, 2026-08-18
 31. `anchorflow` internal/database/migrations/390_shopify_webhooks_one_per_topic.up.sql:1-40@4460c5f9e — 62,831 deliveries in 24h across five stores, 35,127 (55.9%) under a second after the previous delivery of the same store and topic, against 0-31% for single-subscription stores, measured on production 2026-08-18; unique index on store and topic
 32. `anchorflow` 187d01df5 — the webhook audit runs at boot; a 6h ticker reset by every deploy never fired on a day with five deploys; "A repair that only runs when nobody deploys is not a scheduled repair.", 2026-08-18
+33. `anchorflow` e832359a3 — orders partitioned by monthly range on `created_at`, 2026-03-11
 
 Source is private; available on request.
