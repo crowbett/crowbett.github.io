@@ -54,6 +54,9 @@ if (fig) {
   let pool = [];
   let info = null;
   let running = false;
+  // Bumped by every stop: a run from before it drains and leaves the stage to
+  // the next, so scrolling away and back mid-pass resumes it.
+  let gen = 0;
   let loop = Promise.resolve();
   let passes = 0;
   let meter = [];
@@ -104,8 +107,8 @@ if (fig) {
 
   // One copy's loop: re-aim when the camera moved, sweep after an orbit, then
   // trace its stripes pass after pass, both strategies each time.
-  async function work(w) {
-    while (running && !(w.aim === aim && !w.sweep.length && w.passes >= max())) {
+  async function work(w, me) {
+    while (running && me === gen && !(w.aim === aim && !w.sweep.length && w.passes >= max())) {
       if (w.aim !== aim || (w.settle && !w.sweep.length)) {
         const to = aim;
         await w.demo.call("camera", parse(to));
@@ -154,8 +157,16 @@ if (fig) {
   }
   const parse = (k) => { const [yaw, pitch] = k.split(",").map(Number); return { yaw, pitch }; };
 
+  const halt = (failed) => {
+    delete fig.dataset.running;
+    if (failed) run.textContent = "Try again";
+    else if (finished()) { state.textContent = `rendered here, ${fmt(passes)} spp`; run.hidden = true; }
+    else if (passes) { run.textContent = "Resume"; state.textContent = `paused, ${fmt(passes)} spp`; }
+    else run.textContent = "Render it here";
+  };
   async function go() {
-    if (!running) return;
+    if (!running) { halt(false); return; }
+    const me = gen;
     fig.dataset.running = "";
     run.textContent = "Pause";
     let failed = false;
@@ -183,7 +194,7 @@ if (fig) {
         }
         if (hint && !turned) hint.hidden = false;
       }
-      await Promise.all(pool.map(work));
+      await Promise.all(pool.map((w) => work(w, me)));
     } catch (err) {
       failed = true;
       status.textContent = err.message;
@@ -192,16 +203,15 @@ if (fig) {
       traced = "";
       passes = 0;
     } finally {
-      running = false;
-      delete fig.dataset.running;
-      if (failed) run.textContent = "Try again";
-      else if (finished()) { state.textContent = `rendered here, ${fmt(passes)} spp`; run.hidden = true; }
-      else if (passes) { run.textContent = "Resume"; state.textContent = `paused, ${fmt(passes)} spp`; }
-      else run.textContent = "Render it here";
+      // Restarted while draining: the run queued behind this one takes over.
+      if (!running || me === gen) {
+        running = false;
+        halt(failed);
+      }
     }
   }
   const start = () => { if (!running && !finished()) { running = true; loop = loop.then(go); } };
-  const stop = () => { running = false; return loop; };
+  const stop = () => { running = false; gen++; return loop; };
 
   run.addEventListener("click", () => {
     if (running) { wanted = false; stop(); } else { wanted = true; start(); }
@@ -238,6 +248,7 @@ if (fig) {
   }
   const loaded = document.readyState === "complete" ? Promise.resolve() : new Promise((r) => addEventListener("load", r, { once: true }));
   // Running while the picture is on screen and the work sheet has not slid over it.
+  // An observer can hand over several entries at once; the last is the current one.
   let shown = false;
   let covered = false;
   const update = () => {
@@ -245,9 +256,9 @@ if (fig) {
     if (!visible) stop();
     else loaded.then(() => { if (wanted && visible && !document.hidden) start(); });
   };
-  new IntersectionObserver(([e]) => { shown = e.isIntersecting; update(); }, { threshold: 0.25 }).observe(view);
+  new IntersectionObserver((es) => { shown = es.at(-1).isIntersecting; update(); }, { threshold: 0.25 }).observe(view);
   const work0 = document.querySelector(".play, #work");
-  if (work0) new IntersectionObserver(([e]) => { covered = e.isIntersecting; update(); }, { rootMargin: "0px 0px -60% 0px" }).observe(work0);
+  if (work0) new IntersectionObserver((es) => { covered = es.at(-1).isIntersecting; update(); }, { rootMargin: "0px 0px -60% 0px" }).observe(work0);
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) stop();
     else if (wanted && visible) start();

@@ -49,8 +49,8 @@ if (head) {
       } else pause(v);
     };
   }
-  new IntersectionObserver(([e]) => { seen = e.isIntersecting; update(); }, { threshold: 0.2 }).observe(head.querySelector(".ph-fig"));
-  if (sheet) new IntersectionObserver(([e]) => { covered = e.isIntersecting; update(); }, { rootMargin: "0px 0px -55% 0px" }).observe(sheet);
+  new IntersectionObserver((es) => { seen = es.at(-1).isIntersecting; update(); }, { threshold: 0.2 }).observe(head.querySelector(".ph-fig"));
+  if (sheet) new IntersectionObserver((es) => { covered = es.at(-1).isIntersecting; update(); }, { rootMargin: "0px 0px -55% 0px" }).observe(sheet);
   document.addEventListener("visibilitychange", () => update());
 }
 
