@@ -40,16 +40,16 @@ Measured on the final production database unless noted. The floor's label era ra
 | What | Measured |
 |---|---|
 | orders labelled in AnchorFlow | 319,584 [14] |
-| postage bought through it | $2,164,473 [15] |
+| postage bought through it | $2,164,335 [15] |
 | orders labelled on the median weekday, April to August | 2,762 [16] |
 | orders labelled on the busiest day, 4 May | 5,615 [16] |
-| of all orders placed in the midnight hour | 54.9% [17] |
+| of all orders arrived in the midnight hour | 54.0% [17] |
 | median order to label for stock-only orders, by month | 9.4–10.6 h [18] |
 | stores: 11 on Shopify, 1 on WooCommerce | 12 [19] |
 | tables in the database, 218 counting monthly partitions | 149 [20] |
 | days with a commit, first commit to my last day | 175 of 225 [21] |
 
-Most of the company's orders were supplement subscriptions that renewed just after midnight. 216,032 of the 393,764 orders came in between 00:00 and 00:59, and 96.0% of those carried a subscription tag [17]. That one fact shaped the whole system: a midnight roster of exactly what had come in and what apparel had to be made, a morning wave on the floor, and a day measured in hours from order to label.
+Most of the company's orders were supplement subscriptions that renewed just after midnight. 213,739 of the 395,650 orders arrived between 00:00 and 00:59 [17], and 96.0% of the orders placed in that hour carried a subscription tag [27]. That one fact shaped the whole system: a midnight roster of exactly what had come in and what apparel had to be made, a morning wave on the floor, and a day measured in hours from order to label.
 
 By my account about 14 pickers and packers, about 10 people in customer service, 8 to 10 managers and 2 in production used it [1].
 
@@ -102,10 +102,10 @@ I built it with Claude Code as my pair programmer throughout. I chose the proble
 11. `anchorflow` f7a547cb0 — Shipped Products rollup, year to date 5,292 ms to 87 ms, measured on production, 2026-07-15
 12. `anchorflow` 9486cf4ce — The Daily, a 06:00 weekday report on yesterday and today, 2026-07-15
 13. `anchorflow` final production database, aggregate query — Slack agent sessions asked by people: 328 in July 2026, 273 in August, measured 2026-12-02
-14. `anchorflow` final production database, aggregate query — 319,584 labelled orders (label set, not deleted); last label 2026-09-15, measured 2026-12-02
-15. `anchorflow` final production database, aggregate query — postage $2,164,473.03 over every labelled order (319,609, including 25 later deleted), measured 2026-12-02
-16. `anchorflow` final production database, aggregate query — weekdays April to August 2026: median 2,762 orders labelled a day, maximum 5,615 on 2026-05-04, measured 2026-12-02
-17. `anchorflow` final production database, aggregate query — 216,032 of 393,764 orders (54.9%) placed 00:00–00:59 Chicago time, 207,347 (96.0%) of them with a subscription tag; orders placed 2026-03-18 to 2026-10-08, measured 2026-12-02
+14. `anchorflow` final production database, aggregate export of labels per day — 319,584 labelled orders (label set, not deleted), 2026-03-23 to 2026-09-15, measured 2026-12-02
+15. `anchorflow` final production database, aggregate export of labels and postage per day — postage $2,164,335.61 over the 319,584 labelled orders, measured 2026-12-02
+16. `anchorflow` final production database, aggregate export of labels per day — weekdays April to August 2026: median 2,762 orders labelled a day; maximum 5,615 on 2026-05-04, measured 2026-12-02
+17. `anchorflow` final production database, aggregate export of order arrivals by weekday and hour — 213,739 of 395,650 orders (54.0%) arrived 00:00–00:59 Chicago time, 2026-03-18 to 2026-10-08, measured 2026-12-02
 18. `anchorflow` final production database, aggregate query — orders with no production units, placed 2026-05-20 to 2026-09-10: median order to label 9.4 to 10.6 hours by month, measured 2026-12-02
 19. `anchorflow` final production database, aggregate query — 12 stores: 11 Shopify, 1 WooCommerce, measured 2026-12-02
 20. `anchorflow` final production database, aggregate query — 149 logical tables, 218 base tables counting monthly partitions, measured 2026-12-02
@@ -115,5 +115,6 @@ I built it with Claude Code as my pair programmer throughout. I chose the proble
 24. `anchorflow` docs/HANDOFF.md@4460c5f9e — the handoff, "Last verified: 2026-09-09"
 25. `anchorflow` 02cc27598 — the manual priority pusher and its `priority_sends` ledger, deduplicated per order line, 2026-07-03
 26. `anchorflow` 3f9931eb0 — the needs compute behind the Bridge, 2026-07-21
+27. `anchorflow` final production database, aggregate query — of the 216,032 orders placed 00:00–00:59 Chicago time, 207,347 (96.0%) carried a subscription tag, measured 2026-12-02
 
 Source is private; available on request.

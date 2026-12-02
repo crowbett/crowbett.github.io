@@ -6,8 +6,8 @@
 </defs>
 <g>
 <rect class="f-surface s-line" x="20" y="12" width="210" height="52" rx="10"/>
-<text class="t-head" x="36" y="34">12 stores</text>
-<text class="t-dim" x="36" y="52">11 Shopify, 1 WooCommerce</text>
+<text class="t-head" x="36" y="34">The stores</text>
+<text class="t-dim" x="36" y="52">Shopify and WooCommerce</text>
 <rect class="f-surface s-line" x="490" y="12" width="210" height="52" rx="10"/>
 <text class="t-head" x="506" y="34">Carriers</text>
 <text class="t-dim" x="506" y="52">USPS and UPS, via ShipStation</text>

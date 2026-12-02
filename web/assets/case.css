@@ -59,9 +59,9 @@
 .ch-pager a:hover { box-shadow: 0 0 0 1px var(--accent); }
 .ch-pager .pg-k { font: 400 var(--t-label)/1.4 var(--mono); color: var(--text-3); }
 .ch-pager .pg-t { font: 700 var(--t-body)/1.25 var(--sans); }
-.ch-pager [rel=prev] .pg-k::before { content: "â† "; }
+.ch-pager [rel=prev] .pg-k::before { content: "\2190\00a0"; }
 .ch-pager [rel=next] { grid-column: 2; text-align: end; }
-.ch-pager [rel=next] .pg-k::after { content: " â†’"; }
+.ch-pager [rel=next] .pg-k::after { content: "\00a0\2192"; }
 
 .case-body table { width: 100%; margin: 0 0 var(--sp-5); border-collapse: collapse; font-size: var(--t-small); font-variant-numeric: tabular-nums; }
 .case-body th, .case-body td { padding: var(--sp-2) var(--sp-3) var(--sp-2) 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
@@ -125,7 +125,7 @@
 .case-start a { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-1) var(--sp-3); padding: var(--sp-3) var(--sp-4); border-radius: var(--r-2); background: var(--block); color: var(--on-block); font-size: var(--t-small); text-decoration: none; transition: var(--tr); }
 .case-start a:hover { background: var(--block-hover); }
 .case-start span { font: 700 var(--t-body)/1.2 var(--sans); }
-.case-start span::after { content: " â†’"; }
+.case-start span::after { content: "\00a0\2192"; }
 @media (max-width: 40rem) {
   .case-body table.stats tbody { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .case-body table.stats tr:last-child:nth-child(odd) { grid-column: 1 / -1; }
