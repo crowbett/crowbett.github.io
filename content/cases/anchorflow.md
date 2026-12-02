@@ -57,7 +57,7 @@ By my account about 14 pickers and packers, about 10 people in customer service,
 
 ::figure
 
-AnchorFlow is one Go service over PostgreSQL and Redis, a Next.js app on every screen, and print agents at the pack stations. Orders arrive from the stores by webhook; labels are bought through the ShipStation API; the night's demand goes to production; Slack carries the alerts, the morning report and an agent that answers questions from the data. Every department in the figure worked in the same database, so a question that once took an export and a pivot table became a query.
+AnchorFlow is one Go service over PostgreSQL and Redis, a Next.js app on every screen, and print agents at the pack stations. Orders arrive from the stores by webhook; labels are bought through the ShipStation API; the night's demand goes to production; Slack carries the morning report and an agent that answers questions from the data, and Discord carries the alerts. Every department in the figure worked in the same database, so a question that once took an export and a pivot table became a query.
 
 ## Timeline
 

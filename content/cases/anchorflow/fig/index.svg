@@ -70,7 +70,7 @@
 <path class="s-dim w-2" d="M360 412V440M125 440H595M125 440V456M360 440V456M595 440V456"/>
 <rect class="f-sunken" x="20" y="456" width="210" height="52" rx="10"/>
 <text class="t-head" x="36" y="478">Slack</text>
-<text class="t-dim" x="36" y="496">alerts, the Daily, the agent</text>
+<text class="t-dim" x="36" y="496">the Daily and the agent</text>
 <rect class="f-sunken" x="255" y="456" width="210" height="52" rx="10"/>
 <text class="t-head" x="271" y="478">ReturnGO</text>
 <text class="t-dim" x="271" y="496">returns, mirrored in</text>
