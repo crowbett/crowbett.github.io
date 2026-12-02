@@ -424,8 +424,8 @@ if (root) {
   // A touch steers by dragging; a second finger, or a quick tap, dashes.
   canvas.addEventListener("pointerup", (e) => { if (playing && e.pointerType === "touch") dash = true; });
 
-  new IntersectionObserver(([e]) => {
-    visible = e.isIntersecting;
+  new IntersectionObserver((es) => {
+    visible = es.at(-1).isIntersecting;
     if (visible && !demo && !reduced && !lean) boot();
     wake();
   }, { threshold: 0.35 }).observe(canvas);

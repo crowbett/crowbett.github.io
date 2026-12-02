@@ -258,8 +258,8 @@ function autostart(section) {
   const note = section.querySelector("[data-demo-note]");
   if (note) note.dataset.auto = "";
   const arm = () => {
-    const io = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return;
+    const io = new IntersectionObserver((es) => {
+      if (!es.at(-1).isIntersecting) return;
       io.disconnect();
       if (!button.disabled && !("demoReady" in section.dataset) && !("demoError" in section.dataset)) start(section, { auto: true });
     }, { threshold: 0.25 });
