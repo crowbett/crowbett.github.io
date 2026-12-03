@@ -54,6 +54,30 @@ By late August the fit engine's silence had causes no geometry could touch. Over
 
 The same afternoon, at 15:56, I reversed half of that. I wanted every package to get an answer ("the whole goal is 100% suggest/enforced rate"), and I added fallback rungs below the trusted ones: the fit engine outside its live slices at 56.2%, then classes, unit-count band and the house default at 63.1%, 10.5% and 0.2%. What separated them from the cut tier was the stamp: each rung wrote its own source on the shipment, so its accuracy was graded apart from the trusted numbers [19]. From 28 August to 15 September, shape history answered 1,471 shipments and was taken on 1,056; the open fit rung answered 1,904 and was taken on 1,355 [16]. On 8 September a replay settled the order of the top rungs: on fit baskets the floor's own history agreed 86.6% and the engine 87.9%, so "The shape rung does not belong ahead of fit." [24]
 
+At handoff the ladder was one function: each rung returned nothing when it was not sure, and the order fell to the next [27].
+
+```go
+	if len(rules) > 0 {
+		sug, err = s.matchWithRules(ctx, orgID, units, total, rules)
+	} else {
+		sug, err = s.fitSuggest(ctx, orgID, units)
+	}
+	if err != nil || sug != nil {
+		return sug, err
+	}
+
+	sug, err = s.shapeSuggest(ctx, orgID, units)
+	if err != nil || sug != nil {
+		return sug, err
+	}
+
+	sug, err = s.fitOpenSuggest(ctx, orgID, units)
+	if err != nil || sug != nil {
+		return sug, err
+	}
+	return s.shapeFallback(ctx, orgID, units)
+```
+
 ## What broke
 
 ### The pilot that recorded nothing
@@ -111,5 +135,6 @@ The box the packer picked then went into the rate request, which is [chapter 5](
 24. `anchorflow` 64a379cac — snapshot replay by rung; on fit baskets history 86.6% vs engine 87.9%, 2026-09-08
 25. `anchorflow` 4237f5ad4 — selector launched floor-wide at 21:56; the admin pilot recorded 0 rows across 220,328 shipments, 2026-07-15
 26. `anchorflow` 112b63220 — cooler cavity model: four cooler SKUs dark on 2,494 orders; brick to a 24x15x15 ($3.52) vs 358 of 360 in a 14x14x14 ($1.72); cavity 11 x 8.25 x 8.5; 96.7% to 99.4% over 360, 2026-08-12
+27. `anchorflow` internal/services/packaging_suggestion_service.go:69-87@4460c5f9e — the ladder at handoff: the store's rules (or the live fit slices when it had none), then shape history, then open fit, then the shape fallbacks; each rung returns nil when unsure
 
 Source is private; available on request.

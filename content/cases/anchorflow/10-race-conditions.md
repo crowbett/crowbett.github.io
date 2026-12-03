@@ -36,6 +36,31 @@ A unique index on the carrier's label id sat after all seven, but it is not a gu
 
 Several of these bugs had the same shape: a check in Go, then an action, with room for a second request between the two. I kept moving the rule into Postgres: a conditional `UPDATE` for the claim, a partial unique index for batch rows. The batch index needed no change to the driver, because a duplicate row then failed at insert [9].
 
+At handoff the claim and the pack lease were one statement: the status check and the lease check sit in one `UPDATE`, and zero rows affected means another caller won [29].
+
+```go
+	tag, err := r.db.Exec(ctx, `
+		UPDATE orders o SET status = 'production', updated_at = NOW()
+		FROM stores s
+		WHERE o.id = $1
+		  AND o.status IN ('ready', 'picked', 'printed', 'partial')
+		  AND o.store_id = s.id
+		  AND s.org_id = $2
+		  AND s.deleted_at IS NULL
+		  AND o.deleted_at IS NULL
+		  AND (o.pack_claimed_until IS NULL OR o.pack_claimed_until < NOW()
+		       OR o.pack_claimed_by LIKE 'batch:%'
+		       OR o.pack_claimed_by = $3)
+		  -- ... (out-of-stock and fraud-hold checks)
+	`, orderID, orgID, stationKey)
+	if err != nil {
+		return 0, fmt.Errorf("claim for shipping: %w", err)
+	}
+	if tag.RowsAffected() > 0 {
+		return tag.RowsAffected(), nil
+	}
+```
+
 ### Sixteen workers, and the race they exposed
 
 The batch driver claimed 5 jobs and waited for the slowest before claiming more. One production batch of 116 labels showed 16 gaps over 2 s between purchases from that barrier alone. On 10 June I replaced it with continuous claiming across 16 workers; the test ran 40 jobs in 6.1 s against a serial floor of about 50 s, with exactly 40 purchase calls [16]. The same day, two batches ran at once, claimed each other's rows and handed them back. Attempts reached 17–56 against an honest 1–3, and 24 of 50 rows were force-failed. No label was bought and no money was lost; the old barrier had only been slowing a ping-pong that was already there. The fix drives every claimed row, whichever batch it belongs to. Its regression test: attempts at most 1, 50 of 50 persisted, 50 purchase calls [17].
@@ -117,5 +142,6 @@ The batch driver was one of the jobs that ran with nobody watching; the rest are
 26. `anchorflow` ca0231d68 — a pooler-mode setting forced the simple protocol with no pooler in front; turned off, prepared statements return, 2026-04-29
 27. `anchorflow` 735a30bfd — generic plan after five executions; 639.7 ms, 319,629 buffers, 276,260 rows dropped by filter, to find fifty; custom 5.6 ms, 3,502 buffers, 8.6 ms to plan; ~92 ready rows in 324k across 13 partitions; 13 of 30 requests over 500 ms in 39 s, 649–928 ms each, measured on prod 2026-08-28
 28. `anchorflow` PRODUCT.md:54@4460c5f9e — "There is no staging floor — production is the only floor."
+29. `anchorflow` internal/repository/order_repo.go:1648-1675@4460c5f9e — `ClaimForShipping`: the status claim and the live pack-lease check in one conditional UPDATE; a row affected means the claim was won
 
 Source is private; available on request.

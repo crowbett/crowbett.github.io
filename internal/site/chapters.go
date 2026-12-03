@@ -209,6 +209,7 @@ func renderLong(md string, figs []*diagram) (body, sources template.HTML, err er
 		html = strings.Replace(html, mark, fig.html(), 1)
 	}
 	html = tableMark.ReplaceAllString(html, `<table class="$1">`)
+	html = highlightCode(html)
 	body = template.HTML(html) //nolint:gosec // our own content files; figures pass checkSVG
 	if src != "" {
 		if sources, err = renderSources(src); err != nil {
