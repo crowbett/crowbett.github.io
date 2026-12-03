@@ -232,3 +232,23 @@ func h2s(md string) []heading {
 	}
 	return out
 }
+
+// Part is a run of a hub's chapters that share a front matter part.
+type Part struct {
+	N        int // 1-based
+	Name     string
+	Chapters []Chapter
+}
+
+// Parts groups the chapters into their parts, in order. Chapters with no
+// part form one unnamed part.
+func (c Case) Parts() []Part {
+	var out []Part
+	for _, ch := range c.Chapters {
+		if len(out) == 0 || out[len(out)-1].Name != ch.Part {
+			out = append(out, Part{N: len(out) + 1, Name: ch.Part})
+		}
+		out[len(out)-1].Chapters = append(out[len(out)-1].Chapters, ch)
+	}
+	return out
+}

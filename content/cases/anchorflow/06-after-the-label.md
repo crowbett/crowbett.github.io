@@ -1,15 +1,38 @@
 ---
 title: After the label: tracking, customer service and returns
+part: Orders, postage and production
 summary: Tracking rebuilt around one judgment function, projected to need ~2–3k carrier calls a day instead of ~144k, and CS orders made explicit priority.
 figure: Carrier scans per day on AnchorFlow's parcels, by the day each scan happened; every bar left of the dashed line was fetched back from the carrier after I began storing scans on 12 July.
 ---
-A label is where an order leaves the floor and customer service's work starts: where is it, send another, take it back. By my account about 10 people in customer service used AnchorFlow for exactly that: investigating orders, creating manual orders and reading tracking data [1].
+::brief
 
-The hard part was knowing where a parcel was without spending the carrier API budget the floor needed to buy labels. I replaced a polling loop with an engine that asked the carrier only when something had changed and sent every write through one judgment function. The design doc projected that the change would cut carrier calls from ~144k a day to ~2–3k [2]. That is a projection, checked against production on the day I built it, not a measured result. What is measured: by 1 September the table of carrier scans held 5.19M rows, 2.5 GB, and grew by about 45k rows a day [3].
+- **Problem.** Until 12 July an order kept only its latest carrier code, and a missed update froze it for good: on 10 June ~31k orders shipped more than 30 days earlier still sat in non-terminal states [5].
+- **What I built.** A tracking engine that asked the carrier only when something had changed, cheapest signal first: the webhook (a message sent the moment something happens), an hourly sweep, then one check per order [8]. Every write went through one judgment function [2].
+- **Key decision.** Putting manual orders, the ones customer service created, first by rule: orders numbered `MAN` led every picker, packer and printer queue [14]. The cost: the print-queue query became the database's #3 slowest, at a 282ms mean [15].
+- **Result.** The design doc projected carrier calls falling from ~144k a day to ~2–3k, a projection, not a measurement [2]. Measured: by 1 September the scan table held 5.19M rows and grew by about 45k a day [3].
+
+A label (a shipping label bought from a carrier, which pays the postage) is where an order leaves the floor (the warehouse team that picked, packed and shipped the orders) and customer service's work starts: where is it, send another, take it back. By my account about 10 people in customer service used AnchorFlow for exactly that: investigating orders, creating manual orders and reading tracking data [1].
+
+The hard part was knowing where a parcel was without spending the carrier API budget the floor needed to buy labels. I replaced a polling loop with an engine that asked the carrier only when something had changed and sent every write through one judgment function. The design doc projected that the change would cut carrier calls from ~144k a day to ~2–3k [2]. That is a projection, checked against production (here the live system, not the department) on the day I built it, not a measured result. What is measured: by 1 September the table of carrier scans held 5.19M rows, 2.5 GB, and grew by about 45k rows a day [3].
+
+## Milestones
+
+::timeline
+
+| Date | Milestone |
+|---|---|
+| 2026-02-26 | Manual order creation for customer service [13] |
+| 2026-04-28 | Manual orders sorted first in every picker, packer and printer queue [14] |
+| 2026-06-10 | Stale-order reconciler built; ~31k shipped orders stuck non-terminal [5] |
+| 2026-06-11 | Polling loop turned off; three-layer tracking engine goes live [2][23] |
+| 2026-07-08 | Returns rescoped; read-only ReturnGO mirror shipped that night [6][19] |
+| 2026-07-12 | Every carrier scan kept, back to the first label [4] |
+| 2026-08-24 | Backfill found skipping the international check; 207 orders repaired [24][25] |
+| 2026-09-02 | Tracking-number search accepts numbers pasted with the carrier's spaces [11] |
 
 ## Before: a printed label and a status code
 
-On ShippingEasy, customer service created manual orders, and when the CS manager printed one of those labels, that unit became a priority for production. I called it "absolutely horrible" [1].
+On ShippingEasy, the shipping software the company ran on before AnchorFlow, customer service created manual orders, and when the CS (customer service) manager printed one of those labels, that unit became a priority for production, the department that made the company's clothes in-house: a unit it had to rush for an order already waiting. I called it "absolutely horrible" [1].
 
 AnchorFlow's own first tracking was thin. Until 12 July each order kept only its latest two-character carrier code, and every scan behind it "has always flowed through the system and been discarded" [4]. That code was written by the carrier's webhook alone, so a dropped webhook froze an order mid-route for good: on 10 June ~31k orders shipped more than 30 days earlier still sat in non-terminal states [5]. The design doc puts the webhook's completion rate at ~25–40% of orders (doc-claimed) and counts 48k orders gone stale in 5 weeks [2].
 
@@ -45,11 +68,11 @@ The chart counts scans by when they happened, not when they were stored: 5,472,7
 
 Manual order creation came first, on 26 February: store, customer, address, lines and an optional push to Shopify [13]. On 28 April I made the old habit explicit. Orders numbered `MAN` sorted first in every picker, packer and printer queue, while analytics, history and audit queries stayed untouched; 49 of them were active that day [14]. The rule had a cost, measured three weeks later: the print-queue query had become the #3 slowest in the database, at a 282ms mean, because it sorted on a pattern match over a joined table. I split it into a manual half and a first-in, first-out half [15].
 
-Then the opposite guard: a CS order should not become production demand by accident. From 30 June, CS Hold blocked pick, pack and print and was left out of production demand, "so a held order is never auto-pushed to production" [16]. From 16 July a free replacement was created in CS Hold by default; before, it entered the queue as ready and "could ship before the rep finished editing it" [17]. A size, SKU or quantity edit to an order already on an earlier night's production roster waited for an admin's approval instead of pushing silently [18]. On ShippingEasy a unit became a priority because a label was printed. Each of these rules made a person decide.
+Then the opposite guard: a CS order should not become production demand by accident. From 30 June, CS Hold blocked pick, pack and print and was left out of production demand, "so a held order is never auto-pushed to production" [16]. From 16 July a free replacement was created in CS Hold by default; before, it entered the queue as ready and "could ship before the rep finished editing it" [17]. A size, SKU or quantity edit to an order already on an earlier night's production roster (the job that ran at 00:05 every night and sent production the previous day's order lines) waited for an admin's approval instead of pushing silently [18]. On ShippingEasy a unit became a priority because a label was printed. Each of these rules made a person decide.
 
 ### Wrap ReturnGO instead of replacing it
 
-On 8 July I scoped returns again. The native module had no rows; 100% of intake came through ReturnGO's portal; and "None of it flows into AnchorFlow; returns are invisible to the WMS." The spec lists what I would not rebuild: the portal, the policy engine, refunds and return labels. "We never touch Shopify's money path." [6] The mirror shipped that night, read-only into ReturnGO [19], and the write and restock paths that followed were "hard-gated OFF" [20]. By 9 July the mirror held 184 returns. The native module never held a row, and no stock movement was ever a return [21].
+On 8 July I scoped returns again. The native module had no rows; 100% of intake came through ReturnGO's portal; and "None of it flows into AnchorFlow; returns are invisible to the WMS" (the warehouse management system, here AnchorFlow). The spec lists what I would not rebuild: the portal, the policy engine, refunds and return labels. "We never touch Shopify's money path." [6] The mirror shipped that night, read-only into ReturnGO [19], and the write and restock paths that followed were "hard-gated OFF" [20]. By 9 July the mirror held 184 returns. The native module never held a row, and no stock movement was ever a return [21].
 
 I only mirrored ReturnGO's data and never used AnchorFlow's own returns path; perfecting returns was on my list, but I left first [1]. Of the 331 return lines mirrored by 9 July, 45 were flagged restockable [21]. The reusable ones went back by hand: one of our best pickers restocked them to the shelf, so a same-day order for that product could ship without production making an extra, by my account [1].
 

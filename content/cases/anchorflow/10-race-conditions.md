@@ -1,11 +1,34 @@
 ---
 title: Race conditions on the money path
+part: Seeing and trusting the work
 summary: By the handoff, seven guards stood between a click and a second carrier charge, and the orders list ran in 5.6 ms on production instead of 639.7 ms.
 figure: The label-purchase path at the handoff, with each of the seven guards drawn where it sits between a click or a batch and the carrier.
 ---
-About 14 pickers and packers by my count [1], a batch driver running jobs in parallel, the office order page and later an MCP client could all reach "buy a label for this order" in the same second, and only one of them could be allowed to win. AnchorFlow's rule was that a label is bought at the pack station, with the box in hand, because buying one spends money and is hard to undo [2].
+::brief
+
+- **Problem.** About 14 pickers and packers by my count [1], a batch driver and the office order page could reach one order's label purchase in the same second. A label pays the carrier's postage and is hard to undo [2].
+- **What I built.** Seven guards between a click and a second carrier charge, from one key per ship intent [10] to asking the carrier before any retried purchase [8], several added after a specific failure.
+- **Key decision.** Put the claim and the pack lease, a short hold one pack station takes on an order, in one conditional `UPDATE`, so no second caller could slip in between [29]. Every other caller was refused while a packer held the lease [13].
+- **Result.** By the handoff, the notes I left for whoever ran AnchorFlow next, all seven guards stood, and the orders list ran in 5.6 ms on production instead of 639.7 ms [27].
+
+About 14 pickers and packers by my count [1], a batch driver running jobs in parallel, the office order page and later an MCP client (an AI model given AnchorFlow's tools through Model Context Protocol) could all reach "buy a label for this order" in the same second, and only one of them could be allowed to win. AnchorFlow's rule was that a label is bought at the pack station, with the box in hand, because buying one spends money and is hard to undo [2].
 
 By the handoff, seven guards stood between a click and a second carrier charge, several added after a specific failure. Two other bugs belong here too: a deadlock that put shipped units back on the shelf, and a query that was fast five times and slow from the sixth.
+
+## Milestones
+
+::timeline
+
+| Date | Milestone |
+|---|---|
+| 2026-04-01 | Every pack-station ship path claims the order first [6] |
+| 2026-05-08 | Kill test written: SIGKILL mid-batch, 10 labels, 10 purchase calls [18] |
+| 2026-06-10 | Sixteen batch workers; concurrent-batch churn found and fixed [16][17] |
+| 2026-06-22 | Idempotency key: one key per ship intent [10] |
+| 2026-07-14 | Near-double purchase; interactive ship refuses batch-owned orders [12] |
+| 2026-08-28 | 13 of 30 orders-list requests run over 500 ms [27] |
+| 2026-09-01 | Pack lease refuses every ship path; idempotency guard fails closed [13][15] |
+| 2026-09-04 | Deadlock fixed: locks taken in a fixed order [22] |
 
 ## Before: one developer at a time, and production as the test bench
 
@@ -17,7 +40,7 @@ At the handoff, the first four stood on the path a person takes, from the pack s
 
 1. **The idempotency key.** Lost responses left packers re-clicking Ship and getting an error for an order that had shipped fine. From 22 June the browser sent one key per ship intent: a repeat in flight (a 120 s marker) got a 409; one after success replayed the first result [10]. It began as best effort: on a Redis error it let the request through, "which on a retried click is a second label". From 1 September it refused with a 503 instead [15].
 2. **The batch check.** On 14 July an office Buy won an order that a backlogged batch driver had not reached yet. The driver then treated that claim as its own, "both flows purchasing concurrently": a near-double purchase. From then on, interactive ship refused while a batch job owned the order, and a failed ship rolled back only `WHERE status='production'`, so a loser could not overwrite a winner's `shipped` [12].
-3. **The claim.** One conditional `UPDATE` moved the order to `production` only while it was still in a shippable status; zero rows affected meant someone else won [4][7]. On 25 March I found the batch path "had zero concurrency protection", and a deferred rollback that could hand a failed order back to `ready` for a second request to ship [5]. By 1 April every pack-station path claimed first [6] (the batch-API path later checked the lease per row instead [13]).
+3. **The claim.** One conditional `UPDATE` moved the order to `production` (here an order status held while its label was being bought, not the production department) only while it was still in a shippable status; zero rows affected meant someone else won [4][7]. On 25 March I found the batch path "had zero concurrency protection", and a deferred rollback that could hand a failed order back to `ready` for a second request to ship [5]. By 1 April every pack-station path claimed first [6] (the batch-API path later checked the lease per row instead [13]).
 4. **The pack lease, inside the claim.** On 1 September a packer's commit failed, the office fixed the order, a second packer claimed it 27 s later, and the office bought the label while that packer had the box in hand. From then on the claim refused when another pack station held a live lease, for every caller that shared it: the office page, the MCP `ship_order` tool, cart batches and the batch driver [13].
 
 The other three stood on the batch path:
@@ -67,23 +90,23 @@ The batch driver claimed 5 jobs and waited for the slowest before claiming more.
 
 ### Prove it by killing the process, then prove the proof runs
 
-On 8 May I wrote a test that kills a real process with SIGKILL mid-batch, boots a second one on the same database, and asserts 10 distinct labels and 10 purchase calls, "not 20 — no double charge". Its comment says "if this fails, ship nothing" [18]. It ran only when an integration-test flag was set, and on 27 July I found the flag was set nowhere in CI [19]; by 7 August the suite held the deploy [20]. [Chapter 16](../how-i-built-it/) tells how the suite came to run. On 9 August, in its sibling kill test on the batch-API path, a 20 s mock delay looked trimmable: at 14 s the recovering process made 0 polls inside the race window, so the test would pass without testing the race. That floor was then asserted [21].
+On 8 May I wrote a test that kills a real process with SIGKILL mid-batch, boots a second one on the same database, and asserts 10 distinct labels and 10 purchase calls, "not 20 — no double charge". Its comment says "if this fails, ship nothing" [18]. It ran only when an integration-test flag was set, and on 27 July I found the flag was set nowhere in CI, the automated checks run on each push [19]; by 7 August the suite held the deploy [20]. [Chapter 16](../how-i-built-it/) tells how the suite came to run. On 9 August, in its sibling kill test on the batch-API path, a 20 s mock delay looked trimmable: at 14 s the recovering process made 0 polls inside the race window, so the test would pass without testing the race. That floor was then asserted [21].
 
 ## What broke
 
 ### The deadlock that made phantom stock
 
-At 16:48 UTC on 4 September, one cart batch held two identical orders, and shipping them deadlocked; Postgres killed one side. The same stack trace had been in Sentry since 7 August [22]. The losing commit logged the loss and walked away, leaving a shipped order whose "units were in the carrier's truck with on_hand never decremented" [23]. Then Shopify's update webhook arrived seconds after our own ship, saw a finished order and released its allocations, putting 2 units back on the shelf that were already on the truck [24].
+At 16:48 UTC on 4 September, one cart batch held two identical orders, and shipping them deadlocked; Postgres killed one side. The same stack trace had been in Sentry, the service that collected the app's errors, since 7 August [22]. The losing commit logged the loss and walked away, leaving a shipped order whose "units were in the carrier's truck with on_hand never decremented" [23]. Then Shopify's update webhook, the message a store sends the moment something happens to an order, arrived seconds after our own ship, saw a finished order and released its allocations, putting 2 units back on the shelf that were already on the truck [24].
 
 The cause was lock order. Committing a shipment locked `product_inventory` one allocation at a time, sorted by `allocated_at DESC`, which differs per order. The driver shipped a batch's orders in parallel, so two orders holding the same products could take the rows in opposite order [22].
 
-I fixed it in three commits on the same day. From then on locks were taken in `product_id, warehouse_id, id` order, so "a cycle cannot form" [22]. A commit that lost a deadlock ran again, up to three attempts, jittered, on deadlock only [23]. And allocations on an order this system shipped were never released: "a wrong release is worse than a late one" [24]. It landed in my last week, with no after measurement; the handoff told the next owner to watch Sentry for the same stack [25].
+I fixed it in three commits on the same day. From then on locks were taken in `product_id, warehouse_id, id` order, so "a cycle cannot form" [22]. A commit that lost a deadlock ran again, up to three attempts, jittered, on deadlock only [23]. And allocations on an order this system shipped were never released: "a wrong release is worse than a late one" [24]. It landed in my last week at the company, which ended on 8 September, with no after measurement; the handoff told the next owner to watch Sentry for the same stack [25].
 
 ### The orders list went generic on its sixth run
 
 On 28 August, 13 of 30 orders-list requests in one 39-second window ran over the 500 ms slow-query threshold, at 649–928 ms each [27].
 
-pgx sends the list query as a named prepared statement, and after five executions Postgres may switch it to a generic plan [27]. Prepared statements were on at all because of an April fix: a pooler-mode setting had forced the simple protocol though no pooler sat in front, and I turned it off [26]. A generic plan cannot know that `status` is the selective filter: `'ready'` matched about 92 rows in 324k. So it walked the date index across all 13 partitions and dropped 276,260 rows by filter to return fifty [27].
+pgx, the Go library the service used to talk to Postgres, sends the list query as a named prepared statement, and after five executions Postgres may switch it to a generic plan [27]. Prepared statements were on at all because of an April fix: a pooler-mode setting had forced the simple protocol though no pooler sat in front, and I turned it off [26]. A generic plan cannot know that `status` is the selective filter: `'ready'` matched about 92 rows in 324k. So it walked the date index across all 13 partitions and dropped 276,260 rows by filter to return fifty [27].
 
 The fix set `plan_cache_mode = 'force_custom_plan'` with `SET LOCAL`, inside the transaction the list query already opened, so no other statement paid to replan. I checked that it does not leak past the commit [27]. Same statement, same parameters, on production [27]:
 

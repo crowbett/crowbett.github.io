@@ -1,11 +1,34 @@
 ---
 title: Screens on the floor
+part: Seeing and trusting the work
 summary: The wall TV went through fourteen design rounds between 7 and 24 August, under one rule: a person compares only to their own history.
 figure: The wall's design rounds from 7 August to 9 September, read left to right and top to bottom; the outlined frame is the look on main at the end, the dashed one never merged.
 ---
+::brief
+
+- **Problem.** By my account, ShippingEasy, the shipping software the company ran on before AnchorFlow, could not track users, so nobody on the floor, the warehouse team that picked, packed and shipped orders, could see their own work [1].
+- **What I built.** AnchorFlow's own wall, a TV on the warehouse wall showing the floor's live numbers, which went up on 7 August 2026 [3], and a home dashboard rebuilt across 112 commits [8].
+- **Key decision.** A person compares only to their own history [26]. The wall ranked on units [25], never drew the leader bigger [26], and showed today only, accepting a board that "is empty most evenings and every weekend" [23].
+- **Result.** Fourteen design rounds on main by 24 August, and a fifteenth paused on a branch [4][5]. By my account the pickers and packers loved seeing their own data [1]; no table here measures that.
+
 From January a TV on the floor showed a podium leaderboard sized for all 11 workers, run by the alpha, the small app I built on ShippingEasy's API before AnchorFlow [2]. ShippingEasy itself could not track users, by my account, so until then nobody on the floor could see their own work [1].
 
-AnchorFlow's own wall went up on 7 August 2026 [3]. By 24 August it had been through fourteen design rounds on main, and a fifteenth, a rebuild on a branch, was paused at the handoff [4][5]. By my account, the pickers and packers loved seeing their own data [1]. No table in this chapter can measure that.
+AnchorFlow's own wall went up on 7 August 2026 [3]. By 24 August it had been through fourteen design rounds on main, and a fifteenth, a rebuild on a branch, was paused at the handoff (the notes I left on 9 September for whoever ran AnchorFlow next) [4][5]. By my account, the pickers and packers loved seeing their own data [1]. No table in this chapter can measure that.
+
+## Milestones
+
+::timeline
+
+| Date | Milestone |
+|---|---|
+| 2026-01 | The alpha's podium leaderboard goes up on a floor TV [2] |
+| 2026-04-02 | Home dashboard becomes a launchpad of 4 action cards [9] |
+| 2026-08-04 | The command centre that lasted, from one open-orders pass [10] |
+| 2026-08-07 | AnchorFlow's own wall goes up, with its liveness lamp [3] |
+| 2026-08-10 | Today-only board chosen, empty evenings and weekends accepted [23] |
+| 2026-08-21 | Judged on the real output; Asphalt chosen [13][19] |
+| 2026-08-24 | Fourteenth round on main; first cards get graphical forms [4][20] |
+| 2026-09-02 | Main TV rebuild starts on a branch, then paused [5] |
 
 ## Before the wall
 
@@ -16,7 +39,7 @@ The January board belonged to the alpha. In AnchorFlow's first months my attempt
 The home dashboard was the first screen everyone saw, and I kept rebuilding it: 112 commits touch its file by the handoff [8].
 
 - **2 April.** I turned a static analytics page into a launchpad of 4 action cards: "First day at the warehouse? You see 4 cards telling you what to do. Tap one. Go." The same night it became a dense command centre of 6 sections [9].
-- **June.** Tiles you could drag and pin, and the one-day wallboard mode. On 30 June I removed the drag-and-drop for a static KPI grid [7].
+- **June.** Tiles you could drag and pin, and the one-day wallboard mode. On 30 June I removed the drag-and-drop for a static KPI (key figure) grid [7].
 - **4 August.** The command centre that lasted, built from one open-orders pass "so no two bands can disagree". It ran for admins for a day, then went to everyone, because "Two live dashboards would mean two sets of numbers to keep honest" [10].
 
 From 4 August [10] the dashboard kept names off, and by the handoff the page was two objects, a table of stores and a shipped trend, under a header that still carries the rule: "No named people anywhere — per-person output lives on the Team tab only." [11] Three days later the names went somewhere else: the wall.
@@ -35,7 +58,7 @@ The repo records the room as "facts about the room and the hardware, not design 
 - **24 August.** A census found 20 of the wall's 26 cards were only a word and a number, so the first cards got graphical forms. The same day a card titled "AGAINST THE BOOK", "our own codename leaked onto the glass", became "TODAY · LAST 90 DAYS" [20].
 - **2 September.** A rebuild called Main TV, one composed picture instead of a grid of cards, started on a branch. I paused it; the handoff records it as "Paused by the owner, not abandoned" [5].
 
-Taste set the look; measurement set the content. A carrier-mix card died because 90.3% of a week's labels were one service, and an inventory-motion card because 78% of tracked SKUs read out of stock. The day-rank card existed because only 6 of 63 days came within 20% of the record, so a gap would sit dead most days while a rank climbed all afternoon. Even the typeface was measured: Libre Franklin's digit widths differ ~28%, so every number that ticked in place used Archivo [21].
+Taste set the look; measurement set the content. A carrier-mix card died because 90.3% of a week's labels were one service, and an inventory-motion card because 78% of tracked SKUs (stock-keeping units) read out of stock. The day-rank card existed because only 6 of 63 days came within 20% of the record, so a gap would sit dead most days while a rank climbed all afternoon. Even the typeface was measured: Libre Franklin's digit widths differ ~28%, so every number that ticked in place used Archivo [21].
 
 ## Decisions
 
@@ -45,11 +68,11 @@ On 9 August I widened the board to 30 days and measured what that cost. A 30-day
 
 ### Rank on units, and compare a person only to their own history
 
-On 11 August I moved the ranking from orders to units, because "ranking on orders quietly rewarded whoever drew the small ones" [25]. The wall still ordered people by position, so I limited what it said about them. Green has "exactly one meaning: a named person above their OWN 30-day pace". The leader was never drawn bigger. There were no deficit columns, because "a person compares only to their own history" [26]. When a roster outgrew its card, the same people sat behind "+13 more" every showing, so lists were made to page through everyone [27].
+On 11 August I moved the ranking from orders to units, because "ranking on orders quietly rewarded whoever drew the small ones" [25]. The wall still ordered people by position, so I limited what it said about them. Green has "exactly one meaning: a named person above their OWN 30-day pace". The leader was never drawn bigger. There were no columns ranking one person against another, because "a person compares only to their own history" [26]. When a roster outgrew its card, the same people sat behind "+13 more" every showing, so lists were made to page through everyone [27].
 
 ### The server decides; a phone steers
 
-The first wall picked its own board. On 10 August the desired state became a row per display that a phone writes and the screen rereads on every reconnect, and pins carried an expiry the server enforced, so "a slide nobody remembers setting cannot outlive the meeting" [28]. Separately, the TV had "one power button and no remote", so the Pi that drives it learned to reach the TV's own settings over the network [29]. By 24 August every one of the 32 entries in the wall's card registry could be switched on and off a screen without a deploy [30].
+The first wall picked its own board. On 10 August the desired state became a row per display that a phone writes and the screen rereads on every reconnect, and pins carried an expiry the server enforced, so "a slide nobody remembers setting cannot outlive the meeting" [28]. Separately, the TV had "one power button and no remote", so the small computer that drives it learned to reach the TV's own settings over the network [29]. By 24 August every one of the 32 entries in the wall's card registry could be switched on and off a screen without a deploy [30].
 
 ## What broke
 

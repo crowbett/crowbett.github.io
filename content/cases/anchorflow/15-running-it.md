@@ -1,22 +1,45 @@
 ---
 title: Running it: deploys, backups and the handoff
+part: Running it, and how I built it
 summary: Production was the only floor. The net I built to rescue skipped deploys caused two incidents of its own, and two backup tiers were found broken before I trusted them.
 figure-tables: The database's size on disk by table, partitions of one table added together: three tables held most of it.
 figure: The one path a commit took to production, the nets added around it and what two of them broke, and the three backup tiers in the order I would restore from them.
 ---
+::brief
+
+- **Problem.** AnchorFlow ran on Railway, its hosting platform, with no staging environment. Every commit to main that passed CI went straight to the system the floor (the warehouse team) was working in: 693 pushes in August [1].
+- **What I built.** Gates in place of staging [9], a single deploy path [10], nets to rescue skipped deploys [24][25], three backup tiers, and a handoff, my notes for whoever ran AnchorFlow next, that filed every open gap as an issue [9].
+- **Key decision.** One way to deploy: I removed CI's deploy job and kept Railway's [10]. The cost was that Railway's skip logic became the failure surface; on 31 July four merges landed and none deployed [11].
+- **Result.** The nets caused two incidents of their own: production served nothing for 3 minutes on 1 September [26], and served a 25 August build of the warehouse UI for 14 minutes on 4 September [29].
+
 AnchorFlow ran on Railway with no staging environment. Every commit to main that passed CI went straight to the system the floor was working in, and in August 2026 there were 693 pushes to main [1]. Hosting usually cost about $50–70 a month, by my account [2].
 
 The net I built to rescue skipped deploys caused two incidents of its own, and two of the three backup tiers failed once before I trusted them. This chapter covers those nets, the move to Postgres 18, the backups, the audit I ran before leaving, and the handoff.
 
+## Milestones
+
+::timeline
+
+| Date | Milestone |
+|---|---|
+| 2026-04-20 | 932 requests cut off as HTTP 499s by deploys [4] |
+| 2026-05-08 | Migrations move to a pre-deploy step; nightly offsite dump added [5] |
+| 2026-05-12 | CI's own deploy job removed; Railway's deploy kept [10] |
+| 2026-08-03 | Deploy reconciler added after three days on a stale commit [25] |
+| 2026-08-31 | Postgres 18 cutover; offsite dumps found to restore an unusable database [16][19] |
+| 2026-09-01 | Three-minute outage; read-only audit of the operational surface [26][30] |
+| 2026-09-04 | Deploy verifier rolls the warehouse UI back to a 25 August build [29] |
+| 2026-09-09 | Handoff written; volume backup schedules recreated [9] |
+
 ## Before: nothing to run
 
-ShippingEasy was a hosted product, so there was nothing to deploy and nothing to back up. The alpha I built beside it already ran on Railway, and AnchorFlow stayed on the same platform [2]. In June I planned a move to other vendors; it got as far as a map of environment variables, and I deleted that map in August as a move that "never happened" [3].
+ShippingEasy, the shipping software the company ran on before AnchorFlow, was a hosted product, so there was nothing to deploy and nothing to back up. The alpha I built beside it, a small app on ShippingEasy's API from December 2025, already ran on Railway, and AnchorFlow stayed on the same platform [2]. In June I planned a move to other vendors; it got as far as a map of environment variables, and I deleted that map in August as a move that "never happened" [3].
 
 By my account, building in production with constant pushes was rough at the start, and it became fine once I learned to roll out changes while people worked [2]. The repo records what that learning cost.
 
 ## Learning to deploy mid-shift
 
-On 20 April, 932 requests ended as HTTP 499s, cut off mid-flight. Railway's default shutdown grace of about 10 seconds was killing in-flight work during each deploy, so I raised the drain window to 300 seconds [4]. On 8 May migrations moved out of boot into a pre-deploy step: a failed migration now failed the deploy instead of crash-looping the running app [5]. On 6 August I cut the overlap between the old and new replica from 60 seconds to 10, because the print agents stayed attached to the old replica for the whole overlap. Every second of it was a second in which a fresh label had no printer [6].
+On 20 April, 932 requests ended as HTTP 499s, cut off mid-flight. Railway's default shutdown grace of about 10 seconds was killing in-flight work during each deploy, so I raised the drain window to 300 seconds [4]. On 8 May migrations moved out of boot into a pre-deploy step: a failed migration now failed the deploy instead of crash-looping the running app [5]. On 6 August I cut the overlap between the old and new replica from 60 seconds to 10, because the print agents (the processes that sent labels to the printers) stayed attached to the old replica for the whole overlap. Every second of it was a second in which a fresh label had no printer [6].
 
 ::figure
 
@@ -52,7 +75,7 @@ What I missed: the new service had no volume-backup schedule. The schedule did n
 - **Point-in-time recovery.** Enabled on 25 August. Until 31 August the runbooks said there was no such tier [22].
 - **Volume backups.** Lost at the cutover; daily (6-day) and weekly (27-day) schedules recreated on 9 September [9].
 
-The recovery order at handoff was a PITR fork into a new service, then a volume backup, then the offsite dump [9]. I never drilled a restore on a schedule. The disaster-recovery doc's monthly restore-test table still holds its template row, and the recoverable PITR window was never measured [23].
+The recovery order at handoff was a PITR (point-in-time recovery, restoring the database as it stood at a chosen moment) fork into a new service, then a volume backup, then the offsite dump [9]. I never drilled a restore on a schedule. The disaster-recovery doc's monthly restore-test table still holds its template row, and the recoverable PITR window was never measured [23].
 
 ::figure tables
 
@@ -68,7 +91,7 @@ The first net, on 22 May, had CI post its own success statuses to break a Railwa
 
 ## The audit and the handoff
 
-On 1 September I ran a read-only audit of the operational surface: findings first, then each accepted fix as its own commit. The fixes went live on 2 September as 25 commits [30]. Its first finding was that Sentry had received nothing since 20 August, and no alert had said so [30]; [chapter 11](../what-ran-without-a-human/) tells why nothing noticed, and how panics in 33 loops were made to recover per tick. Boot was fatal without Redis, and the backend's restart policy gave up after three tries; from then on it restarted always [31].
+On 1 September I ran a read-only audit of the operational surface: findings first, then each accepted fix as its own commit. The fixes went live on 2 September as 25 commits [30]. Its first finding was that Sentry, the service that collected the app's errors, had received nothing since 20 August, and no alert had said so [30]; [chapter 11](../what-ran-without-a-human/) tells why nothing noticed, and how panics in 33 loops were made to recover per tick. Boot was fatal without Redis, the in-memory store that held the job queues and locks, and the backend's restart policy gave up after three tries; from then on it restarted always [31].
 
 On 9 September I filed every open gap as an issue, deleted twelve dead Actions secrets, and wrote down one deadline: on 1 December Railway would stop honouring the config file that carries the backup schedule, and "a silently unscheduled backup is the worst failure this system has" [9]. The CI runbook's on-call section still reads "Currently: nobody. Solo dev." [32]
 

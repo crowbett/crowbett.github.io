@@ -190,3 +190,19 @@
 .case-body .tf { color: oklch(0.84 0.08 262); }
 .case-body .ta { color: oklch(0.80 0.10 30); }
 .case-body .tc { color: oklch(0.70 0.01 80); font-style: italic; }
+
+/* At a glance: the chapter's problem, build, decision and result as four
+   labelled cells, above everything else in the body. */
+.case-body ul.brief { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin: 0 0 var(--sp-6); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--line); }
+.case-body ul.brief li { padding: var(--sp-4) var(--sp-4) var(--sp-4); background: var(--surface); font-size: var(--t-small); line-height: 1.55; color: var(--text-2); }
+.case-body ul.brief li::before { content: none; }
+.case-body ul.brief li > strong:first-child { display: block; margin-bottom: 6px; font: 500 var(--t-label)/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.case-body ul.brief li:last-child { background: var(--accent-tint); }
+@media (max-width: 40rem) { .case-body ul.brief { grid-template-columns: 1fr; } }
+
+/* Parts: the hub's chapter index and the rails, grouped. */
+.case-body .ch-part { display: flex; align-items: baseline; gap: var(--sp-2); margin: var(--sp-5) 0 var(--sp-3); font: 600 var(--t-lede)/1.3 var(--sans); }
+.case-body .ch-part span { font: 500 var(--t-label)/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.rail-part { margin: var(--sp-3) 0 2px; font: 400 var(--t-label)/1.5 var(--mono); letter-spacing: 0.04em; color: var(--text-3); }
+.case-rail .rail-ch { margin-bottom: var(--sp-2); }
+.case-rail .rail-part { margin-top: var(--sp-3); }

@@ -1,9 +1,32 @@
 ---
 title: Labels, printers and the end of the day
+part: Taking over the floor
 summary: I moved the label purchase from order import to the packer's Enter until none was bought before the pack station, and closed each day's USPS mail in one run.
 figure: The five places AnchorFlow bought a label, from earliest in an order's life to latest; the three before the pack station were all retired by April.
 ---
+::brief
+
+- **Problem.** On ShippingEasy, the company's shipping software before AnchorFlow, the label (the postage bought to ship an order) printed before anyone knew what was on the shelf, and by my account labels misprinted [1].
+- **What I built.** Label buying moved later, step by step, to the pack station where orders were boxed [2]; a Go agent on each station's PC printed it [25]; one person closed each day's USPS mail in one run [23].
+- **Key decision.** No label before the pack station, because "Label creation is a money-spending, hard-to-reverse action" [2]. It reversed my own 25 March path that bought a label on the last scan of the picker, who pulled items off shelves [14].
+- **Result.** From 30 June to 14 September the USPS closes filed 765 SCAN forms, the carrier's end-of-day manifests, covering 119,180 labels [3]; in August, 48,242 of 48,314 USPS labels rode a real SCAN form [39].
+
 On ShippingEasy the label came first. It printed with the packing slip before anyone knew whether the items were on the shelf. In AnchorFlow I moved the purchase later, a step at a time, until the product doc could state the rule: "Labels never print before the pack station" [2]. A small Go agent on each pack station's PC put the label on paper, and at the end of the day one person closed out the USPS mail. From 30 June to 14 September the USPS closes filed 765 SCAN forms (the carrier's end-of-day manifest) covering 119,180 labels [3].
+
+## Milestones
+
+::timeline
+
+| Date | Milestone |
+|---|---|
+| 2026-02-18 | Go print agent replaces QZ Tray, a per-user Java install [25] |
+| 2026-02-24 | Finishing a cart stops buying labels [10] |
+| 2026-03-03 | Orders import without auto-shipping [11] |
+| 2026-04-11 | Labels created only at the pack station [13] |
+| 2026-04-16 | Agent 1.8.1 fixes updates that never restarted [41] |
+| 2026-06-10 | Serial Pack: label bought on the packer's Enter [15] |
+| 2026-06-30 | USPS end-of-day close switched on [7] |
+| 2026-07-23 | One-run "Close day" at truck time [21][23] |
 
 ## Before: print first, find out later
 
@@ -17,7 +40,7 @@ AnchorFlow's first design repeated the habit it was built to end. The first comm
 
 Then the moment moved later:
 
-- **24 February.** Finishing a cart stopped buying labels. The cart went to the pack station, where the packer scanned each tote and bought its label [10].
+- **24 February.** Finishing a cart stopped buying labels. The cart went to the pack station, where the packer scanned each tote (the container on the cart holding one order) and bought its label [10].
 - **3 March.** "Orders now import without auto-shipping" [11], before the warehouse went live on 18 March [12].
 - **11 April.** The picker's last scan stopped buying labels: "Labels are ONLY created at the pack station, never during picking" [13]. On 25 March I had formalised that very path, "picker scans last item → auto-buy label", so this reversed my own decision [14].
 - **10 June.** Serial Pack: the label was bought when the packer presses Enter on the one order in their hands [15].
@@ -26,7 +49,7 @@ Then the moment moved later:
 
 The product doc gives the reason: "Label creation is a money-spending, hard-to-reverse action" [2]. My own line in the serial-pack plan was blunter: "pre-batched would also limit our skepticism against ourselves". A pre-bought stack asks packers to trust a decision made minutes ago that they can't question. The plan also found why labels came out of order: "nothing orders BETWEEN bursts", which one label per Enter "dissolves … by construction" [16].
 
-The first serial print was slow ([chapter 2](../picking-and-packing/) has the number). By September a ground label on the one-call path took a median 1.65 s from commit to stored label, measured on production [17].
+The first serial print was slow ([chapter 2](../picking-and-packing/) has the number). By September a ground label on the one-call path (the label bought in a single carrier call, at the rate pinned earlier) took a median 1.65 s from commit to stored label, measured on production [17].
 
 Bulk printing never went away: an admin could still stage a run and print it at once [18]. The rule the code enforced was "never before the pack station". "Only on Enter" held for serial packing alone.
 
@@ -42,7 +65,7 @@ On 23 July I cut over to "Close day & print SCAN forms": one person, one print r
 
 ### A Go agent on every station, not a Java plug-in
 
-The first printing path was QZ Tray, a per-user Java install that turned HTML into ZPL through headless Chrome [8]. On 18 February I replaced it with a Go binary that dials out to the server over a WebSocket and sends raw ZPL to the Zebra printer [25]. The commit pitched "a single binary per warehouse"; in practice it became one per pack-station PC, 11 agents by May [25][26]. The server never talked to a printer: if an agent was offline, its jobs waited in `print_queue` [27]. From 25 February the agent updated itself, verifying a SHA-256 checksum before swapping the binary [28]. The same day I found ZPL going to "Microsoft Print to PDF", "which accepted it silently"; from then setup filtered out virtual printers [29].
+The first printing path was QZ Tray, a per-user Java install that turned HTML into ZPL (the command language of the Zebra label printers) through headless Chrome [8]. On 18 February I replaced it with a Go binary that dials out to the server over a WebSocket and sends raw ZPL to the Zebra printer [25]. The commit pitched "a single binary per warehouse"; in practice it became one per pack-station PC, 11 agents by May [25][26]. The server never talked to a printer: if an agent was offline, its jobs waited in `print_queue` [27]. From 25 February the agent updated itself, verifying a SHA-256 checksum before swapping the binary [28]. The same day I found ZPL going to "Microsoft Print to PDF", "which accepted it silently"; from then setup filtered out virtual printers [29].
 
 ### Printer ownership is a table
 
@@ -66,7 +89,7 @@ The updater had a quieter failure too. On 4 August I found that "v1.9.0 and v1.1
 
 ### The printer loop that blinded Sentry
 
-On 12 August a station was deleted and re-enrolled under a new name. Its printer binding went with it, but four users' default printer still carried the old name. One job inherited it on 19 August, and the 5s retry sweep "logged an error plus a Sentry event ~17k times a day" [44]. On 20 August I typed the case as unroutable, so the job failed where an operator could see it [44]. By then the quota was gone: "6,213 identical events in a day", and "Sentry has been dark since 2026-08-20T02:10Z" [45]. The 1 September audit found 6,213 of 6,220 events in 14 days came from that one loop [46]. On 1 September I throttled the capture to once an hour per printer [45].
+On 12 August a station was deleted and re-enrolled under a new name. Its printer binding went with it, but four users' default printer still carried the old name. One job inherited it on 19 August, and the 5s retry sweep "logged an error plus a Sentry event ~17k times a day" (Sentry is the error-reporting service) [44]. On 20 August I typed the case as unroutable, so the job failed where an operator could see it [44]. By then the quota was gone: "6,213 identical events in a day", and "Sentry has been dark since 2026-08-20T02:10Z" [45]. The 1 September audit found 6,213 of 6,220 events in 14 days came from that one loop [46]. On 1 September I throttled the capture to once an hour per printer [45].
 
 ## What it measured
 

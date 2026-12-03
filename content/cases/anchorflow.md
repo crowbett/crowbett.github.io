@@ -5,11 +5,19 @@ summary: I replaced a 12-store company's shipping software with a system built a
 role: Co-manager of fulfilment; designed, built and ran the system
 timeline: 2025-12 to 2026-09
 stack: Go, Chi, PostgreSQL 18, Redis, Next.js, TypeScript, Shopify, WooCommerce, ShipStation API, Railway
-status: Labelled the floor's orders from 2026-03-18 to 2026-09-15; my last day was 2026-09-08
+status: Labelled the floor's orders from 2026-03-18 to 2026-09-15; I left the company on 2026-09-08
 order: 1
+figure-milestones: The project's phases and milestones, from the alpha in December 2025 to the last AnchorFlow label on 15 September 2026, each with the chapter that tells it.
 figure-labels: Every label the floor bought in AnchorFlow, added up day by day from the first on 23 March to the last on 15 September; each dot is the total at a month's end.
 figure: The company on one system: each department, the screens it used, and what flowed in and out.
 ---
+::brief
+
+- **Problem.** Twelve online stores shipped from one warehouse on ShippingEasy. Reports took half an hour or failed, labels printed before anyone knew the items were on the shelf, and production's rush list lived on sticky notes, by my account [1].
+- **What I built.** AnchorFlow: one Go service over PostgreSQL and Redis, with a Next.js app on every screen, that fulfilment, production, inventory, customer service and management all worked in.
+- **Key decision.** Buy only the carrier API and build everything else around how each department worked, then go live alongside ShippingEasy on 18 March rather than switch in one day [1][5].
+- **Result.** 319,584 orders labelled [14] and $2,164,335 of postage bought through it [15]; by May only 55 shipped orders a month were labelled anywhere else [6].
+
 ## The short version
 
 I co-managed fulfilment at an e-commerce company that shipped for 12 online stores out of one warehouse. Everything ran on ShippingEasy. Reports took half an hour or failed, labels misprinted, nobody could see who had done what, and production's priority list lived on a Google Sheet and sticky notes. That is my account of it, and so is every figure I give from memory below; I mark each one. [1]
@@ -67,6 +75,10 @@ Some parts of the system sit under no single department above. The box each parc
 
 ## Timeline
 
+The map shows the five phases of the project and where each milestone falls; the table under it gives the source for each date.
+
+::figure milestones
+
 ::timeline
 
 | Date | What happened |
@@ -77,11 +89,55 @@ Some parts of the system sit under no single department above. The box each parc
 | 2026-03-18 | The warehouse goes live on AnchorFlow, alongside ShippingEasy [5] |
 | 2026-05 | Orders labelled outside AnchorFlow fall to 55 for the month, from 16,660 in April [6] |
 | 2026-05-21 | The midnight roster fires every night at 00:05, replacing the morning upload [8] |
+| 2026-06-10 | Serial Pack Mode: the label is bought only when the packer presses Enter [29] |
+| 2026-07-15 | The Daily ships, and labels are rated on the box the packer picked [30][31] |
+| 2026-07-21 | The Bridge: production's rush list computed from demand, stock and work in progress [32] |
 | 2026-08-25 | Clerk is removed; sign-in runs on my own auth [21] |
+| 2026-08-31 | Production moves to Postgres 18 [33] |
 | 2026-09-01 | A read-only audit of the operational surface [22] |
-| 2026-09-08 | My last day |
+| 2026-09-08 | My last day at the company [20] |
 | 2026-09-09 | I write the handoff the next morning [23] |
 | 2026-09-15 | The floor's last label on AnchorFlow [14] |
+
+## Terms used in this case study
+
+The warehouse, the company and the code each had their own words. This is what each one means here.
+
+- **The floor.** The warehouse team that picked, packed and shipped the orders, and the room they worked in.
+- **Fulfilment.** Picking, packing and shipping orders; the department I co-managed.
+- **Label.** A shipping label bought from a carrier, USPS or UPS. Buying it pays the postage, so a labelled order is one that has been paid to ship.
+- **Pick, pack and the wave.** Picking pulls an order's items off the shelves; packing boxes it at a pack station, where AnchorFlow bought the label. A wave is a batch of orders picked together on one cart, oldest first.
+- **Tote.** A container on the picking cart that holds one order.
+- **Serial Pack Mode.** The pack screen that shows one order at a time and buys its label only when the packer presses Enter.
+- **Rate engine.** The code that priced every label across the carriers and took the cheapest rate that kept the delivery promise.
+- **Priority Mail and Ground Advantage.** Two USPS services. Priority Mail is faster and cost far more per label.
+- **Production.** The department that made the company's clothes in-house, after the orders arrived.
+- **The production system.** The separate software production worked from. AnchorFlow sent it what to make.
+- **The midnight roster.** The job that ran at 00:05 every night and sent production every order line that came in the day before.
+- **Priority** (not Priority Mail). An order that was waiting on a piece of clothing production had not made yet. The priority list was the units production had to rush. It began as sticky notes and a Google Sheet, became a wall, then a ledger, then the Bridge.
+- **Deficit.** The units still needed: demand, minus stock on hand, minus units already being made.
+- **The Bridge.** The console, from July 2026, that computed the deficit and sent production its rush list.
+- **The wall.** A TV on the warehouse wall showing the floor's live numbers.
+- **The Daily.** A report posted to Slack at 06:00 every morning: what happened yesterday and what could ship today.
+- **The Slack agent.** An AI assistant in Slack that answered managers' questions from the database.
+- **MCP.** Model Context Protocol, a standard way to give an AI model tools. AnchorFlow's MCP server let a manager's own Claude read the data with that manager's permissions.
+- **ShippingEasy.** The shipping software the company ran on before AnchorFlow.
+- **ShipStation and ShipEngine.** The carrier API that AnchorFlow bought labels through.
+- **Webhook.** A message a store sends the moment something happens, such as a new order.
+- **Lease and claim.** A short hold one pack station takes on an order, so that no other station or process can buy its label at the same time.
+- **Leader.** The one running copy of the service allowed to run timed jobs, so that each job runs once.
+- **PITR.** Point-in-time recovery: restoring the database as it stood at a chosen moment.
+- **The fit engine and the ladder.** The code that suggested a box at the pack station. The ladder asked the store's rules first, then a 3D fit, then the boxes packers had used before.
+- **The alpha.** The small app I built on ShippingEasy's API in December 2025, before AnchorFlow existed.
+- **Go-live.** 18 March 2026, the first day the floor shipped with AnchorFlow.
+- **My last day.** 8 September 2026, my last day at the company. I wrote the handoff the next morning, and the floor kept labelling on AnchorFlow until 15 September.
+- **The handoff.** The notes, open issues and deadlines I left on 9 September for whoever ran AnchorFlow next.
+- **SKU.** Stock-keeping unit: the code for one product in one size and colour.
+- **Production, the environment.** The live system the floor shipped on, as opposed to a test copy. Where a chapter means this rather than the department, it says so.
+- **Shadow mode.** New code running beside the old path, recording what it would have done without being allowed to act.
+- **Doc-claimed.** A figure stated in a project document, not one I measured.
+- **"By my account".** From my own memory, not a measurement. Every such figure says so.
+- **CS.** Customer service.
 
 ## Chapters
 
@@ -114,7 +170,7 @@ I built it with Claude Code as my pair programmer throughout. I chose the proble
 17. `anchorflow` final production database, aggregate export of order arrivals by weekday and hour — 213,739 of 395,650 orders (54.0%) arrived 00:00–00:59 Chicago time, 2026-03-18 to 2026-10-08, measured 2026-12-02
 18. `anchorflow` final production database, aggregate query — orders with no production units, placed 2026-05-20 to 2026-09-10: median order to label 9.4 to 10.6 hours by month, measured 2026-12-02
 19. `anchorflow` final production database, aggregate query — 12 stores: 11 Shopify, 1 WooCommerce, measured 2026-12-02
-20. `anchorflow` main history — commits on 175 of the 225 days from 2026-01-27 to 2026-09-08, in 1,651 distinct clock-hours, measured 2026-12-02 by `git log`
+20. `anchorflow` main history — commits on 175 of the 225 days from 2026-01-27 to 2026-09-08 (my last day at the company), in 1,651 distinct clock-hours, measured 2026-12-02 by `git log`
 21. `anchorflow` 85b94c786, 0708bc4fd — first-party auth landed behind a flag on 2026-08-24; Clerk ripped out of the frontend on 2026-08-25
 22. `anchorflow` e23e15a4e docs/audits/2026-09-01-ops-surface-audit.md — the read-only ops-surface audit, 2026-09-01
 23. `anchorflow` docs/HANDOFF.md@4460c5f9e — the handoff, "Last verified: 2026-09-09"
@@ -123,5 +179,10 @@ I built it with Claude Code as my pair programmer throughout. I chose the proble
 26. `anchorflow` final production database, aggregate query — of the 216,032 orders placed 00:00–00:59 Chicago time, 207,347 (96.0%) carried a subscription tag; every not-deleted order to the final dump of 2026-10-08, measured 2026-12-02
 27. `anchorflow` final production database, aggregate export of labels by month and service — `usps_priority_mail` share of labels: March 2026 33 of 2,289 (1.4%); April 4,927 of 54,928 (9.0%), average $18.06 against $7.77 for `usps_ground_advantage`; May 2,562 (3.7%); June 388 (0.6%); July 123 of 61,409 (0.2%); August 407 of 48,831 (0.8%), average $32.72; measured 2026-12-02
 28. Estimate, not a measurement: (4,927 − 123) Priority labels × ($18.06 − $7.77) is about $49k a month, assuming each could have gone Ground Advantage; inputs from item 28
+29. `anchorflow` ba8a1c294 docs/plans/2026-06-10-serial-pack-mode.md — Serial Pack Mode: "the label does not exist until the packer commits", 2026-06-10
+30. `anchorflow` 9486cf4ce — the Daily, a 06:00 morning report, 2026-07-15
+31. `anchorflow` e60c5f1fe — labels rated and bought on the box the packer picked, 2026-07-15
+32. `anchorflow` 3f9931eb0, dd59e8abf — needs compute over production's in-flight work, and the Bridge console, 2026-07-21
+33. `anchorflow` docs/stack-roadmap-2026-08-28.md:66-67@4460c5f9e — production moved to Postgres 18.6 by dump and restore, 2026-08-31
 
 Source is private; available on request.
