@@ -848,7 +848,7 @@ export async function mount(root, demo) {
   canvas.addEventListener("pointerleave", () => { hover = null; });
 
   new ResizeObserver(() => { if (!root.isConnected || !st) return; layout(); readColors(); draw(performance.now()); }).observe(canvas);
-  new IntersectionObserver(([en]) => { visible = en.isIntersecting; kick(); }).observe(canvas);
+  new IntersectionObserver((es) => { visible = es.at(-1).isIntersecting; kick(); }).observe(canvas);
   document.addEventListener("visibilitychange", kick);
   const recolor = () => { if (!root.isConnected) return; readColors(); draw(performance.now()); };
   window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", recolor);

@@ -895,7 +895,7 @@ export async function mount(root, demo) {
   window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redraw);
   addEventListener("themechange", redraw);
   new ResizeObserver(() => { if (!root.isConnected) return; layout(); relayout(); renderRows(); kick(); }).observe(canvas);
-  new IntersectionObserver(([en]) => { visible = en.isIntersecting; kick(); }).observe(canvas);
+  new IntersectionObserver((es) => { visible = es.at(-1).isIntersecting; kick(); }).observe(canvas);
   document.addEventListener("visibilitychange", kick);
   reduce.addEventListener("change", () => { if (reduce.matches) { setPlaying(false); tourGen++; } });
   setPlaying(playing);

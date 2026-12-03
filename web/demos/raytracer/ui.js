@@ -860,7 +860,7 @@ export async function mount(root, demo) {
     kick();
   };
   document.addEventListener("visibilitychange", onVisibility);
-  new IntersectionObserver(([en]) => { visible = en.isIntersecting; kick(); }).observe(view);
+  new IntersectionObserver((es) => { visible = es.at(-1).isIntersecting; kick(); }).observe(view);
   const redraw = () => { if (root.isConnected) { readColors(); drawRows(); drawChart(); } };
   new ResizeObserver(redraw).observe(chart);
   new ResizeObserver(redraw).observe(strip);

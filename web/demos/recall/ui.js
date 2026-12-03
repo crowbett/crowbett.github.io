@@ -769,7 +769,7 @@ export async function mount(root, demo) {
     rows.clear(); lines.clear();
     if (res) render(); else drawHeads();
   }).observe(svg);
-  new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(root);
+  new IntersectionObserver((es) => { visible = es.at(-1).isIntersecting; }).observe(root);
   reduce.addEventListener("change", () => { if (reduce.matches) setPlaying(false); });
 
   await cssReady;
