@@ -11,34 +11,34 @@
 <text class="t-dim t-mono end" x="58" y="105.0">60,000</text>
 <line class="s-faint" x1="64" y1="48.0" x2="704" y2="48.0"/>
 <text class="t-dim t-mono end" x="58" y="52.0">80,000</text>
-<rect class="f-acc" x="78.9" y="253.9" width="36.4" height="6.1"/>
+<rect class="f-acc" x="78.9" y="253.9" width="36.4" height="6.1" data-tip="Mar: 2,293 AnchorFlow"/>
 <text class="t-2 t-mono end" x="115.3" y="247.9">2,293</text>
-<rect class="f-sig" x="117.3" y="241.4" width="36.4" height="18.6"/>
+<rect class="f-sig" x="117.3" y="241.4" width="36.4" height="18.6" data-tip="Mar: 7,029 elsewhere"/>
 <text class="t-2 t-mono" x="117.3" y="235.4">7,029</text>
 <text class="t-dim t-mono mid" x="117.3" y="278">Mar</text>
-<rect class="f-acc" x="185.6" y="114.4" width="36.4" height="145.6"/>
+<rect class="f-acc" x="185.6" y="114.4" width="36.4" height="145.6" data-tip="Apr: 54,933 AnchorFlow"/>
 <text class="t-2 t-mono end" x="222.0" y="108.4">54,933</text>
-<rect class="f-sig" x="224.0" y="215.9" width="36.4" height="44.1"/>
+<rect class="f-sig" x="224.0" y="215.9" width="36.4" height="44.1" data-tip="Apr: 16,660 elsewhere"/>
 <text class="t-2 t-mono" x="224.0" y="209.9">16,660</text>
 <text class="t-dim t-mono mid" x="224.0" y="278">Apr</text>
-<rect class="f-acc" x="292.3" y="77.2" width="36.4" height="182.8"/>
+<rect class="f-acc" x="292.3" y="77.2" width="36.4" height="182.8" data-tip="May: 68,981 AnchorFlow"/>
 <text class="t-2 t-mono end" x="328.7" y="71.2">68,981</text>
-<rect class="f-sig" x="330.7" y="259.9" width="36.4" height="0.1"/>
+<rect class="f-sig" x="330.7" y="259.9" width="36.4" height="0.1" data-tip="May: 55 elsewhere"/>
 <text class="t-2 t-mono" x="330.7" y="253.9">55</text>
 <text class="t-dim t-mono mid" x="330.7" y="278">May</text>
-<rect class="f-acc" x="398.9" y="100.0" width="36.4" height="160.0"/>
+<rect class="f-acc" x="398.9" y="100.0" width="36.4" height="160.0" data-tip="Jun: 60,364 AnchorFlow"/>
 <text class="t-2 t-mono end" x="435.3" y="94.0">60,364</text>
-<rect class="f-sig" x="437.3" y="259.9" width="36.4" height="0.1"/>
+<rect class="f-sig" x="437.3" y="259.9" width="36.4" height="0.1" data-tip="Jun: 49 elsewhere"/>
 <text class="t-2 t-mono" x="437.3" y="253.9">49</text>
 <text class="t-dim t-mono mid" x="437.3" y="278">Jun</text>
-<rect class="f-acc" x="505.6" y="97.4" width="36.4" height="162.6"/>
+<rect class="f-acc" x="505.6" y="97.4" width="36.4" height="162.6" data-tip="Jul: 61,364 AnchorFlow"/>
 <text class="t-2 t-mono end" x="542.0" y="91.4">61,364</text>
-<rect class="f-sig" x="544.0" y="259.8" width="36.4" height="0.2"/>
+<rect class="f-sig" x="544.0" y="259.8" width="36.4" height="0.2" data-tip="Jul: 87 elsewhere"/>
 <text class="t-2 t-mono" x="544.0" y="253.8">87</text>
 <text class="t-dim t-mono mid" x="544.0" y="278">Jul</text>
-<rect class="f-acc" x="612.3" y="130.7" width="36.4" height="129.3"/>
+<rect class="f-acc" x="612.3" y="130.7" width="36.4" height="129.3" data-tip="Aug: 48,786 AnchorFlow"/>
 <text class="t-2 t-mono end" x="648.7" y="124.7">48,786</text>
-<rect class="f-sig" x="650.7" y="260.0" width="36.4" height="0.0"/>
+<rect class="f-sig" x="650.7" y="260.0" width="36.4" height="0.0" data-tip="Aug: 12 elsewhere"/>
 <text class="t-2 t-mono" x="650.7" y="254.0">12</text>
 <text class="t-dim t-mono mid" x="650.7" y="278">Aug</text>
 <line class="s-line" x1="64" y1="260" x2="704" y2="260"/>

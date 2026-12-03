@@ -1,6 +1,7 @@
 ---
 title: Running it: deploys, backups and the handoff
 summary: Production was the only floor. The net I built to rescue skipped deploys caused two incidents of its own, and two backup tiers were found broken before I trusted them.
+figure-tables: The database's size on disk by table, partitions of one table added together: three tables held most of it.
 figure: The one path a commit took to production, the nets added around it and what two of them broke, and the three backup tiers in the order I would restore from them.
 ---
 AnchorFlow ran on Railway with no staging environment. Every commit to main that passed CI went straight to the system the floor was working in, and in August 2026 there were 693 pushes to main [1]. Hosting usually cost about $50–70 a month, by my account [2].
@@ -52,6 +53,10 @@ What I missed: the new service had no volume-backup schedule. The schedule did n
 - **Volume backups.** Lost at the cutover; daily (6-day) and weekly (27-day) schedules recreated on 9 September [9].
 
 The recovery order at handoff was a PITR fork into a new service, then a volume backup, then the offsite dump [9]. I never drilled a restore on a schedule. The disaster-recovery doc's monthly restore-test table still holds its template row, and the recoverable PITR window was never measured [23].
+
+::figure tables
+
+What the backups had to carry was mostly history. At the final dump, on 8 October, the database held 11.44 GB of tables and indexes: the audit log alone was 4.45 GB, the carrier tracking scans 2.71 GB and the stored label files 1.25 GB [33].
 
 ## What broke: the safety nets
 
@@ -119,5 +124,6 @@ How one person built and ran all of this is the last chapter: [chapter 16](../ho
 30. `anchorflow` docs/audits/2026-09-01-ops-surface-audit.md@4460c5f9e — read-only audit of the operational surface, 2026-09-01; Phase 2 live 2026-09-02 as 25 commits; Sentry dark since 2026-08-20, 6,213 of 6,220 events in 14d from one printer loop, quota suspected; the audit-log outage check cannot fire if the process is dead
 31. `anchorflow` dd33eb53a — backend restart policy ALWAYS instead of three retries; boot is fatal when Redis is unreachable, 2026-09-01
 32. `anchorflow` docs/runbooks/cicd-and-deploy.md:116@4460c5f9e — "Currently: nobody. Solo dev."
+33. `anchorflow` final production database, aggregate export of table sizes — 11.44 GB of tables and indexes; `audit_log` 4.45 GB, `tracking_events` 2.71 GB, `order_labels` 1.25 GB; final dump 2026-10-08, measured 2026-12-02
 
 Source is private; available on request.

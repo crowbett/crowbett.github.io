@@ -1,6 +1,7 @@
 ---
 title: Picking and packing
 summary: The floor picked in waves by QR scan, oldest order first, and serial packing ran 40.0 s order to order.
+figure-weekday: The same labels summed by weekday; no label was ever bought on a Sunday.
 figure: Every label AnchorFlow bought, by weekday and hour in Chicago time; the dense block is the floor's working week.
 ---
 Every morning the floor pulled the night's orders off the shelves, packed them and labelled them. In AnchorFlow the floor picked in waves. A picker scanned QR codes on a phone or an iPad and walked a cart of totes through the bins, oldest order first. A packer at a PC bought the label only once the order reached the pack station [1][2]. From 10 June, in Serial Pack Mode, the label did not exist until the packer pressed Enter with the order in hand [3].
@@ -10,6 +11,10 @@ Both halves became the floor's routine. 2,417 of the 2,432 pick sessions over th
 ::figure
 
 The figure is the floor's working clock: 319,584 labels, and the busiest cell, Tuesday at 08:00, holds 11,221 [6]. The 08:00 hour was the peak (53,619 labels over the life), 12:00 was lunch (15,121), Monday was the heaviest day (76,162 against 52,560 on Friday), and no label was ever bought on a Sunday [6].
+
+::figure weekday
+
+Summed by weekday, the week ran downhill from Monday: 76,162 labels on Mondays, 70,548 on Tuesdays, 57,857 on Wednesdays, 57,732 on Thursdays, 52,560 on Fridays and 4,725 on Saturdays [6].
 
 ## Before: batches by hand, labels first
 
@@ -78,7 +83,7 @@ Where the label was bought, and how it reached paper, is [chapter 3](../labels-p
 3. `anchorflow` ba8a1c294 docs/plans/2026-06-10-serial-pack-mode.md — Serial Pack Mode: live queue, 90-second lease, oldest-first, "the label does not exist until the packer commits", "70 pre-batched supplement batches", 2026-06-10
 4. `anchorflow` final production database, aggregate query — 2,432 pick sessions on 14 carts (2,239 completed): 2,417 in wave mode, 15 in quick mode; median completed session 9.9 min net of pauses; 168,903 picked-item rows; 2026-03-24 to 2026-09-15, measured 2026-12-02
 5. `anchorflow` c4b7e5e78 — order to order measured on production 2026-08-21: serial 40.0 s over 1,249 orders, cart 46.0 s over 654; 352 of 2,238 packed orders untimed; committed 2026-08-22
-6. `anchorflow` final production database, aggregate export of labels by weekday and hour — 319,584 labels; Tuesday 08:00 holds 11,221; the 08:00 hour 53,619, the 12:00 hour 15,121; Monday 76,162, Friday 52,560, Sunday 0, measured 2026-12-02
+6. `anchorflow` final production database, aggregate export of labels by weekday and hour — 319,584 labels; Tuesday 08:00 holds 11,221; the 08:00 hour 53,619, the 12:00 hour 15,121; Monday 76,162, Tuesday 70,548, Wednesday 57,857, Thursday 57,732, Friday 52,560, Saturday 4,725, Sunday 0, measured 2026-12-02
 7. `anchorflow` de0cee89b .planning/PROJECT.md:45-47 and :67 — "Old workflow printed labels with packing slips upfront"; "Inventory-aware picking system", doc-claimed, 2026-03-13
 8. `anchorflow` d1f51df02 — first wave engine (migration 031_waves) with an iPad picking screen, and a pack station for "station-binned orders (~70% of volume)", doc-claimed, 2026-02-19
 9. `anchorflow` eb0b1be1e — "Pickers no longer create shipping labels on wave complete", 2026-02-24

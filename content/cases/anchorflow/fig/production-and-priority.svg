@@ -10,180 +10,180 @@
 <text class="t-dim t-mono" x="544.5" y="24">18:00</text>
 <text class="t-dim t-mono" x="627.3" y="24">21:00</text>
 <text class="t-dim t-mono end" x="38" y="51.0">Mon</text>
-<rect class="f-acc" x="46.0" y="34.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="73.6" y="34.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="101.2" y="34.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="128.8" y="34.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="156.3" y="34.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="183.9" y="34.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="211.5" y="34.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="239.1" y="34.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="266.7" y="34.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="294.3" y="34.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="321.8" y="34.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="349.4" y="34.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="377.0" y="34.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="404.6" y="34.0" width="25.6" height="24"/>
-<rect class="f-acc o-3" x="432.2" y="34.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="459.8" y="34.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="487.3" y="34.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="514.9" y="34.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="542.5" y="34.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="570.1" y="34.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="597.7" y="34.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="625.3" y="34.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="652.8" y="34.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="680.4" y="34.0" width="25.6" height="24"/>
+<rect class="f-acc" x="46.0" y="34.0" width="25.6" height="24" data-tip="Mon 00:00: 29,338 orders"/>
+<rect class="f-acc o-1" x="73.6" y="34.0" width="25.6" height="24" data-tip="Mon 01:00: 373 orders"/>
+<rect class="f-acc o-1" x="101.2" y="34.0" width="25.6" height="24" data-tip="Mon 02:00: 181 orders"/>
+<rect class="f-acc o-1" x="128.8" y="34.0" width="25.6" height="24" data-tip="Mon 03:00: 146 orders"/>
+<rect class="f-acc o-1" x="156.3" y="34.0" width="25.6" height="24" data-tip="Mon 04:00: 157 orders"/>
+<rect class="f-acc o-1" x="183.9" y="34.0" width="25.6" height="24" data-tip="Mon 05:00: 239 orders"/>
+<rect class="f-acc o-1" x="211.5" y="34.0" width="25.6" height="24" data-tip="Mon 06:00: 373 orders"/>
+<rect class="f-acc o-1" x="239.1" y="34.0" width="25.6" height="24" data-tip="Mon 07:00: 526 orders"/>
+<rect class="f-acc o-1" x="266.7" y="34.0" width="25.6" height="24" data-tip="Mon 08:00: 769 orders"/>
+<rect class="f-acc o-1" x="294.3" y="34.0" width="25.6" height="24" data-tip="Mon 09:00: 946 orders"/>
+<rect class="f-acc o-1" x="321.8" y="34.0" width="25.6" height="24" data-tip="Mon 10:00: 1,193 orders"/>
+<rect class="f-acc o-2" x="349.4" y="34.0" width="25.6" height="24" data-tip="Mon 11:00: 1,493 orders"/>
+<rect class="f-acc o-2" x="377.0" y="34.0" width="25.6" height="24" data-tip="Mon 12:00: 1,802 orders"/>
+<rect class="f-acc o-2" x="404.6" y="34.0" width="25.6" height="24" data-tip="Mon 13:00: 2,152 orders"/>
+<rect class="f-acc o-3" x="432.2" y="34.0" width="25.6" height="24" data-tip="Mon 14:00: 7,453 orders"/>
+<rect class="f-acc o-2" x="459.8" y="34.0" width="25.6" height="24" data-tip="Mon 15:00: 2,332 orders"/>
+<rect class="f-acc o-2" x="487.3" y="34.0" width="25.6" height="24" data-tip="Mon 16:00: 1,525 orders"/>
+<rect class="f-acc o-2" x="514.9" y="34.0" width="25.6" height="24" data-tip="Mon 17:00: 1,316 orders"/>
+<rect class="f-acc o-2" x="542.5" y="34.0" width="25.6" height="24" data-tip="Mon 18:00: 1,453 orders"/>
+<rect class="f-acc o-2" x="570.1" y="34.0" width="25.6" height="24" data-tip="Mon 19:00: 1,620 orders"/>
+<rect class="f-acc o-2" x="597.7" y="34.0" width="25.6" height="24" data-tip="Mon 20:00: 3,094 orders"/>
+<rect class="f-acc o-2" x="625.3" y="34.0" width="25.6" height="24" data-tip="Mon 21:00: 1,715 orders"/>
+<rect class="f-acc o-1" x="652.8" y="34.0" width="25.6" height="24" data-tip="Mon 22:00: 1,233 orders"/>
+<rect class="f-acc o-1" x="680.4" y="34.0" width="25.6" height="24" data-tip="Mon 23:00: 943 orders"/>
 <text class="t-dim t-mono end" x="38" y="77.0">Tue</text>
-<rect class="f-acc" x="46.0" y="60.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="73.6" y="60.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="101.2" y="60.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="128.8" y="60.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="156.3" y="60.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="183.9" y="60.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="211.5" y="60.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="239.1" y="60.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="266.7" y="60.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="294.3" y="60.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="321.8" y="60.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="349.4" y="60.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="377.0" y="60.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="404.6" y="60.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="432.2" y="60.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="459.8" y="60.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="487.3" y="60.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="514.9" y="60.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="542.5" y="60.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="570.1" y="60.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="597.7" y="60.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="625.3" y="60.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="652.8" y="60.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="680.4" y="60.0" width="25.6" height="24"/>
+<rect class="f-acc" x="46.0" y="60.0" width="25.6" height="24" data-tip="Tue 00:00: 30,237 orders"/>
+<rect class="f-acc o-1" x="73.6" y="60.0" width="25.6" height="24" data-tip="Tue 01:00: 608 orders"/>
+<rect class="f-acc o-1" x="101.2" y="60.0" width="25.6" height="24" data-tip="Tue 02:00: 220 orders"/>
+<rect class="f-acc o-1" x="128.8" y="60.0" width="25.6" height="24" data-tip="Tue 03:00: 158 orders"/>
+<rect class="f-acc o-1" x="156.3" y="60.0" width="25.6" height="24" data-tip="Tue 04:00: 221 orders"/>
+<rect class="f-acc o-1" x="183.9" y="60.0" width="25.6" height="24" data-tip="Tue 05:00: 322 orders"/>
+<rect class="f-acc o-1" x="211.5" y="60.0" width="25.6" height="24" data-tip="Tue 06:00: 492 orders"/>
+<rect class="f-acc o-1" x="239.1" y="60.0" width="25.6" height="24" data-tip="Tue 07:00: 645 orders"/>
+<rect class="f-acc o-1" x="266.7" y="60.0" width="25.6" height="24" data-tip="Tue 08:00: 875 orders"/>
+<rect class="f-acc o-1" x="294.3" y="60.0" width="25.6" height="24" data-tip="Tue 09:00: 1,247 orders"/>
+<rect class="f-acc o-2" x="321.8" y="60.0" width="25.6" height="24" data-tip="Tue 10:00: 1,306 orders"/>
+<rect class="f-acc o-2" x="349.4" y="60.0" width="25.6" height="24" data-tip="Tue 11:00: 1,846 orders"/>
+<rect class="f-acc o-2" x="377.0" y="60.0" width="25.6" height="24" data-tip="Tue 12:00: 2,139 orders"/>
+<rect class="f-acc o-2" x="404.6" y="60.0" width="25.6" height="24" data-tip="Tue 13:00: 2,018 orders"/>
+<rect class="f-acc o-2" x="432.2" y="60.0" width="25.6" height="24" data-tip="Tue 14:00: 1,887 orders"/>
+<rect class="f-acc o-2" x="459.8" y="60.0" width="25.6" height="24" data-tip="Tue 15:00: 1,793 orders"/>
+<rect class="f-acc o-2" x="487.3" y="60.0" width="25.6" height="24" data-tip="Tue 16:00: 1,739 orders"/>
+<rect class="f-acc o-2" x="514.9" y="60.0" width="25.6" height="24" data-tip="Tue 17:00: 1,580 orders"/>
+<rect class="f-acc o-2" x="542.5" y="60.0" width="25.6" height="24" data-tip="Tue 18:00: 1,520 orders"/>
+<rect class="f-acc o-2" x="570.1" y="60.0" width="25.6" height="24" data-tip="Tue 19:00: 1,742 orders"/>
+<rect class="f-acc o-2" x="597.7" y="60.0" width="25.6" height="24" data-tip="Tue 20:00: 1,738 orders"/>
+<rect class="f-acc o-2" x="625.3" y="60.0" width="25.6" height="24" data-tip="Tue 21:00: 1,628 orders"/>
+<rect class="f-acc o-1" x="652.8" y="60.0" width="25.6" height="24" data-tip="Tue 22:00: 1,248 orders"/>
+<rect class="f-acc o-1" x="680.4" y="60.0" width="25.6" height="24" data-tip="Tue 23:00: 905 orders"/>
 <text class="t-dim t-mono end" x="38" y="103.0">Wed</text>
-<rect class="f-acc" x="46.0" y="86.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="73.6" y="86.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="101.2" y="86.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="128.8" y="86.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="156.3" y="86.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="183.9" y="86.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="211.5" y="86.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="239.1" y="86.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="266.7" y="86.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="294.3" y="86.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="321.8" y="86.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="349.4" y="86.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="377.0" y="86.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="404.6" y="86.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="432.2" y="86.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="459.8" y="86.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="487.3" y="86.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="514.9" y="86.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="542.5" y="86.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="570.1" y="86.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="597.7" y="86.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="625.3" y="86.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="652.8" y="86.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="680.4" y="86.0" width="25.6" height="24"/>
+<rect class="f-acc" x="46.0" y="86.0" width="25.6" height="24" data-tip="Wed 00:00: 30,815 orders"/>
+<rect class="f-acc o-1" x="73.6" y="86.0" width="25.6" height="24" data-tip="Wed 01:00: 684 orders"/>
+<rect class="f-acc o-1" x="101.2" y="86.0" width="25.6" height="24" data-tip="Wed 02:00: 251 orders"/>
+<rect class="f-acc o-1" x="128.8" y="86.0" width="25.6" height="24" data-tip="Wed 03:00: 223 orders"/>
+<rect class="f-acc o-1" x="156.3" y="86.0" width="25.6" height="24" data-tip="Wed 04:00: 248 orders"/>
+<rect class="f-acc o-1" x="183.9" y="86.0" width="25.6" height="24" data-tip="Wed 05:00: 397 orders"/>
+<rect class="f-acc o-1" x="211.5" y="86.0" width="25.6" height="24" data-tip="Wed 06:00: 583 orders"/>
+<rect class="f-acc o-1" x="239.1" y="86.0" width="25.6" height="24" data-tip="Wed 07:00: 761 orders"/>
+<rect class="f-acc o-1" x="266.7" y="86.0" width="25.6" height="24" data-tip="Wed 08:00: 1,114 orders"/>
+<rect class="f-acc o-2" x="294.3" y="86.0" width="25.6" height="24" data-tip="Wed 09:00: 1,598 orders"/>
+<rect class="f-acc o-2" x="321.8" y="86.0" width="25.6" height="24" data-tip="Wed 10:00: 1,678 orders"/>
+<rect class="f-acc o-2" x="349.4" y="86.0" width="25.6" height="24" data-tip="Wed 11:00: 2,094 orders"/>
+<rect class="f-acc o-2" x="377.0" y="86.0" width="25.6" height="24" data-tip="Wed 12:00: 2,460 orders"/>
+<rect class="f-acc o-2" x="404.6" y="86.0" width="25.6" height="24" data-tip="Wed 13:00: 2,192 orders"/>
+<rect class="f-acc o-2" x="432.2" y="86.0" width="25.6" height="24" data-tip="Wed 14:00: 2,054 orders"/>
+<rect class="f-acc o-2" x="459.8" y="86.0" width="25.6" height="24" data-tip="Wed 15:00: 1,889 orders"/>
+<rect class="f-acc o-2" x="487.3" y="86.0" width="25.6" height="24" data-tip="Wed 16:00: 1,654 orders"/>
+<rect class="f-acc o-2" x="514.9" y="86.0" width="25.6" height="24" data-tip="Wed 17:00: 1,674 orders"/>
+<rect class="f-acc o-2" x="542.5" y="86.0" width="25.6" height="24" data-tip="Wed 18:00: 1,724 orders"/>
+<rect class="f-acc o-2" x="570.1" y="86.0" width="25.6" height="24" data-tip="Wed 19:00: 2,062 orders"/>
+<rect class="f-acc o-2" x="597.7" y="86.0" width="25.6" height="24" data-tip="Wed 20:00: 2,297 orders"/>
+<rect class="f-acc o-2" x="625.3" y="86.0" width="25.6" height="24" data-tip="Wed 21:00: 1,979 orders"/>
+<rect class="f-acc o-2" x="652.8" y="86.0" width="25.6" height="24" data-tip="Wed 22:00: 2,016 orders"/>
+<rect class="f-acc o-1" x="680.4" y="86.0" width="25.6" height="24" data-tip="Wed 23:00: 1,158 orders"/>
 <text class="t-dim t-mono end" x="38" y="129.0">Thu</text>
-<rect class="f-acc" x="46.0" y="112.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="73.6" y="112.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="101.2" y="112.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="128.8" y="112.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="156.3" y="112.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="183.9" y="112.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="211.5" y="112.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="239.1" y="112.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="266.7" y="112.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="294.3" y="112.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="321.8" y="112.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="349.4" y="112.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="377.0" y="112.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="404.6" y="112.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="432.2" y="112.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="459.8" y="112.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="487.3" y="112.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="514.9" y="112.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="542.5" y="112.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="570.1" y="112.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="597.7" y="112.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="625.3" y="112.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="652.8" y="112.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="680.4" y="112.0" width="25.6" height="24"/>
+<rect class="f-acc" x="46.0" y="112.0" width="25.6" height="24" data-tip="Thu 00:00: 31,510 orders"/>
+<rect class="f-acc o-1" x="73.6" y="112.0" width="25.6" height="24" data-tip="Thu 01:00: 1,130 orders"/>
+<rect class="f-acc o-1" x="101.2" y="112.0" width="25.6" height="24" data-tip="Thu 02:00: 234 orders"/>
+<rect class="f-acc o-1" x="128.8" y="112.0" width="25.6" height="24" data-tip="Thu 03:00: 212 orders"/>
+<rect class="f-acc o-1" x="156.3" y="112.0" width="25.6" height="24" data-tip="Thu 04:00: 258 orders"/>
+<rect class="f-acc o-1" x="183.9" y="112.0" width="25.6" height="24" data-tip="Thu 05:00: 353 orders"/>
+<rect class="f-acc o-1" x="211.5" y="112.0" width="25.6" height="24" data-tip="Thu 06:00: 586 orders"/>
+<rect class="f-acc o-1" x="239.1" y="112.0" width="25.6" height="24" data-tip="Thu 07:00: 736 orders"/>
+<rect class="f-acc o-1" x="266.7" y="112.0" width="25.6" height="24" data-tip="Thu 08:00: 939 orders"/>
+<rect class="f-acc o-1" x="294.3" y="112.0" width="25.6" height="24" data-tip="Thu 09:00: 1,141 orders"/>
+<rect class="f-acc o-2" x="321.8" y="112.0" width="25.6" height="24" data-tip="Thu 10:00: 1,487 orders"/>
+<rect class="f-acc o-2" x="349.4" y="112.0" width="25.6" height="24" data-tip="Thu 11:00: 1,825 orders"/>
+<rect class="f-acc o-2" x="377.0" y="112.0" width="25.6" height="24" data-tip="Thu 12:00: 2,009 orders"/>
+<rect class="f-acc o-2" x="404.6" y="112.0" width="25.6" height="24" data-tip="Thu 13:00: 1,793 orders"/>
+<rect class="f-acc o-2" x="432.2" y="112.0" width="25.6" height="24" data-tip="Thu 14:00: 1,719 orders"/>
+<rect class="f-acc o-2" x="459.8" y="112.0" width="25.6" height="24" data-tip="Thu 15:00: 1,661 orders"/>
+<rect class="f-acc o-2" x="487.3" y="112.0" width="25.6" height="24" data-tip="Thu 16:00: 1,698 orders"/>
+<rect class="f-acc o-2" x="514.9" y="112.0" width="25.6" height="24" data-tip="Thu 17:00: 1,401 orders"/>
+<rect class="f-acc o-2" x="542.5" y="112.0" width="25.6" height="24" data-tip="Thu 18:00: 1,469 orders"/>
+<rect class="f-acc o-2" x="570.1" y="112.0" width="25.6" height="24" data-tip="Thu 19:00: 1,666 orders"/>
+<rect class="f-acc o-2" x="597.7" y="112.0" width="25.6" height="24" data-tip="Thu 20:00: 1,646 orders"/>
+<rect class="f-acc o-2" x="625.3" y="112.0" width="25.6" height="24" data-tip="Thu 21:00: 1,494 orders"/>
+<rect class="f-acc o-2" x="652.8" y="112.0" width="25.6" height="24" data-tip="Thu 22:00: 1,373 orders"/>
+<rect class="f-acc o-1" x="680.4" y="112.0" width="25.6" height="24" data-tip="Thu 23:00: 1,038 orders"/>
 <text class="t-dim t-mono end" x="38" y="155.0">Fri</text>
-<rect class="f-acc" x="46.0" y="138.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="73.6" y="138.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="101.2" y="138.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="128.8" y="138.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="156.3" y="138.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="183.9" y="138.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="211.5" y="138.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="239.1" y="138.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="266.7" y="138.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="294.3" y="138.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="321.8" y="138.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="349.4" y="138.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="377.0" y="138.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="404.6" y="138.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="432.2" y="138.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="459.8" y="138.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="487.3" y="138.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="514.9" y="138.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="542.5" y="138.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="570.1" y="138.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="597.7" y="138.0" width="25.6" height="24"/>
-<rect class="f-acc o-2" x="625.3" y="138.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="652.8" y="138.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="680.4" y="138.0" width="25.6" height="24"/>
+<rect class="f-acc" x="46.0" y="138.0" width="25.6" height="24" data-tip="Fri 00:00: 30,619 orders"/>
+<rect class="f-acc o-1" x="73.6" y="138.0" width="25.6" height="24" data-tip="Fri 01:00: 593 orders"/>
+<rect class="f-acc o-1" x="101.2" y="138.0" width="25.6" height="24" data-tip="Fri 02:00: 231 orders"/>
+<rect class="f-acc o-1" x="128.8" y="138.0" width="25.6" height="24" data-tip="Fri 03:00: 222 orders"/>
+<rect class="f-acc o-1" x="156.3" y="138.0" width="25.6" height="24" data-tip="Fri 04:00: 267 orders"/>
+<rect class="f-acc o-1" x="183.9" y="138.0" width="25.6" height="24" data-tip="Fri 05:00: 373 orders"/>
+<rect class="f-acc o-1" x="211.5" y="138.0" width="25.6" height="24" data-tip="Fri 06:00: 586 orders"/>
+<rect class="f-acc o-1" x="239.1" y="138.0" width="25.6" height="24" data-tip="Fri 07:00: 870 orders"/>
+<rect class="f-acc o-1" x="266.7" y="138.0" width="25.6" height="24" data-tip="Fri 08:00: 1,096 orders"/>
+<rect class="f-acc o-2" x="294.3" y="138.0" width="25.6" height="24" data-tip="Fri 09:00: 1,495 orders"/>
+<rect class="f-acc o-2" x="321.8" y="138.0" width="25.6" height="24" data-tip="Fri 10:00: 1,479 orders"/>
+<rect class="f-acc o-2" x="349.4" y="138.0" width="25.6" height="24" data-tip="Fri 11:00: 1,831 orders"/>
+<rect class="f-acc o-2" x="377.0" y="138.0" width="25.6" height="24" data-tip="Fri 12:00: 2,199 orders"/>
+<rect class="f-acc o-2" x="404.6" y="138.0" width="25.6" height="24" data-tip="Fri 13:00: 1,923 orders"/>
+<rect class="f-acc o-2" x="432.2" y="138.0" width="25.6" height="24" data-tip="Fri 14:00: 1,879 orders"/>
+<rect class="f-acc o-2" x="459.8" y="138.0" width="25.6" height="24" data-tip="Fri 15:00: 1,653 orders"/>
+<rect class="f-acc o-2" x="487.3" y="138.0" width="25.6" height="24" data-tip="Fri 16:00: 1,623 orders"/>
+<rect class="f-acc o-2" x="514.9" y="138.0" width="25.6" height="24" data-tip="Fri 17:00: 1,364 orders"/>
+<rect class="f-acc o-2" x="542.5" y="138.0" width="25.6" height="24" data-tip="Fri 18:00: 1,326 orders"/>
+<rect class="f-acc o-2" x="570.1" y="138.0" width="25.6" height="24" data-tip="Fri 19:00: 1,413 orders"/>
+<rect class="f-acc o-2" x="597.7" y="138.0" width="25.6" height="24" data-tip="Fri 20:00: 1,545 orders"/>
+<rect class="f-acc o-2" x="625.3" y="138.0" width="25.6" height="24" data-tip="Fri 21:00: 1,347 orders"/>
+<rect class="f-acc o-1" x="652.8" y="138.0" width="25.6" height="24" data-tip="Fri 22:00: 1,248 orders"/>
+<rect class="f-acc o-1" x="680.4" y="138.0" width="25.6" height="24" data-tip="Fri 23:00: 851 orders"/>
 <text class="t-dim t-mono end" x="38" y="181.0">Sat</text>
-<rect class="f-acc" x="46.0" y="164.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="73.6" y="164.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="101.2" y="164.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="128.8" y="164.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="156.3" y="164.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="183.9" y="164.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="211.5" y="164.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="239.1" y="164.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="266.7" y="164.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="294.3" y="164.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="321.8" y="164.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="349.4" y="164.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="377.0" y="164.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="404.6" y="164.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="432.2" y="164.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="459.8" y="164.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="487.3" y="164.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="514.9" y="164.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="542.5" y="164.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="570.1" y="164.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="597.7" y="164.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="625.3" y="164.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="652.8" y="164.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="680.4" y="164.0" width="25.6" height="24"/>
+<rect class="f-acc" x="46.0" y="164.0" width="25.6" height="24" data-tip="Sat 00:00: 30,761 orders"/>
+<rect class="f-acc o-1" x="73.6" y="164.0" width="25.6" height="24" data-tip="Sat 01:00: 515 orders"/>
+<rect class="f-acc o-1" x="101.2" y="164.0" width="25.6" height="24" data-tip="Sat 02:00: 213 orders"/>
+<rect class="f-acc o-1" x="128.8" y="164.0" width="25.6" height="24" data-tip="Sat 03:00: 145 orders"/>
+<rect class="f-acc o-1" x="156.3" y="164.0" width="25.6" height="24" data-tip="Sat 04:00: 163 orders"/>
+<rect class="f-acc o-1" x="183.9" y="164.0" width="25.6" height="24" data-tip="Sat 05:00: 253 orders"/>
+<rect class="f-acc o-1" x="211.5" y="164.0" width="25.6" height="24" data-tip="Sat 06:00: 400 orders"/>
+<rect class="f-acc o-1" x="239.1" y="164.0" width="25.6" height="24" data-tip="Sat 07:00: 662 orders"/>
+<rect class="f-acc o-1" x="266.7" y="164.0" width="25.6" height="24" data-tip="Sat 08:00: 851 orders"/>
+<rect class="f-acc o-1" x="294.3" y="164.0" width="25.6" height="24" data-tip="Sat 09:00: 955 orders"/>
+<rect class="f-acc o-1" x="321.8" y="164.0" width="25.6" height="24" data-tip="Sat 10:00: 1,047 orders"/>
+<rect class="f-acc o-1" x="349.4" y="164.0" width="25.6" height="24" data-tip="Sat 11:00: 1,102 orders"/>
+<rect class="f-acc o-1" x="377.0" y="164.0" width="25.6" height="24" data-tip="Sat 12:00: 1,123 orders"/>
+<rect class="f-acc o-1" x="404.6" y="164.0" width="25.6" height="24" data-tip="Sat 13:00: 1,064 orders"/>
+<rect class="f-acc o-1" x="432.2" y="164.0" width="25.6" height="24" data-tip="Sat 14:00: 1,166 orders"/>
+<rect class="f-acc o-1" x="459.8" y="164.0" width="25.6" height="24" data-tip="Sat 15:00: 1,010 orders"/>
+<rect class="f-acc o-1" x="487.3" y="164.0" width="25.6" height="24" data-tip="Sat 16:00: 943 orders"/>
+<rect class="f-acc o-1" x="514.9" y="164.0" width="25.6" height="24" data-tip="Sat 17:00: 894 orders"/>
+<rect class="f-acc o-1" x="542.5" y="164.0" width="25.6" height="24" data-tip="Sat 18:00: 840 orders"/>
+<rect class="f-acc o-1" x="570.1" y="164.0" width="25.6" height="24" data-tip="Sat 19:00: 836 orders"/>
+<rect class="f-acc o-1" x="597.7" y="164.0" width="25.6" height="24" data-tip="Sat 20:00: 810 orders"/>
+<rect class="f-acc o-1" x="625.3" y="164.0" width="25.6" height="24" data-tip="Sat 21:00: 764 orders"/>
+<rect class="f-acc o-1" x="652.8" y="164.0" width="25.6" height="24" data-tip="Sat 22:00: 548 orders"/>
+<rect class="f-acc o-1" x="680.4" y="164.0" width="25.6" height="24" data-tip="Sat 23:00: 454 orders"/>
 <text class="t-dim t-mono end" x="38" y="207.0">Sun</text>
-<rect class="f-acc" x="46.0" y="190.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="73.6" y="190.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="101.2" y="190.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="128.8" y="190.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="156.3" y="190.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="183.9" y="190.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="211.5" y="190.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="239.1" y="190.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="266.7" y="190.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="294.3" y="190.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="321.8" y="190.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="349.4" y="190.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="377.0" y="190.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="404.6" y="190.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="432.2" y="190.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="459.8" y="190.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="487.3" y="190.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="514.9" y="190.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="542.5" y="190.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="570.1" y="190.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="597.7" y="190.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="625.3" y="190.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="652.8" y="190.0" width="25.6" height="24"/>
-<rect class="f-acc o-1" x="680.4" y="190.0" width="25.6" height="24"/>
+<rect class="f-acc" x="46.0" y="190.0" width="25.6" height="24" data-tip="Sun 00:00: 30,459 orders"/>
+<rect class="f-acc o-1" x="73.6" y="190.0" width="25.6" height="24" data-tip="Sun 01:00: 393 orders"/>
+<rect class="f-acc o-1" x="101.2" y="190.0" width="25.6" height="24" data-tip="Sun 02:00: 182 orders"/>
+<rect class="f-acc o-1" x="128.8" y="190.0" width="25.6" height="24" data-tip="Sun 03:00: 127 orders"/>
+<rect class="f-acc o-1" x="156.3" y="190.0" width="25.6" height="24" data-tip="Sun 04:00: 130 orders"/>
+<rect class="f-acc o-1" x="183.9" y="190.0" width="25.6" height="24" data-tip="Sun 05:00: 135 orders"/>
+<rect class="f-acc o-1" x="211.5" y="190.0" width="25.6" height="24" data-tip="Sun 06:00: 313 orders"/>
+<rect class="f-acc o-1" x="239.1" y="190.0" width="25.6" height="24" data-tip="Sun 07:00: 493 orders"/>
+<rect class="f-acc o-1" x="266.7" y="190.0" width="25.6" height="24" data-tip="Sun 08:00: 717 orders"/>
+<rect class="f-acc o-1" x="294.3" y="190.0" width="25.6" height="24" data-tip="Sun 09:00: 764 orders"/>
+<rect class="f-acc o-1" x="321.8" y="190.0" width="25.6" height="24" data-tip="Sun 10:00: 770 orders"/>
+<rect class="f-acc o-1" x="349.4" y="190.0" width="25.6" height="24" data-tip="Sun 11:00: 844 orders"/>
+<rect class="f-acc o-1" x="377.0" y="190.0" width="25.6" height="24" data-tip="Sun 12:00: 888 orders"/>
+<rect class="f-acc o-1" x="404.6" y="190.0" width="25.6" height="24" data-tip="Sun 13:00: 900 orders"/>
+<rect class="f-acc o-1" x="432.2" y="190.0" width="25.6" height="24" data-tip="Sun 14:00: 864 orders"/>
+<rect class="f-acc o-1" x="459.8" y="190.0" width="25.6" height="24" data-tip="Sun 15:00: 920 orders"/>
+<rect class="f-acc o-1" x="487.3" y="190.0" width="25.6" height="24" data-tip="Sun 16:00: 983 orders"/>
+<rect class="f-acc o-1" x="514.9" y="190.0" width="25.6" height="24" data-tip="Sun 17:00: 1,113 orders"/>
+<rect class="f-acc o-1" x="542.5" y="190.0" width="25.6" height="24" data-tip="Sun 18:00: 1,050 orders"/>
+<rect class="f-acc o-1" x="570.1" y="190.0" width="25.6" height="24" data-tip="Sun 19:00: 959 orders"/>
+<rect class="f-acc o-1" x="597.7" y="190.0" width="25.6" height="24" data-tip="Sun 20:00: 1,210 orders"/>
+<rect class="f-acc o-1" x="625.3" y="190.0" width="25.6" height="24" data-tip="Sun 21:00: 1,035 orders"/>
+<rect class="f-acc o-1" x="652.8" y="190.0" width="25.6" height="24" data-tip="Sun 22:00: 781 orders"/>
+<rect class="f-acc o-1" x="680.4" y="190.0" width="25.6" height="24" data-tip="Sun 23:00: 599 orders"/>
 <text class="t-dim t-mono" x="46" y="251">fewer</text>
 <rect class="f-acc o-1" x="94" y="238" width="20" height="18"/>
 <rect class="f-acc o-2" x="116" y="238" width="20" height="18"/>

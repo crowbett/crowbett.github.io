@@ -42,8 +42,8 @@ type Case struct {
 	Chapters []Chapter     // content/cases/<slug>/NN-*.md, in order
 	src      string        // the whole file
 	md       string        // the Markdown after the front matter
-	figure   *diagram
-	caption  string // front matter figure: the caption of fig/index.svg
+	figures  []*diagram
+	captions map[string]string // front matter figure and figure-<name>: captions of fig/index.svg and fig/index/<name>.svg
 }
 
 // Hub reports whether the case is a hub over chapters rather than one page.
@@ -130,14 +130,17 @@ func parseCase(slug string, src []byte) (Case, error) {
 			c.Stack = v
 		case "status":
 			c.Status = v
-		case "figure":
-			c.caption = v
 		case "order":
 			if c.Order, err = strconv.Atoi(v); err != nil {
 				return c, fmt.Errorf("order %q: %w", v, err)
 			}
 		default:
-			return c, fmt.Errorf("unknown front matter key %q", k)
+			if c.captions == nil {
+				c.captions = map[string]string{}
+			}
+			if !figureCaption(c.captions, k, v) {
+				return c, fmt.Errorf("unknown front matter key %q", k)
+			}
 		}
 	}
 	for k, v := range map[string]string{"title": c.Title, "summary": c.Summary, "role": c.Role, "timeline": c.Timeline, "stack": c.Stack, "status": c.Status} {
@@ -176,16 +179,16 @@ func parseCase(slug string, src []byte) (Case, error) {
 // body split at the chapter index.
 func (c *Case) renderHub(fsys fs.FS) error {
 	if !c.Hub() {
-		if c.caption != "" {
+		if len(c.captions) > 0 {
 			return fmt.Errorf("only a case with chapters carries a figure")
 		}
 		return nil
 	}
 	var err error
-	if c.figure, err = loadFigure(fsys, c.Slug, "index", c.caption); err != nil {
+	if c.figures, err = loadFigures(fsys, c.Slug, "index", c.captions); err != nil {
 		return err
 	}
-	body, sources, err := renderLong(c.md, c.figure)
+	body, sources, err := renderLong(c.md, c.figures)
 	if err != nil {
 		return err
 	}
