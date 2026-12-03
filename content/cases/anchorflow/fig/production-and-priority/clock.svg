@@ -1,0 +1,75 @@
+<svg viewBox="0 0 720 300" role="img" aria-labelledby="fig-production-and-priority-clock-t fig-production-and-priority-clock-d">
+<title id="fig-production-and-priority-clock-t">When orders arrived and when labels were bought, by hour of day, Chicago time</title>
+<desc id="fig-production-and-priority-clock-d">orders in: 0 54.0, 1 1.1, 2 0.4, 3 0.3, 4 0.4, 5 0.5, 6 0.8, 7 1.2, 8 1.6, 9 2.1, 10 2.3, 11 2.8, 12 3.2, 13 3.0, 14 4.3, 15 2.8, 16 2.6, 17 2.4, 18 2.4, 19 2.6, 20 3.1, 21 2.5, 22 2.1, 23 1.5; labels bought: 0 0.0, 1 0.0, 2 0.0, 3 0.0, 4 0.0, 5 0.0, 6 0.1, 7 3.8, 8 16.8, 9 14.8, 10 14.1, 11 13.0, 12 4.7, 13 10.0, 14 9.4, 15 7.3, 16 5.8, 17 0.3, 18 0.1, 19 0.0, 20 0.0, 21 0.0, 22 0.0, 23 0.0.</desc>
+<line class="s-faint" x1="64" y1="260.0" x2="704" y2="260.0"/>
+<text class="t-dim t-mono end" x="58" y="264.0">0</text>
+<line class="s-faint" x1="64" y1="189.3" x2="704" y2="189.3"/>
+<text class="t-dim t-mono end" x="58" y="193.3">20</text>
+<line class="s-faint" x1="64" y1="118.7" x2="704" y2="118.7"/>
+<text class="t-dim t-mono end" x="58" y="122.7">40</text>
+<line class="s-faint" x1="64" y1="48.0" x2="704" y2="48.0"/>
+<text class="t-dim t-mono end" x="58" y="52.0">60</text>
+<text class="t-dim t-mono" x="64" y="34">%</text>
+<rect class="f-acc" x="67.7" y="69.1" width="7.6" height="190.9" data-tip="00:00–00:59: 54.0% orders in"/>
+<text class="t-2 t-mono mid" x="71.5" y="63.1">54.0%</text>
+<rect class="f-sig" x="77.3" y="260.0" width="7.6" height="0.0" data-tip="00:00–00:59: 0.0% labels bought"/>
+<text class="t-dim t-mono mid" x="77.3" y="278">00:00</text>
+<rect class="f-acc" x="94.4" y="256.2" width="7.6" height="3.8" data-tip="01:00–01:59: 1.1% orders in"/>
+<rect class="f-sig" x="104.0" y="260.0" width="7.6" height="0.0" data-tip="01:00–01:59: 0.0% labels bought"/>
+<rect class="f-acc" x="121.1" y="258.6" width="7.6" height="1.4" data-tip="02:00–02:59: 0.4% orders in"/>
+<rect class="f-sig" x="130.7" y="260.0" width="7.6" height="0.0" data-tip="02:00–02:59: 0.0% labels bought"/>
+<rect class="f-acc" x="147.7" y="258.9" width="7.6" height="1.1" data-tip="03:00–03:59: 0.3% orders in"/>
+<rect class="f-sig" x="157.3" y="260.0" width="7.6" height="0.0" data-tip="03:00–03:59: 0.0% labels bought"/>
+<text class="t-dim t-mono mid" x="157.3" y="278">03:00</text>
+<rect class="f-acc" x="174.4" y="258.7" width="7.6" height="1.3" data-tip="04:00–04:59: 0.4% orders in"/>
+<rect class="f-sig" x="184.0" y="260.0" width="7.6" height="0.0" data-tip="04:00–04:59: 0.0% labels bought"/>
+<rect class="f-acc" x="201.1" y="258.1" width="7.6" height="1.9" data-tip="05:00–05:59: 0.5% orders in"/>
+<rect class="f-sig" x="210.7" y="260.0" width="7.6" height="0.0" data-tip="05:00–05:59: 0.0% labels bought"/>
+<rect class="f-acc" x="227.7" y="257.0" width="7.6" height="3.0" data-tip="06:00–06:59: 0.8% orders in"/>
+<rect class="f-sig" x="237.3" y="259.7" width="7.6" height="0.3" data-tip="06:00–06:59: 0.1% labels bought"/>
+<text class="t-dim t-mono mid" x="237.3" y="278">06:00</text>
+<rect class="f-acc" x="254.4" y="255.8" width="7.6" height="4.2" data-tip="07:00–07:59: 1.2% orders in"/>
+<rect class="f-sig" x="264.0" y="246.7" width="7.6" height="13.3" data-tip="07:00–07:59: 3.8% labels bought"/>
+<rect class="f-acc" x="281.1" y="254.3" width="7.6" height="5.7" data-tip="08:00–08:59: 1.6% orders in"/>
+<rect class="f-sig" x="290.7" y="200.7" width="7.6" height="59.3" data-tip="08:00–08:59: 16.8% labels bought"/>
+<text class="t-2 t-mono mid" x="294.5" y="194.7">16.8%</text>
+<rect class="f-acc" x="307.7" y="252.7" width="7.6" height="7.3" data-tip="09:00–09:59: 2.1% orders in"/>
+<rect class="f-sig" x="317.3" y="207.8" width="7.6" height="52.2" data-tip="09:00–09:59: 14.8% labels bought"/>
+<text class="t-dim t-mono mid" x="317.3" y="278">09:00</text>
+<rect class="f-acc" x="334.4" y="252.0" width="7.6" height="8.0" data-tip="10:00–10:59: 2.3% orders in"/>
+<rect class="f-sig" x="344.0" y="210.3" width="7.6" height="49.7" data-tip="10:00–10:59: 14.1% labels bought"/>
+<rect class="f-acc" x="361.1" y="250.1" width="7.6" height="9.9" data-tip="11:00–11:59: 2.8% orders in"/>
+<rect class="f-sig" x="370.7" y="214.2" width="7.6" height="45.8" data-tip="11:00–11:59: 13.0% labels bought"/>
+<rect class="f-acc" x="387.7" y="248.7" width="7.6" height="11.3" data-tip="12:00–12:59: 3.2% orders in"/>
+<rect class="f-sig" x="397.3" y="243.3" width="7.6" height="16.7" data-tip="12:00–12:59: 4.7% labels bought"/>
+<text class="t-dim t-mono mid" x="397.3" y="278">12:00</text>
+<rect class="f-acc" x="414.4" y="249.2" width="7.6" height="10.8" data-tip="13:00–13:59: 3.0% orders in"/>
+<rect class="f-sig" x="424.0" y="224.8" width="7.6" height="35.2" data-tip="13:00–13:59: 10.0% labels bought"/>
+<rect class="f-acc" x="441.1" y="244.8" width="7.6" height="15.2" data-tip="14:00–14:59: 4.3% orders in"/>
+<rect class="f-sig" x="450.7" y="226.8" width="7.6" height="33.2" data-tip="14:00–14:59: 9.4% labels bought"/>
+<rect class="f-acc" x="467.7" y="249.9" width="7.6" height="10.1" data-tip="15:00–15:59: 2.8% orders in"/>
+<rect class="f-sig" x="477.3" y="234.1" width="7.6" height="25.9" data-tip="15:00–15:59: 7.3% labels bought"/>
+<text class="t-dim t-mono mid" x="477.3" y="278">15:00</text>
+<rect class="f-acc" x="494.4" y="250.9" width="7.6" height="9.1" data-tip="16:00–16:59: 2.6% orders in"/>
+<rect class="f-sig" x="504.0" y="239.6" width="7.6" height="20.4" data-tip="16:00–16:59: 5.8% labels bought"/>
+<rect class="f-acc" x="521.1" y="251.7" width="7.6" height="8.3" data-tip="17:00–17:59: 2.4% orders in"/>
+<rect class="f-sig" x="530.7" y="259.0" width="7.6" height="1.0" data-tip="17:00–17:59: 0.3% labels bought"/>
+<rect class="f-acc" x="547.7" y="251.6" width="7.6" height="8.4" data-tip="18:00–18:59: 2.4% orders in"/>
+<rect class="f-sig" x="557.3" y="259.7" width="7.6" height="0.3" data-tip="18:00–18:59: 0.1% labels bought"/>
+<text class="t-dim t-mono mid" x="557.3" y="278">18:00</text>
+<rect class="f-acc" x="574.4" y="250.8" width="7.6" height="9.2" data-tip="19:00–19:59: 2.6% orders in"/>
+<rect class="f-sig" x="584.0" y="260.0" width="7.6" height="0.0" data-tip="19:00–19:59: 0.0% labels bought"/>
+<rect class="f-acc" x="601.1" y="249.0" width="7.6" height="11.0" data-tip="20:00–20:59: 3.1% orders in"/>
+<rect class="f-sig" x="610.7" y="260.0" width="7.6" height="0.0" data-tip="20:00–20:59: 0.0% labels bought"/>
+<rect class="f-acc" x="627.7" y="251.1" width="7.6" height="8.9" data-tip="21:00–21:59: 2.5% orders in"/>
+<rect class="f-sig" x="637.3" y="260.0" width="7.6" height="0.0" data-tip="21:00–21:59: 0.0% labels bought"/>
+<text class="t-dim t-mono mid" x="637.3" y="278">21:00</text>
+<rect class="f-acc" x="654.4" y="252.5" width="7.6" height="7.5" data-tip="22:00–22:59: 2.1% orders in"/>
+<rect class="f-sig" x="664.0" y="260.0" width="7.6" height="0.0" data-tip="22:00–22:59: 0.0% labels bought"/>
+<rect class="f-acc" x="681.1" y="254.7" width="7.6" height="5.3" data-tip="23:00–23:59: 1.5% orders in"/>
+<rect class="f-sig" x="690.7" y="260.0" width="7.6" height="0.0" data-tip="23:00–23:59: 0.0% labels bought"/>
+<line class="s-line" x1="64" y1="260" x2="704" y2="260"/>
+<rect class="f-acc" x="404" y="12" width="12" height="12"/><text class="t-2" x="422" y="22">orders in</text>
+<rect class="f-sig" x="554" y="12" width="12" height="12"/><text class="t-2" x="572" y="22">labels bought</text>
+
+</svg>

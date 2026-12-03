@@ -1,6 +1,7 @@
 package site
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -222,5 +223,48 @@ func TestTableMarks(t *testing.T) {
 	}
 	if bad := checkLong("::stats\n\nNot a table.\n\n## Sources\n", "", nil); !strings.Contains(strings.Join(bad, ";"), "::stats line must sit directly above a table") {
 		t.Fatalf("stray ::stats accepted: %v", bad)
+	}
+}
+
+// TestFurtherFigures covers figure-<name>: placed by ::figure <name>, each
+// captioned, each file captioned, each mark matched to a file.
+func TestFurtherFigures(t *testing.T) {
+	withPeak := func() fstest.MapFS {
+		f := hubFS()
+		f["content/cases/long/02-second.md"] = &fstest.MapFile{Data: []byte(strings.Replace(string(f["content/cases/long/02-second.md"].Data), "figure: A flow.\n", "figure: A flow.\nfigure-peak: The busiest day.\n", 1) + "")}
+		f["content/cases/long/02-second.md"].Data = []byte(strings.Replace(string(f["content/cases/long/02-second.md"].Data), "A fact. [1]", "A fact. [1]\n\n::figure peak\n", 1))
+		f["content/cases/long/fig/second/peak.svg"] = &fstest.MapFile{Data: []byte(goodFig)}
+		return f
+	}
+	cs, err := LoadCases(withPeak(), nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if body := string(cs[0].Chapters[1].Body); !strings.Contains(body, "<figcaption>A flow.</figcaption>") || !strings.Contains(body, "<figcaption>The busiest day.</figcaption>") || strings.Contains(body, "::figure") {
+		t.Fatalf("figures not both placed: %s", body)
+	}
+	if bad := CheckCases(cs); bad != nil {
+		t.Fatal(bad)
+	}
+
+	f := withPeak()
+	delete(f, "content/cases/long/fig/second/peak.svg")
+	if _, err := LoadCases(f, nil); err == nil || !strings.Contains(err.Error(), "fig/second/peak.svg is missing") {
+		t.Errorf("caption without file: %v", err)
+	}
+	f = withPeak()
+	f["content/cases/long/fig/second/extra.svg"] = &fstest.MapFile{Data: []byte(goodFig)}
+	if _, err := LoadCases(f, nil); err == nil || !strings.Contains(err.Error(), "figure-extra: caption") {
+		t.Errorf("file without caption: %v", err)
+	}
+	f = withPeak()
+	f["content/cases/long/02-second.md"].Data = []byte(strings.Replace(string(f["content/cases/long/02-second.md"].Data), "::figure peak\n", "::figure peak\n\n::figure peak\n\n::figure other\n", 1))
+	cs, err = LoadCases(f, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	got := fmt.Sprint(CheckCases(cs))
+	if !strings.Contains(got, "::figure peak line, found 2") || !strings.Contains(got, "::figure other with no fig") {
+		t.Errorf("placement: %s", got)
 	}
 }

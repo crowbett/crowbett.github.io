@@ -7,6 +7,7 @@ timeline: 2025-12 to 2026-09
 stack: Go, Chi, PostgreSQL 18, Redis, Next.js, TypeScript, Shopify, WooCommerce, ShipStation API, Railway
 status: Labelled the floor's orders from 2026-03-18 to 2026-09-15; my last day was 2026-09-08
 order: 1
+figure-labels: Every label the floor bought in AnchorFlow, added up day by day from the first on 23 March to the last on 15 September; each dot is the total at a month's end.
 figure: The company on one system: each department, the screens it used, and what flowed in and out.
 ---
 ## The short version
@@ -51,6 +52,10 @@ Measured on the final production database, whose dump ran to 8 October 2026; eac
 Most of the company's orders were supplement subscriptions that renewed just after midnight. 213,739 of the 395,650 orders received by the final dump arrived between 00:00 and 00:59 [17], and in a separate count over every order in the database, 96.0% of those placed in that hour carried a subscription tag [26]. That one fact shaped the whole system: a midnight roster of exactly what had come in and what apparel had to be made, a morning wave on the floor, and a day measured in hours from order to label.
 
 By my account about 14 pickers and packers, about 10 people in customer service, 8 to 10 managers and 2 in production used it [1].
+
+::figure labels
+
+The total reached 57,217 labels by the end of April, 186,547 by the end of June and 296,787 by the end of August, and stopped at 319,584 on 15 September [14].
 
 ## The company on one system
 
@@ -103,7 +108,7 @@ I built it with Claude Code as my pair programmer throughout. I chose the proble
 11. `anchorflow` f7a547cb0 — Shipped Products rollup, year to date 5,292 ms to 87 ms, measured on production, 2026-07-15
 12. `anchorflow` 9486cf4ce — The Daily, a 06:00 weekday report on yesterday and today, 2026-07-15
 13. `anchorflow` final production database, aggregate query — Slack agent sessions asked by people: 328 in July 2026, 273 in August, measured 2026-12-02
-14. `anchorflow` final production database, aggregate export of labels per day — 319,584 labelled orders (label set, not deleted), by labelled time 2026-03-23 to 2026-09-15, measured 2026-12-02
+14. `anchorflow` final production database, aggregate export of labels per day — 319,584 labelled orders (label set, not deleted), by labelled time 2026-03-23 to 2026-09-15; running total 57,217 by 2026-04-30, 186,547 by 2026-06-30, 296,787 by 2026-08-31, measured 2026-12-02
 15. `anchorflow` final production database, aggregate export of labels and postage per day — postage $2,164,335.61 over the 319,584 labelled orders, measured 2026-12-02
 16. `anchorflow` final production database, aggregate export of labels per day — weekdays April to August 2026: median 2,762 orders labelled a day; maximum 5,615 on 2026-05-04, measured 2026-12-02
 17. `anchorflow` final production database, aggregate export of order arrivals by weekday and hour — 213,739 of 395,650 orders (54.0%) arrived 00:00–00:59 Chicago time, 2026-03-18 to 2026-10-08, measured 2026-12-02

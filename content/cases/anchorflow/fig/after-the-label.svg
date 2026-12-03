@@ -11,176 +11,176 @@
 <text class="t-dim t-mono end" x="58" y="44.0">60,000</text>
 <text class="t-dim t-mono" x="64" y="26">scans</text>
 <g class="f-acc">
-<rect x="64.0" y="260.0" width="3.2" height="0.0"/>
-<rect x="67.8" y="258.6" width="3.2" height="1.4"/>
-<rect x="71.5" y="255.8" width="3.2" height="4.2"/>
-<rect x="75.3" y="251.7" width="3.2" height="8.3"/>
-<rect x="79.1" y="250.9" width="3.2" height="9.1"/>
-<rect x="82.8" y="247.0" width="3.2" height="13.0"/>
-<rect x="86.6" y="252.3" width="3.2" height="7.7"/>
-<rect x="90.4" y="246.4" width="3.2" height="13.6"/>
-<rect x="94.1" y="241.7" width="3.2" height="18.3"/>
-<rect x="97.9" y="238.2" width="3.2" height="21.8"/>
-<rect x="101.6" y="230.6" width="3.2" height="29.4"/>
-<rect x="105.4" y="226.5" width="3.2" height="33.5"/>
-<rect x="109.2" y="231.8" width="3.2" height="28.2"/>
-<rect x="112.9" y="250.6" width="3.2" height="9.4"/>
-<rect x="116.7" y="221.0" width="3.2" height="39.0"/>
-<rect x="120.5" y="213.8" width="3.2" height="46.2"/>
-<rect x="124.2" y="180.7" width="3.2" height="79.3"/>
-<rect x="128.0" y="166.7" width="3.2" height="93.3"/>
-<rect x="131.8" y="158.2" width="3.2" height="101.8"/>
-<rect x="135.5" y="153.0" width="3.2" height="107.0"/>
-<rect x="139.3" y="204.8" width="3.2" height="55.2"/>
-<rect x="143.1" y="161.8" width="3.2" height="98.2"/>
-<rect x="146.8" y="201.6" width="3.2" height="58.4"/>
-<rect x="150.6" y="205.1" width="3.2" height="54.9"/>
-<rect x="154.4" y="196.8" width="3.2" height="63.2"/>
-<rect x="158.1" y="182.4" width="3.2" height="77.6"/>
-<rect x="161.9" y="203.8" width="3.2" height="56.2"/>
-<rect x="165.6" y="216.4" width="3.2" height="43.6"/>
-<rect x="169.4" y="163.6" width="3.2" height="96.4"/>
-<rect x="173.2" y="139.7" width="3.2" height="120.3"/>
-<rect x="176.9" y="116.0" width="3.2" height="144.0"/>
-<rect x="180.7" y="104.4" width="3.2" height="155.6"/>
-<rect x="184.5" y="82.1" width="3.2" height="177.9"/>
-<rect x="188.2" y="103.0" width="3.2" height="157.0"/>
-<rect x="192.0" y="180.9" width="3.2" height="79.1"/>
-<rect x="195.8" y="102.7" width="3.2" height="157.3"/>
-<rect x="199.5" y="115.5" width="3.2" height="144.5"/>
-<rect x="203.3" y="107.4" width="3.2" height="152.6"/>
-<rect x="207.1" y="92.6" width="3.2" height="167.4"/>
-<rect x="210.8" y="72.0" width="3.2" height="188.0"/>
-<rect x="214.6" y="83.0" width="3.2" height="177.0"/>
-<rect x="218.4" y="189.4" width="3.2" height="70.6"/>
-<rect x="222.1" y="83.3" width="3.2" height="176.7"/>
-<rect x="225.9" y="101.1" width="3.2" height="158.9"/>
-<rect x="229.6" y="63.2" width="3.2" height="196.8"/>
-<rect x="233.4" y="52.7" width="3.2" height="207.3"/>
-<rect x="237.2" y="72.7" width="3.2" height="187.3"/>
-<rect x="240.9" y="77.6" width="3.2" height="182.4"/>
-<rect x="244.7" y="168.0" width="3.2" height="92.0"/>
-<rect x="248.5" y="81.4" width="3.2" height="178.6"/>
-<rect x="252.2" y="102.8" width="3.2" height="157.2"/>
-<rect x="256.0" y="87.0" width="3.2" height="173.0"/>
-<rect x="259.8" y="73.9" width="3.2" height="186.1"/>
-<rect x="263.5" y="72.9" width="3.2" height="187.1"/>
-<rect x="267.3" y="111.0" width="3.2" height="149.0"/>
-<rect x="271.1" y="185.3" width="3.2" height="74.7"/>
-<rect x="274.8" y="105.8" width="3.2" height="154.2"/>
-<rect x="278.6" y="132.4" width="3.2" height="127.6"/>
-<rect x="282.4" y="117.7" width="3.2" height="142.3"/>
-<rect x="286.1" y="91.9" width="3.2" height="168.1"/>
-<rect x="289.9" y="64.3" width="3.2" height="195.7"/>
-<rect x="293.6" y="106.6" width="3.2" height="153.4"/>
-<rect x="297.4" y="169.2" width="3.2" height="90.8"/>
-<rect x="301.2" y="194.0" width="3.2" height="66.0"/>
-<rect x="304.9" y="106.4" width="3.2" height="153.6"/>
-<rect x="308.7" y="159.7" width="3.2" height="100.3"/>
-<rect x="312.5" y="118.8" width="3.2" height="141.2"/>
-<rect x="316.2" y="129.4" width="3.2" height="130.6"/>
-<rect x="320.0" y="156.6" width="3.2" height="103.4"/>
-<rect x="323.8" y="202.4" width="3.2" height="57.6"/>
-<rect x="327.5" y="111.2" width="3.2" height="148.8"/>
-<rect x="331.3" y="131.5" width="3.2" height="128.5"/>
-<rect x="335.1" y="123.5" width="3.2" height="136.5"/>
-<rect x="338.8" y="87.5" width="3.2" height="172.5"/>
-<rect x="342.6" y="68.4" width="3.2" height="191.6"/>
-<rect x="346.4" y="88.1" width="3.2" height="171.9"/>
-<rect x="350.1" y="162.4" width="3.2" height="97.6"/>
-<rect x="353.9" y="72.9" width="3.2" height="187.1"/>
-<rect x="357.6" y="121.5" width="3.2" height="138.5"/>
-<rect x="361.4" y="119.0" width="3.2" height="141.0"/>
-<rect x="365.2" y="109.9" width="3.2" height="150.1"/>
-<rect x="368.9" y="121.9" width="3.2" height="138.1"/>
-<rect x="372.7" y="152.8" width="3.2" height="107.2"/>
-<rect x="376.5" y="210.3" width="3.2" height="49.7"/>
-<rect x="380.2" y="136.9" width="3.2" height="123.1"/>
-<rect x="384.0" y="150.9" width="3.2" height="109.1"/>
-<rect x="387.8" y="118.1" width="3.2" height="141.9"/>
-<rect x="391.5" y="115.1" width="3.2" height="144.9"/>
-<rect x="395.3" y="116.2" width="3.2" height="143.8"/>
-<rect x="399.1" y="131.0" width="3.2" height="129.0"/>
-<rect x="402.8" y="189.9" width="3.2" height="70.1"/>
-<rect x="406.6" y="121.8" width="3.2" height="138.2"/>
-<rect x="410.4" y="143.1" width="3.2" height="116.9"/>
-<rect x="414.1" y="144.0" width="3.2" height="116.0"/>
-<rect x="417.9" y="139.0" width="3.2" height="121.0"/>
-<rect x="421.6" y="111.0" width="3.2" height="149.0"/>
-<rect x="425.4" y="125.5" width="3.2" height="134.5"/>
-<rect x="429.2" y="190.1" width="3.2" height="69.9"/>
-<rect x="432.9" y="129.4" width="3.2" height="130.6"/>
-<rect x="436.7" y="140.8" width="3.2" height="119.2"/>
-<rect x="440.5" y="106.5" width="3.2" height="153.5"/>
-<rect x="444.2" y="79.5" width="3.2" height="180.5"/>
-<rect x="448.0" y="51.5" width="3.2" height="208.5"/>
-<rect x="451.8" y="144.6" width="3.2" height="115.4"/>
-<rect x="455.5" y="170.4" width="3.2" height="89.6"/>
-<rect x="459.3" y="62.3" width="3.2" height="197.7"/>
-<rect x="463.1" y="126.7" width="3.2" height="133.3"/>
-<rect x="466.8" y="111.4" width="3.2" height="148.6"/>
-<rect x="470.6" y="102.7" width="3.2" height="157.3"/>
-<rect x="474.4" y="80.3" width="3.2" height="179.7"/>
-<rect x="478.1" y="116.0" width="3.2" height="144.0"/>
-<rect x="481.9" y="186.8" width="3.2" height="73.2"/>
-<rect x="485.6" y="96.0" width="3.2" height="164.0"/>
-<rect x="489.4" y="117.5" width="3.2" height="142.5"/>
-<rect x="493.2" y="105.3" width="3.2" height="154.7"/>
-<rect x="496.9" y="97.4" width="3.2" height="162.6"/>
-<rect x="500.7" y="83.6" width="3.2" height="176.4"/>
-<rect x="504.5" y="113.7" width="3.2" height="146.3"/>
-<rect x="508.2" y="181.3" width="3.2" height="78.7"/>
-<rect x="512.0" y="118.0" width="3.2" height="142.0"/>
-<rect x="515.8" y="146.1" width="3.2" height="113.9"/>
-<rect x="519.5" y="142.9" width="3.2" height="117.1"/>
-<rect x="523.3" y="118.1" width="3.2" height="141.9"/>
-<rect x="527.1" y="107.5" width="3.2" height="152.5"/>
-<rect x="530.8" y="133.7" width="3.2" height="126.3"/>
-<rect x="534.6" y="197.8" width="3.2" height="62.2"/>
-<rect x="538.4" y="121.3" width="3.2" height="138.7"/>
-<rect x="542.1" y="136.6" width="3.2" height="123.4"/>
-<rect x="545.9" y="152.9" width="3.2" height="107.1"/>
-<rect x="549.6" y="120.5" width="3.2" height="139.5"/>
-<rect x="553.4" y="112.5" width="3.2" height="147.5"/>
-<rect x="557.2" y="137.7" width="3.2" height="122.3"/>
-<rect x="560.9" y="188.1" width="3.2" height="71.9"/>
-<rect x="564.7" y="98.2" width="3.2" height="161.8"/>
-<rect x="568.5" y="149.8" width="3.2" height="110.2"/>
-<rect x="572.2" y="146.3" width="3.2" height="113.7"/>
-<rect x="576.0" y="139.2" width="3.2" height="120.8"/>
-<rect x="579.8" y="141.9" width="3.2" height="118.1"/>
-<rect x="583.5" y="145.2" width="3.2" height="114.8"/>
-<rect x="587.3" y="202.9" width="3.2" height="57.1"/>
-<rect x="591.1" y="143.1" width="3.2" height="116.9"/>
-<rect x="594.8" y="143.8" width="3.2" height="116.2"/>
-<rect x="598.6" y="149.7" width="3.2" height="110.3"/>
-<rect x="602.4" y="143.4" width="3.2" height="116.6"/>
-<rect x="606.1" y="143.3" width="3.2" height="116.7"/>
-<rect x="609.9" y="182.1" width="3.2" height="77.9"/>
-<rect x="613.6" y="219.1" width="3.2" height="40.9"/>
-<rect x="617.4" y="155.3" width="3.2" height="104.7"/>
-<rect x="621.2" y="142.3" width="3.2" height="117.7"/>
-<rect x="624.9" y="132.5" width="3.2" height="127.5"/>
-<rect x="628.7" y="111.7" width="3.2" height="148.3"/>
-<rect x="632.5" y="74.5" width="3.2" height="185.5"/>
-<rect x="636.2" y="92.4" width="3.2" height="167.6"/>
-<rect x="640.0" y="181.3" width="3.2" height="78.7"/>
-<rect x="643.8" y="103.1" width="3.2" height="156.9"/>
-<rect x="647.5" y="117.6" width="3.2" height="142.4"/>
-<rect x="651.3" y="134.7" width="3.2" height="125.3"/>
-<rect x="655.1" y="93.5" width="3.2" height="166.5"/>
-<rect x="658.8" y="107.8" width="3.2" height="152.2"/>
-<rect x="662.6" y="112.3" width="3.2" height="147.7"/>
-<rect x="666.4" y="190.9" width="3.2" height="69.1"/>
-<rect x="670.1" y="137.1" width="3.2" height="122.9"/>
-<rect x="673.9" y="155.9" width="3.2" height="104.1"/>
-<rect x="677.6" y="149.6" width="3.2" height="110.4"/>
-<rect x="681.4" y="120.8" width="3.2" height="139.2"/>
-<rect x="685.2" y="116.0" width="3.2" height="144.0"/>
-<rect x="688.9" y="116.8" width="3.2" height="143.2"/>
-<rect x="692.7" y="187.3" width="3.2" height="72.7"/>
-<rect x="696.5" y="201.0" width="3.2" height="59.0"/>
-<rect x="700.2" y="151.0" width="3.2" height="109.0"/>
+<rect x="64.0" y="260.0" width="3.2" height="0.0" data-tip="23 Mar: 2 scans"/>
+<rect x="67.8" y="258.6" width="3.2" height="1.4" data-tip="24 Mar: 392 scans"/>
+<rect x="71.5" y="255.8" width="3.2" height="4.2" data-tip="25 Mar: 1,134 scans"/>
+<rect x="75.3" y="251.7" width="3.2" height="8.3" data-tip="26 Mar: 2,265 scans"/>
+<rect x="79.1" y="250.9" width="3.2" height="9.1" data-tip="27 Mar: 2,487 scans"/>
+<rect x="82.8" y="247.0" width="3.2" height="13.0" data-tip="28 Mar: 3,535 scans"/>
+<rect x="86.6" y="252.3" width="3.2" height="7.7" data-tip="29 Mar: 2,090 scans"/>
+<rect x="90.4" y="246.4" width="3.2" height="13.6" data-tip="30 Mar: 3,719 scans"/>
+<rect x="94.1" y="241.7" width="3.2" height="18.3" data-tip="31 Mar: 4,979 scans"/>
+<rect x="97.9" y="238.2" width="3.2" height="21.8" data-tip="1 Apr: 5,937 scans"/>
+<rect x="101.6" y="230.6" width="3.2" height="29.4" data-tip="2 Apr: 8,017 scans"/>
+<rect x="105.4" y="226.5" width="3.2" height="33.5" data-tip="3 Apr: 9,135 scans"/>
+<rect x="109.2" y="231.8" width="3.2" height="28.2" data-tip="4 Apr: 7,679 scans"/>
+<rect x="112.9" y="250.6" width="3.2" height="9.4" data-tip="5 Apr: 2,551 scans"/>
+<rect x="116.7" y="221.0" width="3.2" height="39.0" data-tip="6 Apr: 10,637 scans"/>
+<rect x="120.5" y="213.8" width="3.2" height="46.2" data-tip="7 Apr: 12,595 scans"/>
+<rect x="124.2" y="180.7" width="3.2" height="79.3" data-tip="8 Apr: 21,619 scans"/>
+<rect x="128.0" y="166.7" width="3.2" height="93.3" data-tip="9 Apr: 25,454 scans"/>
+<rect x="131.8" y="158.2" width="3.2" height="101.8" data-tip="10 Apr: 27,761 scans"/>
+<rect x="135.5" y="153.0" width="3.2" height="107.0" data-tip="11 Apr: 29,178 scans"/>
+<rect x="139.3" y="204.8" width="3.2" height="55.2" data-tip="12 Apr: 15,051 scans"/>
+<rect x="143.1" y="161.8" width="3.2" height="98.2" data-tip="13 Apr: 26,787 scans"/>
+<rect x="146.8" y="201.6" width="3.2" height="58.4" data-tip="14 Apr: 15,915 scans"/>
+<rect x="150.6" y="205.1" width="3.2" height="54.9" data-tip="15 Apr: 14,965 scans"/>
+<rect x="154.4" y="196.8" width="3.2" height="63.2" data-tip="16 Apr: 17,224 scans"/>
+<rect x="158.1" y="182.4" width="3.2" height="77.6" data-tip="17 Apr: 21,172 scans"/>
+<rect x="161.9" y="203.8" width="3.2" height="56.2" data-tip="18 Apr: 15,317 scans"/>
+<rect x="165.6" y="216.4" width="3.2" height="43.6" data-tip="19 Apr: 11,902 scans"/>
+<rect x="169.4" y="163.6" width="3.2" height="96.4" data-tip="20 Apr: 26,281 scans"/>
+<rect x="173.2" y="139.7" width="3.2" height="120.3" data-tip="21 Apr: 32,798 scans"/>
+<rect x="176.9" y="116.0" width="3.2" height="144.0" data-tip="22 Apr: 39,272 scans"/>
+<rect x="180.7" y="104.4" width="3.2" height="155.6" data-tip="23 Apr: 42,436 scans"/>
+<rect x="184.5" y="82.1" width="3.2" height="177.9" data-tip="24 Apr: 48,523 scans"/>
+<rect x="188.2" y="103.0" width="3.2" height="157.0" data-tip="25 Apr: 42,812 scans"/>
+<rect x="192.0" y="180.9" width="3.2" height="79.1" data-tip="26 Apr: 21,579 scans"/>
+<rect x="195.8" y="102.7" width="3.2" height="157.3" data-tip="27 Apr: 42,906 scans"/>
+<rect x="199.5" y="115.5" width="3.2" height="144.5" data-tip="28 Apr: 39,405 scans"/>
+<rect x="203.3" y="107.4" width="3.2" height="152.6" data-tip="29 Apr: 41,605 scans"/>
+<rect x="207.1" y="92.6" width="3.2" height="167.4" data-tip="30 Apr: 45,666 scans"/>
+<rect x="210.8" y="72.0" width="3.2" height="188.0" data-tip="1 May: 51,260 scans"/>
+<rect x="214.6" y="83.0" width="3.2" height="177.0" data-tip="2 May: 48,260 scans"/>
+<rect x="218.4" y="189.4" width="3.2" height="70.6" data-tip="3 May: 19,260 scans"/>
+<rect x="222.1" y="83.3" width="3.2" height="176.7" data-tip="4 May: 48,198 scans"/>
+<rect x="225.9" y="101.1" width="3.2" height="158.9" data-tip="5 May: 43,348 scans"/>
+<rect x="229.6" y="63.2" width="3.2" height="196.8" data-tip="6 May: 53,660 scans"/>
+<rect x="233.4" y="52.7" width="3.2" height="207.3" data-tip="7 May: 56,540 scans"/>
+<rect x="237.2" y="72.7" width="3.2" height="187.3" data-tip="8 May: 51,079 scans"/>
+<rect x="240.9" y="77.6" width="3.2" height="182.4" data-tip="9 May: 49,758 scans"/>
+<rect x="244.7" y="168.0" width="3.2" height="92.0" data-tip="10 May: 25,080 scans"/>
+<rect x="248.5" y="81.4" width="3.2" height="178.6" data-tip="11 May: 48,701 scans"/>
+<rect x="252.2" y="102.8" width="3.2" height="157.2" data-tip="12 May: 42,870 scans"/>
+<rect x="256.0" y="87.0" width="3.2" height="173.0" data-tip="13 May: 47,194 scans"/>
+<rect x="259.8" y="73.9" width="3.2" height="186.1" data-tip="14 May: 50,768 scans"/>
+<rect x="263.5" y="72.9" width="3.2" height="187.1" data-tip="15 May: 51,034 scans"/>
+<rect x="267.3" y="111.0" width="3.2" height="149.0" data-tip="16 May: 40,639 scans"/>
+<rect x="271.1" y="185.3" width="3.2" height="74.7" data-tip="17 May: 20,370 scans"/>
+<rect x="274.8" y="105.8" width="3.2" height="154.2" data-tip="18 May: 42,063 scans"/>
+<rect x="278.6" y="132.4" width="3.2" height="127.6" data-tip="19 May: 34,788 scans"/>
+<rect x="282.4" y="117.7" width="3.2" height="142.3" data-tip="20 May: 38,809 scans"/>
+<rect x="286.1" y="91.9" width="3.2" height="168.1" data-tip="21 May: 45,850 scans"/>
+<rect x="289.9" y="64.3" width="3.2" height="195.7" data-tip="22 May: 53,385 scans"/>
+<rect x="293.6" y="106.6" width="3.2" height="153.4" data-tip="23 May: 41,825 scans"/>
+<rect x="297.4" y="169.2" width="3.2" height="90.8" data-tip="24 May: 24,756 scans"/>
+<rect x="301.2" y="194.0" width="3.2" height="66.0" data-tip="25 May: 17,988 scans"/>
+<rect x="304.9" y="106.4" width="3.2" height="153.6" data-tip="26 May: 41,891 scans"/>
+<rect x="308.7" y="159.7" width="3.2" height="100.3" data-tip="27 May: 27,346 scans"/>
+<rect x="312.5" y="118.8" width="3.2" height="141.2" data-tip="28 May: 38,522 scans"/>
+<rect x="316.2" y="129.4" width="3.2" height="130.6" data-tip="29 May: 35,629 scans"/>
+<rect x="320.0" y="156.6" width="3.2" height="103.4" data-tip="30 May: 28,187 scans"/>
+<rect x="323.8" y="202.4" width="3.2" height="57.6" data-tip="31 May: 15,698 scans"/>
+<rect x="327.5" y="111.2" width="3.2" height="148.8" data-tip="1 Jun: 40,576 scans"/>
+<rect x="331.3" y="131.5" width="3.2" height="128.5" data-tip="2 Jun: 35,037 scans"/>
+<rect x="335.1" y="123.5" width="3.2" height="136.5" data-tip="3 Jun: 37,214 scans"/>
+<rect x="338.8" y="87.5" width="3.2" height="172.5" data-tip="4 Jun: 47,041 scans"/>
+<rect x="342.6" y="68.4" width="3.2" height="191.6" data-tip="5 Jun: 52,247 scans"/>
+<rect x="346.4" y="88.1" width="3.2" height="171.9" data-tip="6 Jun: 46,890 scans"/>
+<rect x="350.1" y="162.4" width="3.2" height="97.6" data-tip="7 Jun: 26,623 scans"/>
+<rect x="353.9" y="72.9" width="3.2" height="187.1" data-tip="8 Jun: 51,025 scans"/>
+<rect x="357.6" y="121.5" width="3.2" height="138.5" data-tip="9 Jun: 37,769 scans"/>
+<rect x="361.4" y="119.0" width="3.2" height="141.0" data-tip="10 Jun: 38,457 scans"/>
+<rect x="365.2" y="109.9" width="3.2" height="150.1" data-tip="11 Jun: 40,937 scans"/>
+<rect x="368.9" y="121.9" width="3.2" height="138.1" data-tip="12 Jun: 37,676 scans"/>
+<rect x="372.7" y="152.8" width="3.2" height="107.2" data-tip="13 Jun: 29,242 scans"/>
+<rect x="376.5" y="210.3" width="3.2" height="49.7" data-tip="14 Jun: 13,545 scans"/>
+<rect x="380.2" y="136.9" width="3.2" height="123.1" data-tip="15 Jun: 33,583 scans"/>
+<rect x="384.0" y="150.9" width="3.2" height="109.1" data-tip="16 Jun: 29,755 scans"/>
+<rect x="387.8" y="118.1" width="3.2" height="141.9" data-tip="17 Jun: 38,697 scans"/>
+<rect x="391.5" y="115.1" width="3.2" height="144.9" data-tip="18 Jun: 39,524 scans"/>
+<rect x="395.3" y="116.2" width="3.2" height="143.8" data-tip="19 Jun: 39,221 scans"/>
+<rect x="399.1" y="131.0" width="3.2" height="129.0" data-tip="20 Jun: 35,172 scans"/>
+<rect x="402.8" y="189.9" width="3.2" height="70.1" data-tip="21 Jun: 19,109 scans"/>
+<rect x="406.6" y="121.8" width="3.2" height="138.2" data-tip="22 Jun: 37,693 scans"/>
+<rect x="410.4" y="143.1" width="3.2" height="116.9" data-tip="23 Jun: 31,871 scans"/>
+<rect x="414.1" y="144.0" width="3.2" height="116.0" data-tip="24 Jun: 31,624 scans"/>
+<rect x="417.9" y="139.0" width="3.2" height="121.0" data-tip="25 Jun: 33,011 scans"/>
+<rect x="421.6" y="111.0" width="3.2" height="149.0" data-tip="26 Jun: 40,638 scans"/>
+<rect x="425.4" y="125.5" width="3.2" height="134.5" data-tip="27 Jun: 36,674 scans"/>
+<rect x="429.2" y="190.1" width="3.2" height="69.9" data-tip="28 Jun: 19,072 scans"/>
+<rect x="432.9" y="129.4" width="3.2" height="130.6" data-tip="29 Jun: 35,615 scans"/>
+<rect x="436.7" y="140.8" width="3.2" height="119.2" data-tip="30 Jun: 32,513 scans"/>
+<rect x="440.5" y="106.5" width="3.2" height="153.5" data-tip="1 Jul: 41,869 scans"/>
+<rect x="444.2" y="79.5" width="3.2" height="180.5" data-tip="2 Jul: 49,219 scans"/>
+<rect x="448.0" y="51.5" width="3.2" height="208.5" data-tip="3 Jul: 56,857 scans"/>
+<rect x="451.8" y="144.6" width="3.2" height="115.4" data-tip="4 Jul: 31,466 scans"/>
+<rect x="455.5" y="170.4" width="3.2" height="89.6" data-tip="5 Jul: 24,443 scans"/>
+<rect x="459.3" y="62.3" width="3.2" height="197.7" data-tip="6 Jul: 53,906 scans"/>
+<rect x="463.1" y="126.7" width="3.2" height="133.3" data-tip="7 Jul: 36,366 scans"/>
+<rect x="466.8" y="111.4" width="3.2" height="148.6" data-tip="8 Jul: 40,540 scans"/>
+<rect x="470.6" y="102.7" width="3.2" height="157.3" data-tip="9 Jul: 42,913 scans"/>
+<rect x="474.4" y="80.3" width="3.2" height="179.7" data-tip="10 Jul: 49,015 scans"/>
+<rect x="478.1" y="116.0" width="3.2" height="144.0" data-tip="11 Jul: 39,284 scans"/>
+<rect x="481.9" y="186.8" width="3.2" height="73.2" data-tip="12 Jul: 19,960 scans"/>
+<rect x="485.6" y="96.0" width="3.2" height="164.0" data-tip="13 Jul: 44,735 scans"/>
+<rect x="489.4" y="117.5" width="3.2" height="142.5" data-tip="14 Jul: 38,857 scans"/>
+<rect x="493.2" y="105.3" width="3.2" height="154.7" data-tip="15 Jul: 42,201 scans"/>
+<rect x="496.9" y="97.4" width="3.2" height="162.6" data-tip="16 Jul: 44,332 scans"/>
+<rect x="500.7" y="83.6" width="3.2" height="176.4" data-tip="17 Jul: 48,109 scans"/>
+<rect x="504.5" y="113.7" width="3.2" height="146.3" data-tip="18 Jul: 39,901 scans"/>
+<rect x="508.2" y="181.3" width="3.2" height="78.7" data-tip="19 Jul: 21,472 scans"/>
+<rect x="512.0" y="118.0" width="3.2" height="142.0" data-tip="20 Jul: 38,728 scans"/>
+<rect x="515.8" y="146.1" width="3.2" height="113.9" data-tip="21 Jul: 31,073 scans"/>
+<rect x="519.5" y="142.9" width="3.2" height="117.1" data-tip="22 Jul: 31,941 scans"/>
+<rect x="523.3" y="118.1" width="3.2" height="141.9" data-tip="23 Jul: 38,710 scans"/>
+<rect x="527.1" y="107.5" width="3.2" height="152.5" data-tip="24 Jul: 41,596 scans"/>
+<rect x="530.8" y="133.7" width="3.2" height="126.3" data-tip="25 Jul: 34,451 scans"/>
+<rect x="534.6" y="197.8" width="3.2" height="62.2" data-tip="26 Jul: 16,954 scans"/>
+<rect x="538.4" y="121.3" width="3.2" height="138.7" data-tip="27 Jul: 37,819 scans"/>
+<rect x="542.1" y="136.6" width="3.2" height="123.4" data-tip="28 Jul: 33,644 scans"/>
+<rect x="545.9" y="152.9" width="3.2" height="107.1" data-tip="29 Jul: 29,201 scans"/>
+<rect x="549.6" y="120.5" width="3.2" height="139.5" data-tip="30 Jul: 38,058 scans"/>
+<rect x="553.4" y="112.5" width="3.2" height="147.5" data-tip="31 Jul: 40,227 scans"/>
+<rect x="557.2" y="137.7" width="3.2" height="122.3" data-tip="1 Aug: 33,354 scans"/>
+<rect x="560.9" y="188.1" width="3.2" height="71.9" data-tip="2 Aug: 19,604 scans"/>
+<rect x="564.7" y="98.2" width="3.2" height="161.8" data-tip="3 Aug: 44,123 scans"/>
+<rect x="568.5" y="149.8" width="3.2" height="110.2" data-tip="4 Aug: 30,064 scans"/>
+<rect x="572.2" y="146.3" width="3.2" height="113.7" data-tip="5 Aug: 31,002 scans"/>
+<rect x="576.0" y="139.2" width="3.2" height="120.8" data-tip="6 Aug: 32,958 scans"/>
+<rect x="579.8" y="141.9" width="3.2" height="118.1" data-tip="7 Aug: 32,206 scans"/>
+<rect x="583.5" y="145.2" width="3.2" height="114.8" data-tip="8 Aug: 31,296 scans"/>
+<rect x="587.3" y="202.9" width="3.2" height="57.1" data-tip="9 Aug: 15,578 scans"/>
+<rect x="591.1" y="143.1" width="3.2" height="116.9" data-tip="10 Aug: 31,880 scans"/>
+<rect x="594.8" y="143.8" width="3.2" height="116.2" data-tip="11 Aug: 31,680 scans"/>
+<rect x="598.6" y="149.7" width="3.2" height="110.3" data-tip="12 Aug: 30,087 scans"/>
+<rect x="602.4" y="143.4" width="3.2" height="116.6" data-tip="13 Aug: 31,790 scans"/>
+<rect x="606.1" y="143.3" width="3.2" height="116.7" data-tip="14 Aug: 31,833 scans"/>
+<rect x="609.9" y="182.1" width="3.2" height="77.9" data-tip="15 Aug: 21,258 scans"/>
+<rect x="613.6" y="219.1" width="3.2" height="40.9" data-tip="16 Aug: 11,143 scans"/>
+<rect x="617.4" y="155.3" width="3.2" height="104.7" data-tip="17 Aug: 28,556 scans"/>
+<rect x="621.2" y="142.3" width="3.2" height="117.7" data-tip="18 Aug: 32,103 scans"/>
+<rect x="624.9" y="132.5" width="3.2" height="127.5" data-tip="19 Aug: 34,784 scans"/>
+<rect x="628.7" y="111.7" width="3.2" height="148.3" data-tip="20 Aug: 40,438 scans"/>
+<rect x="632.5" y="74.5" width="3.2" height="185.5" data-tip="21 Aug: 50,587 scans"/>
+<rect x="636.2" y="92.4" width="3.2" height="167.6" data-tip="22 Aug: 45,704 scans"/>
+<rect x="640.0" y="181.3" width="3.2" height="78.7" data-tip="23 Aug: 21,463 scans"/>
+<rect x="643.8" y="103.1" width="3.2" height="156.9" data-tip="24 Aug: 42,788 scans"/>
+<rect x="647.5" y="117.6" width="3.2" height="142.4" data-tip="25 Aug: 38,832 scans"/>
+<rect x="651.3" y="134.7" width="3.2" height="125.3" data-tip="26 Aug: 34,182 scans"/>
+<rect x="655.1" y="93.5" width="3.2" height="166.5" data-tip="27 Aug: 45,416 scans"/>
+<rect x="658.8" y="107.8" width="3.2" height="152.2" data-tip="28 Aug: 41,504 scans"/>
+<rect x="662.6" y="112.3" width="3.2" height="147.7" data-tip="29 Aug: 40,282 scans"/>
+<rect x="666.4" y="190.9" width="3.2" height="69.1" data-tip="30 Aug: 18,833 scans"/>
+<rect x="670.1" y="137.1" width="3.2" height="122.9" data-tip="31 Aug: 33,507 scans"/>
+<rect x="673.9" y="155.9" width="3.2" height="104.1" data-tip="1 Sep: 28,396 scans"/>
+<rect x="677.6" y="149.6" width="3.2" height="110.4" data-tip="2 Sep: 30,101 scans"/>
+<rect x="681.4" y="120.8" width="3.2" height="139.2" data-tip="3 Sep: 37,975 scans"/>
+<rect x="685.2" y="116.0" width="3.2" height="144.0" data-tip="4 Sep: 39,277 scans"/>
+<rect x="688.9" y="116.8" width="3.2" height="143.2" data-tip="5 Sep: 39,068 scans"/>
+<rect x="692.7" y="187.3" width="3.2" height="72.7" data-tip="6 Sep: 19,837 scans"/>
+<rect x="696.5" y="201.0" width="3.2" height="59.0" data-tip="7 Sep: 16,089 scans"/>
+<rect x="700.2" y="151.0" width="3.2" height="109.0" data-tip="8 Sep: 29,718 scans"/>
 </g>
 <line class="s-line" x1="64" y1="260" x2="704" y2="260"/>
 <line class="s-line" x1="64.0" y1="260" x2="64.0" y2="265"/><text class="t-dim t-mono" x="67.0" y="278">Mar</text>

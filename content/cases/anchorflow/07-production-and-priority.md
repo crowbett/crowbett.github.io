@@ -1,6 +1,7 @@
 ---
 title: Production, the midnight roster and priority
 summary: Every night a 00:05 report, the midnight roster, told the apparel department exactly what to make. A netting rule I added in June withheld units; after I removed it, units never sent fell from 8.2% to 1.1%.
+figure-clock: Each hour's share of all orders that arrived and of all labels bought, Chicago time: the orders came at midnight and the labels in the working day.
 figure: Order arrivals by weekday and hour, Chicago time; the dark column on the left is the midnight hour, when supplement subscriptions renewed.
 ---
 Production was the department that made the company's clothes, in-house and after the order arrived. Most of the company's orders, though, were supplement subscriptions that renewed in the midnight hour: 213,739 of the 395,650 orders that arrived between 18 March and 8 October 2026 came in between 00:00 and 00:59 Chicago time [2]. By my account, the two people in production worked out every morning, by hand, what had come in overnight and which shirts it needed [1].
@@ -10,6 +11,10 @@ From late May a job at 00:05 did that work instead. Every night AnchorFlow pushe
 ::figure
 
 Each row is a weekday and each column an hour. The busiest cell is Thursday's midnight hour, 31,510 orders between 18 March and 8 October, out of 395,650 in all [2].
+
+::figure clock
+
+Side by side, the two clocks barely overlap. 54.0% of orders arrived in the midnight hour [2], while the floor bought 299,762 of its 319,584 labels between 07:00 and 15:59, and the busiest hour for labels was 08:00, with 16.8% of them [33].
 
 ## Before: a morning report, a spreadsheet and sticky notes
 
@@ -118,5 +123,6 @@ The roster was one of the jobs that ran on a clock, which is [chapter 11](../wha
 30. `anchorflow` final production database, aggregate query — units unshipped at their roster, never sent to production: 4,362 of 69,956 (6.2%) for order dates 05-25 to 06-09, 5,951 of 72,611 (8.2%) for 06-10 to 07-01, 1,272 of 115,708 (1.1%) for 07-02 to 08-09; never sent and shipped more than 4 days after ordering: 36 to 64 a day 06-04 to 06-09, 126 on 06-10, 143 to 195 a day 06-16 to 06-30, measured 2026-12-02
 31. `anchorflow` 2d202351a — priority deficit 1,160 → 1,048 ("1160 -> 1048") once pushed units are credited by SKU, measured on production, 2026-07-10
 32. `anchorflow` final production database, aggregate query — orders placed 2026-05-20 to 2026-09-10, median order to label by month: 9.4 to 10.6 hours with no production units, 46.7 to 96.3 hours with production units, measured 2026-12-02
+33. `anchorflow` final production database, aggregate export of labels by weekday and hour — 319,584 labels; 299,762 bought 07:00–15:59 Chicago time; the 08:00 hour 53,619 (16.8%), measured 2026-12-02
 
 Source is private; available on request.

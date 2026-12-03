@@ -167,3 +167,12 @@
   .rail-ch span { font: 400 var(--t-label)/1.9 var(--mono); color: var(--text-3); }
   .rail-toc { counter-reset: none; }
 }
+
+/* Chart readouts: the mark under the pointer lifts, and its figure shows in
+   a small label that case.js places beside it. */
+.case-fig [data-tip] { transition: opacity 0.12s; }
+.case-fig svg:has(.is-on) [data-tip]:not(.is-on) { opacity: 0.45; }
+.case-fig [data-tip].is-on { stroke: var(--text); stroke-width: 1.5; }
+.fig-tip { position: fixed; left: 0; top: 0; z-index: 50; pointer-events: none; padding: 5px 9px; border-radius: 6px; background: var(--text); color: var(--bg); font: 500 12px/1.3 var(--mono); white-space: nowrap; box-shadow: 0 4px 14px oklch(0.2 0.01 80 / 0.18); }
+.fig-tip[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .case-fig [data-tip] { transition: none; } }

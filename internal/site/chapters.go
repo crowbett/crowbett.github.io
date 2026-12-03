@@ -18,8 +18,10 @@ import (
 // Chapter is one page of a long case: content/cases/<case>/<NN>-<slug>.md.
 // NN orders the chapters (1, 2, 3 with no gaps). Front matter keys: title,
 // summary (both required) and figure, the caption of fig/<slug>.svg, which a
-// line holding only ::figure places in the body. A chapter carries no fixed
-// sections beyond Sources, which must come last.
+// line holding only ::figure places in the body. Further figures are
+// figure-<name>, the caption of fig/<slug>/<name>.svg, placed by a line
+// holding only ::figure <name>. A chapter carries no fixed sections beyond
+// Sources, which must come last.
 type Chapter struct {
 	Case    string // the hub's slug
 	Slug    string
@@ -30,15 +32,79 @@ type Chapter struct {
 	Sources template.HTML
 	TOC     []Section
 	src, md string
-	figure  *diagram
+	figures []*diagram
 }
 
 // URL is the chapter's site-absolute path.
 func (c Chapter) URL() string { return "/cases/" + c.Case + "/" + c.Slug + "/" }
 
-// diagram is one inline SVG diagram and its caption, already checked.
+// diagram is one inline SVG diagram and its caption, already checked. mark
+// is the name its ::figure line carries: empty for a page's main figure.
 type diagram struct {
-	name, caption, svg string
+	name, mark, caption, svg string
+}
+
+// figName is the name of a further figure: figure-<name> in front matter,
+// ::figure <name> in the body.
+var figName = regexp.MustCompile(`^[a-z0-9]+(?:-[a-z0-9]+)*$`)
+
+// figLine is a line that places a figure.
+var figLine = regexp.MustCompile(`(?m)^::figure(?: (\S+))?$`)
+
+// figureCaption takes front matter key k when it captions a figure: figure
+// for the main one, figure-<name> for a further one.
+func figureCaption(captions map[string]string, k, v string) bool {
+	if k == "figure" {
+		captions[""] = v
+		return true
+	}
+	if name, ok := strings.CutPrefix(k, "figure-"); ok && figName.MatchString(name) {
+		captions[name] = v
+		return true
+	}
+	return false
+}
+
+// loadFigures reads a page's figures: base.svg for the main one and
+// base/<name>.svg for each further one, every file captioned and every
+// caption filed.
+func loadFigures(fsys fs.FS, hub, base string, captions map[string]string) ([]*diagram, error) {
+	var out []*diagram
+	main, err := loadFigure(fsys, hub, base, captions[""])
+	if err != nil {
+		return nil, err
+	}
+	if main != nil {
+		out = append(out, main)
+	}
+	files, err := fs.Glob(fsys, "content/cases/"+hub+"/fig/"+base+"/*.svg")
+	if err != nil {
+		return nil, err
+	}
+	for _, f := range files {
+		if name := strings.TrimSuffix(path.Base(f), ".svg"); captions[name] == "" {
+			return nil, fmt.Errorf("%s needs a figure-%s: caption in front matter", f, name)
+		}
+	}
+	names := make([]string, 0, len(captions))
+	for name := range captions {
+		if name != "" {
+			names = append(names, name)
+		}
+	}
+	slices.Sort(names)
+	for _, name := range names {
+		d, err := loadFigure(fsys, hub, base+"/"+name, captions[name])
+		if err != nil {
+			return nil, err
+		}
+		if d == nil {
+			return nil, fmt.Errorf("figure-%s caption set but fig/%s/%s.svg is missing", name, base, name)
+		}
+		d.mark = name
+		out = append(out, d)
+	}
+	return out, nil
 }
 
 const (
@@ -97,35 +163,35 @@ func parseChapter(fsys fs.FS, hub, slug string, n int, src []byte) (Chapter, err
 		return ch, err
 	}
 	ch.md = string(body)
-	caption := ""
+	captions := map[string]string{}
 	for k, v := range meta {
 		switch k {
 		case "title":
 			ch.Title = v
 		case "summary":
 			ch.Summary = v
-		case "figure":
-			caption = v
 		default:
-			return ch, fmt.Errorf("unknown front matter key %q", k)
+			if !figureCaption(captions, k, v) {
+				return ch, fmt.Errorf("unknown front matter key %q", k)
+			}
 		}
 	}
 	if ch.Title == "" || ch.Summary == "" {
 		return ch, fmt.Errorf("title and summary are required")
 	}
-	if ch.figure, err = loadFigure(fsys, hub, slug, caption); err != nil {
+	if ch.figures, err = loadFigures(fsys, hub, slug, captions); err != nil {
 		return ch, err
 	}
-	if ch.Body, ch.Sources, err = renderLong(ch.md, ch.figure); err != nil {
+	if ch.Body, ch.Sources, err = renderLong(ch.md, ch.figures); err != nil {
 		return ch, err
 	}
 	ch.Body, ch.TOC = outline(ch.Body)
 	return ch, nil
 }
 
-// renderLong renders a hub or chapter body: citations linked, the figure in
-// place of its mark, and the Sources section split off and anchored.
-func renderLong(md string, fig *diagram) (body, sources template.HTML, err error) {
+// renderLong renders a hub or chapter body: citations linked, each figure
+// in place of its mark, and the Sources section split off and anchored.
+func renderLong(md string, figs []*diagram) (body, sources template.HTML, err error) {
 	main, src := md, ""
 	heads := h2s(md)
 	if i := slices.IndexFunc(heads, func(h heading) bool { return h.name == "Sources" }); i >= 0 {
@@ -135,8 +201,12 @@ func renderLong(md string, fig *diagram) (body, sources template.HTML, err error
 		return "", "", err
 	}
 	html := citation.ReplaceAllString(string(body), `<a class="cite" href="#src-$1">[$1]</a>`)
-	if fig != nil {
-		html = strings.Replace(html, figureMark, fig.html(), 1)
+	for _, fig := range figs {
+		mark := figureMark
+		if fig.mark != "" {
+			mark = "<p>::figure " + fig.mark + "</p>"
+		}
+		html = strings.Replace(html, mark, fig.html(), 1)
 	}
 	html = tableMark.ReplaceAllString(html, `<table class="$1">`)
 	body = template.HTML(html) //nolint:gosec // our own content files; figures pass checkSVG
@@ -277,19 +347,30 @@ func attr(t xml.StartElement, name string) string {
 // checkLong checks a hub or chapter body: Sources present and last, every
 // citation matched, every item cited, the figure placed exactly once when
 // there is one, and nothing the identity guard refuses.
-func checkLong(md, src string, fig *diagram) []string {
+func checkLong(md, src string, figs []*diagram) []string {
 	var bad []string
 	heads := h2s(md)
 	if len(heads) == 0 || heads[len(heads)-1].name != "Sources" {
 		bad = append(bad, `the last section must be "## Sources"`)
 	}
 	bad = append(bad, checkCitations(md, heads)...)
-	n := strings.Count(md, "\n::figure\n") + boolInt(strings.HasPrefix(md, "::figure\n"))
-	switch {
-	case fig != nil && n != 1:
-		bad = append(bad, fmt.Sprintf("figure %s.svg must be placed once with a ::figure line, found %d", fig.name, n))
-	case fig == nil && n > 0:
-		bad = append(bad, "::figure with no fig/<slug>.svg")
+	placed := map[string]int{}
+	for _, m := range figLine.FindAllStringSubmatch(md, -1) {
+		placed[m[1]]++
+	}
+	for _, fig := range figs {
+		line := strings.TrimSpace("::figure " + fig.mark)
+		if n := placed[fig.mark]; n != 1 {
+			bad = append(bad, fmt.Sprintf("figure %s.svg must be placed once with a %s line, found %d", fig.name, line, n))
+		}
+		delete(placed, fig.mark)
+	}
+	for mark := range placed {
+		if mark == "" {
+			bad = append(bad, "::figure with no fig/<slug>.svg")
+		} else {
+			bad = append(bad, "::figure "+mark+" with no fig/<slug>/"+mark+".svg")
+		}
 	}
 	for _, m := range []string{"::stats", "::timeline"} {
 		if strings.Count(md, m+"\n") != strings.Count(md, m+"\n\n|") {
@@ -321,7 +402,7 @@ func checkChapters(c Case) []string {
 			bad = append(bad, "two chapters share the slug "+ch.Slug)
 		}
 		seen[ch.Slug] = true
-		for _, p := range checkLong(ch.md, ch.src, ch.figure) {
+		for _, p := range checkLong(ch.md, ch.src, ch.figures) {
 			bad = append(bad, fmt.Sprintf("chapter %02d %s: %s", ch.N, ch.Slug, p))
 		}
 	}

@@ -28,7 +28,7 @@ func CheckCases(cases []Case) error {
 
 func checkCase(c Case) []string {
 	if c.Hub() {
-		return append(checkLong(c.md, c.src, c.figure), checkChapters(c)...)
+		return append(checkLong(c.md, c.src, c.figures), checkChapters(c)...)
 	}
 	var bad []string
 	heads := h2s(c.md)

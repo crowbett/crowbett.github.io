@@ -1,0 +1,34 @@
+<svg viewBox="0 0 720 324" role="img" aria-labelledby="fig-running-it-tables-t fig-running-it-tables-d">
+<title id="fig-running-it-tables-t">Where the database's bytes were, by table</title>
+<desc id="fig-running-it-tables-d">Database size by table, 11.44 GB in all: audit_log 4.45 GB, tracking_events 2.71 GB, order_labels 1.25 GB, orders 0.81 GB, roster_pushes 0.58 GB, order_items 0.38 GB, order_shipments 0.31 GB, pipeline_events 0.29 GB, the other 141 tables 0.67 GB.</desc>
+<text class="t-dim t-mono" x="190" y="20">GB on disk, tables and indexes</text>
+<text class="t-2 t-mono end" x="180" y="52">audit_log</text>
+<rect class="f-acc" x="190" y="39" width="440.0" height="20" data-tip="audit_log: 4.45 GB, 38.9% of the database"/>
+<text class="t-2 t-mono" x="638.0" y="52">4.45</text>
+<text class="t-2 t-mono end" x="180" y="82">tracking_events</text>
+<rect class="f-acc" x="190" y="69" width="268.0" height="20" data-tip="tracking_events: 2.71 GB, 23.7% of the database"/>
+<text class="t-2 t-mono" x="466.0" y="82">2.71</text>
+<text class="t-2 t-mono end" x="180" y="112">order_labels</text>
+<rect class="f-acc" x="190" y="99" width="124.0" height="20" data-tip="order_labels: 1.25 GB, 11.0% of the database"/>
+<text class="t-2 t-mono" x="322.0" y="112">1.25</text>
+<text class="t-2 t-mono end" x="180" y="142">orders</text>
+<rect class="f-acc" x="190" y="129" width="80.2" height="20" data-tip="orders: 0.81 GB, 7.1% of the database"/>
+<text class="t-2 t-mono" x="278.2" y="142">0.81</text>
+<text class="t-2 t-mono end" x="180" y="172">roster_pushes</text>
+<rect class="f-acc" x="190" y="159" width="57.0" height="20" data-tip="roster_pushes: 0.58 GB, 5.0% of the database"/>
+<text class="t-2 t-mono" x="255.0" y="172">0.58</text>
+<text class="t-2 t-mono end" x="180" y="202">order_items</text>
+<rect class="f-acc" x="190" y="189" width="37.3" height="20" data-tip="order_items: 0.38 GB, 3.3% of the database"/>
+<text class="t-2 t-mono" x="235.3" y="202">0.38</text>
+<text class="t-2 t-mono end" x="180" y="232">order_shipments</text>
+<rect class="f-acc" x="190" y="219" width="30.2" height="20" data-tip="order_shipments: 0.31 GB, 2.7% of the database"/>
+<text class="t-2 t-mono" x="228.2" y="232">0.31</text>
+<text class="t-2 t-mono end" x="180" y="262">pipeline_events</text>
+<rect class="f-acc" x="190" y="249" width="28.9" height="20" data-tip="pipeline_events: 0.29 GB, 2.6% of the database"/>
+<text class="t-2 t-mono" x="226.9" y="262">0.29</text>
+<text class="t-dim t-mono end" x="180" y="292">the other 141 tables</text>
+<rect class="f-dim" x="190" y="279" width="66.0" height="20" data-tip="the other 141 tables: 0.67 GB, 5.8% of the database"/>
+<text class="t-2 t-mono" x="264.0" y="292">0.67</text>
+<line class="s-line" x1="190" y1="32" x2="190" y2="302"/>
+
+</svg>
