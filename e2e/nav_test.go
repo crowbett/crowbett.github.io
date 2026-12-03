@@ -231,7 +231,7 @@ func TestTheme(t *testing.T) {
 	steps := []struct{ name, js string }{
 		{"goes dark", `(async () => { const light = ` + bg + `; document.querySelector("[data-mode]").click();
 			return until(() => document.documentElement.dataset.theme === "dark" && localStorage.getItem("theme") === "dark" && ` + bg + ` !== light && document.querySelector("[data-mode]").ariaPressed === "true" && !("flip" in document.documentElement.dataset)); })()`},
-		{"applies before paint after a reload", `(async () => until(() => document.readyState !== "loading" && document.documentElement.dataset.theme === "dark" && document.querySelector('meta[name="theme-color"]').content === "#0a0d13"))()`},
+		{"applies before paint after a reload", `(async () => until(() => document.readyState !== "loading" && document.documentElement.dataset.theme === "dark" && document.querySelector('meta[name="theme-color"]').content === "#0e0d0b"))()`},
 		{"goes back to the system's", `(async () => { document.dispatchEvent(new KeyboardEvent("keydown", { key: "t", bubbles: true, cancelable: true }));
 			return until(() => !("theme" in document.documentElement.dataset) && localStorage.getItem("theme") === null && document.querySelector("[data-mode]").ariaPressed === "false"); })()`},
 	}
