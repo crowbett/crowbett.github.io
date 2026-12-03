@@ -3,7 +3,7 @@
   <div class="stage-in">
     <div class="stage-text">
       <h1 id="stage-h"><b>{{.Owner.Name}}</b> <span>builds databases, queues and game netcode, and tests them by breaking them on purpose.</span></h1>
-      <p class="stage-hook">{{with .Stage}}The picture is a C++ path tracer, {{demoKB .Slug}} KB of WebAssembly.{{end}}{{if .LiveCount}}{{if .Stage}} {{end}}{{.LiveCount}} of the {{len .Projects}} projects below run here the same way.{{end}}</p>
+      <p class="stage-hook">{{with .Stage}}The picture is a C++ path tracer, {{demoKB .Slug}} KB of WebAssembly.{{end}}{{if .LiveCount}}{{if .Stage}} {{end}}{{if eq .LiveCount (len .Projects)}}All {{.LiveCount}}{{else}}{{.LiveCount}} of the {{len .Projects}}{{end}} projects below run here the same way.{{end}}</p>
       <p class="stage-go">{{if .Arena}}<a class="key stage-play" href="#play">Play the arena</a>{{end}}<a class="key" href="#work">See the work</a>{{with .Stage}}<a class="stage-link" href="/projects/{{.Slug}}/#demo">Open the full {{.Slug}} demo</a>{{end}}</p>
     </div>
     {{with .Stage}}<figure class="stage-fig" data-stage="{{.Slug}}" data-scene="{{.Scene}}" data-width="{{.Width}}" data-seed="{{.Seed}}" data-max="{{.MaxSpp}}" data-poster-spp="{{.PosterSpp}}">
@@ -57,7 +57,7 @@
 <section id="work" class="work" aria-labelledby="work-h">
   <header class="work-head work-in">
     <h2 id="work-h">Work</h2>
-    <p class="count">{{len .Projects}} projects{{if .LiveCount}}, {{.LiveCount}} with a live demo. <a href="/live/">Run them side by side</a>{{end}}{{if .Cases}} <a href="/cases/">Read the case studies</a>{{end}}</p>
+    <p class="count">{{len .Projects}} projects{{if .LiveCount}}, {{.LiveCount}} with a live demo. <a href="/live/">Run them side by side</a>{{end}}.{{if .Cases}} <a href="/cases/">Read the case studies</a>.{{end}}</p>
     <nav class="work-toc" aria-label="Projects by area">{{range .Groups}}
       <div class="toc-g">
         <p class="toc-h"><a href="#g-{{.Key}}">{{.Name}}</a> <span>{{len .Projects}}</span></p>

@@ -1,7 +1,7 @@
 ---
 title: Race conditions on the money path
 part: Seeing and trusting the work
-summary: By the handoff, seven guards stood between a click and a second carrier charge, and the orders list ran in 5.6 ms on production instead of 639.7 ms.
+summary: By the handoff, seven guards stood between a click and a second carrier charge, and a test that killed the process mid-batch asserted 10 labels for 10 purchase calls.
 figure: The label-purchase path at the handoff, with each of the seven guards drawn where it sits between a click or a batch and the carrier.
 ---
 ::brief

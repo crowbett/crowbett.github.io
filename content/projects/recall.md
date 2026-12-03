@@ -9,7 +9,7 @@ demo_try: Search postgres password. The documents that held one come back, with 
 group: tools
 order: 19
 metric: BM25 query latency p50 1.2–2.2 ms
-metric_source: 37 812 documents, README Numbers (real machine, 2026-09-25)
+metric_source: 37,812 documents, README Numbers (real machine, 2026-09-25)
 ---
 - One Tantivy index over five sources, searched from the terminal and by Claude through a read-only MCP server.
 - Incremental: a source is re-read only when a file's mtime or size changed, and rewritten only when its content hash changed.

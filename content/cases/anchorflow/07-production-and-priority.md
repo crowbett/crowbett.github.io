@@ -1,7 +1,7 @@
 ---
 title: Production, the midnight roster and priority
 part: Orders, postage and production
-summary: Every night a 00:05 report, the midnight roster, told the apparel department exactly what to make. A netting rule I added in June withheld units; after I removed it, units never sent fell from 8.2% to 1.1%.
+summary: Each night at 00:05 the midnight roster told the apparel department what to make. A netting rule I added in June withheld units; once it was gone, units never sent fell from 8.2% to 1.1%.
 figure-clock: Each hour's share of all orders that arrived and of all labels bought, Chicago time: the orders came at midnight and the labels in the working day.
 figure: Order arrivals by weekday and hour, Chicago time; the dark column on the left is the midnight hour, when supplement subscriptions renewed.
 ---
