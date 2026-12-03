@@ -1,6 +1,7 @@
 ---
 title: The rate engine and what it cost to run
 summary: Priority Mail fell from 9.0% of labels in April to 0.2% in July after rate requests began carrying a box size: about $49k a month, by estimate.
+figure-cost: The average cost of a Priority Mail label and of a Ground Advantage label in each month, March to August 2026.
 figure: Priority Mail as a share of each month's labels, March to August 2026: the April peak, the July low and the August rise.
 ---
 Every label the floor bought was a choice between carriers, services and prices. I built a rate engine to make it: ask every carrier at once, keep the rates that fit the parcel, buy the cheapest that keeps the delivery promise. For its first months, rate requests carried a weight but no box size, so USPS quoted full-price Priority Mail where a cheaper service would have done.
@@ -75,6 +76,10 @@ The guess came back twice. From 15 July labels were rated on the box the packer 
 
 **The estimate.** April's Priority labels averaged $18.06 against $7.77 for Ground Advantage [1]. If each label that left Priority between April and July could have gone Ground Advantage, the gap is about $49k a month [2]. It is not a measurement: volume and product mix changed over those months too, and no table recorded what each April parcel would have cost on Ground Advantage.
 
+::figure cost
+
+The gap held every month. From March to August a Priority label averaged between $11.93 (June) and $32.72 (August), and a Ground Advantage label between $7.45 (July) and $8.52 (June) [1].
+
 ### The ledger that argued the opposite
 
 The shadow comparison first went only to the logs, and the host's log API "offers no filter or aggregate", so the numbers meant to prove the rollout "could not be read back at all". On 24 August I gave it a table, in integer cents [24].
@@ -102,7 +107,7 @@ Once a label was bought, the parcel still had to reach the customer, and sometim
 
 ## Sources
 
-1. `anchorflow` final production database, aggregate export of labels by month and service — `usps_priority_mail` share of labels: March 2026 33 of 2,289 (1.4%); April 4,927 of 54,928 (9.0%), average $18.06 against $7.77 for `usps_ground_advantage`; May 2,562 (3.7%); June 388 (0.6%); July 123 of 61,409 (0.2%); August 407 of 48,831 (0.8%), average $32.72; measured 2026-12-02
+1. `anchorflow` final production database, aggregate export of labels by month and service — `usps_priority_mail` share of labels: March 2026 33 of 2,289 (1.4%); April 4,927 of 54,928 (9.0%), average $18.06 against $7.77 for `usps_ground_advantage`; May 2,562 (3.7%); June 388 (0.6%); July 123 of 61,409 (0.2%); August 407 of 48,831 (0.8%), average $32.72; Priority average by month from March $15.61, $18.06, $17.08, $11.93, $19.16, $32.72, Ground Advantage $7.82, $7.77, $7.55, $8.52, $7.45, $8.41; measured 2026-12-02
 2. Estimate, not a measurement: (4,927 − 123) Priority labels × ($18.06 − $7.77) is about $49k a month, assuming each could have gone Ground Advantage; inputs from item 1
 3. `anchorflow` docs/UPS_CARRIER_ROLLOUT.md@4460c5f9e — measured 2026-08-19: USPS flat $8.89 up to 1,728 cu in; 14×14×14 $21.67 vs $12.56; the 48 oz gate: 10×10×10 at 3 lb lost $3.55, 14×14×14 at 2.9 lb won $9.11; 24×15×15 55/55 across zones 2-8; sub-cliff 31% of 577 by about a dollar; five boxes, $18,421/month projected; stage 2 is a one-store pilot
 4. My own account, recorded 2026-12-02 — not a measurement. ShippingEasy reports CSV-only, exports over about two weeks taking around 30 minutes; Railway usually about $50–70 a month; Clerk replaced to save $100 a month; the API-only ShipStation/ShipEngine plan at about $9k a year.
