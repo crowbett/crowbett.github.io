@@ -4,14 +4,14 @@
     <div class="nums-in">
       <p class="crumb"><a href="/">Home</a> <span aria-hidden="true">/</span> numbers</p>
       <h1>Numbers</h1>
-      <p class="lede">Every number on this site, and where it was measured. Each project's evidence is quoted from its own repository; the binaries are the demos that run in this tab.</p>
+      <p class="lede">Every number on this site, and where it was measured. Each project's evidence is quoted from its own repository; the binaries below are the ones the demos run in this tab.</p>
     </div>
   </header>
   <div class="sheet">
     <div class="sheet-in">
       {{with .Levels}}<section class="nb" aria-labelledby="nb-bin">
         <div class="nb-head">
-          <h2 id="nb-bin">Every byte</h2>
+          <h2 id="nb-bin">Every byte of every demo</h2>
           <p>Each live demo is one WebAssembly binary, built from a pinned commit of its project. Open a row to go a level down: language, project, whose code it is, package, function, and at the bottom a function's own instructions, decoded in this tab from the binary the demo runs. Every level adds up to the one above it.</p>
         </div>
         <div class="lv" data-levels>
@@ -30,7 +30,7 @@
       </section>{{end}}
       <section class="nb" aria-labelledby="nb-ev">
         <div class="nb-head">
-          <h2 id="nb-ev">Results</h2>
+          <h2 id="nb-ev">Measured results</h2>
         </div>
         {{range .Groups}}{{if .Projects}}<h3 class="nb-g" id="n-{{.Key}}">{{.Name}}</h3>
         <ul class="nb-grid">{{range .Projects}}{{if .Metric}}

@@ -295,7 +295,7 @@ main:has(> :is(.stage, .project, .nums)) { width: auto; }
 /* 404 */
 .notfound { display: grid; gap: var(--sp-5); margin-top: var(--sp-5); padding: var(--sp-7) var(--sp-5); border-radius: var(--r-2); box-shadow: var(--lift); }
 .notfound h1 { display: grid; gap: var(--sp-3); margin: 0; font-size: var(--t-h2); color: var(--band-ink); }
-.notfound .code { font: 400 min(28vw, 9rem)/0.8 var(--sans); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; color: var(--band-signal); }
+.notfound .code { font: 400 min(28vw, 9rem)/0.8 var(--sans); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; color: var(--accent); }
 .notfound .lede { max-width: var(--measure); margin: 0; font-size: var(--t-lede); color: var(--band-dim); }
 .notfound .lede a { color: var(--band-ink); }
 body:has(.notfound) { display: flex; flex-direction: column; min-height: 100vh; }
