@@ -27,7 +27,7 @@ Attribution started from nothing. On 26 February I added a `printed_by` column "
 
 The Team tab, rebuilt on 28 July, put one card per station on one screen: each person's share, a sparkline on a shared day axis, a delta and a real personal best [16]. On 25 August I added what a number was made of: a drill-down under each name by product category, store and cart. Each breakdown summed to the tile above it by construction. Across August the packing tiles and their breakdowns read 9,984 against 9,992, 14,144 against 14,181 and 12,055 against 12,063, the gap being the few orders with no packer recorded [17].
 
-By my account about 14 pickers and packers used it, and 8 to 10 managers wanted sub-second reporting [1]; [chapter 9](../screens-on-the-floor/) tells what seeing their own numbers meant to the floor. Marketing never used ShippingEasy; what influence AnchorFlow had there came from the sheer volume of data it collected [1]. The shipped-products rollup alone holds 770,319 units across 3,817 SKUs, 18 March to 15 September, one row per SKU, store and day [18].
+By my account about 14 pickers and packers used it, and 8 to 10 managers wanted sub-second reporting [1]; [chapter 9](../screens-on-the-floor/) tells what seeing their own numbers meant to the floor. The shipped-products rollup alone holds 770,319 units across 3,817 SKUs, 18 March to 15 September, one row per SKU, store and day [18].
 
 ## Decisions
 
@@ -81,7 +81,7 @@ In the end managers asked most of their questions not of a report but of an agen
 
 ## Sources
 
-1. My own account, recorded 2026-12-02 — not a measurement. ShippingEasy's four report types (unshipped products, shipped products, shipped orders, custom), CSV-only output, ~30-minute or failed exports over ~2 weeks, management relying on me, inventory's ~5-minute pivot, no user tracking; ~14 pickers and packers who loved seeing their own data; ~8–10 managers who wanted sub-second reporting and used the MCP and Slack bot ("stared and questioned and used the data for hours"); marketing's influence from data volume; July a slow month.
+1. My own account, recorded 2026-12-02 — not a measurement. ShippingEasy's four report types (unshipped products, shipped products, shipped orders, custom), CSV-only output, ~30-minute or failed exports over ~2 weeks, management relying on me, inventory's ~5-minute pivot, no user tracking; ~14 pickers and packers who loved seeing their own data; ~8–10 managers who wanted sub-second reporting and used the MCP and Slack bot ("stared and questioned and used the data for hours"); July a slow month.
 2. `anchorflow` f7a547cb0 — Shipped Products rollup: year to date 5,292 ms → 87 ms, 30 days 1,849 ms → 48 ms; rejected fixes 1.29x and 1.14x; DB 94% idle; ~370 rows/day; 2,303 rows verified both ways, measured on production, 2026-07-15
 3. `anchorflow` final production database, aggregate query — 319,997 of 382,207 shipped orders carry a packer (`printed_by`); packer-credited orders shipped 2026-03 to 2026-09-15 (none in October), status at the final dump, measured 2026-12-02
 4. `anchorflow` a1dd18657 — data-visibility design: goal "every department can see and use data"; "Flexible, build-your-own-report system. No pre-built dashboards.", 2026-02-25

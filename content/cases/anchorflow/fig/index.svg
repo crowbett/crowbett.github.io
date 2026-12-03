@@ -1,6 +1,6 @@
 <svg viewBox="0 0 720 520" role="img" aria-labelledby="fig-index-t fig-index-d">
 <title id="fig-index-t">The company on one system</title>
-<desc id="fig-index-d">Twelve stores send orders into AnchorFlow and carriers return labels. Six departments sit around it: fulfillment, customer service and inventory on the left; production, management and marketing on the right. Below it, Slack, ReturnGO and the production system exchange data with it.</desc>
+<desc id="fig-index-d">Twelve stores send orders into AnchorFlow and carriers return labels. The departments and workflows sit around it: fulfilment, customer service and inventory on the left; production, management and priority on the right. Below it, Slack, ReturnGO and the production system exchange data with it.</desc>
 <defs>
 <marker id="fig-index-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="f-dim" d="M0 0L8 4L0 8z"/></marker>
 </defs>
@@ -29,7 +29,7 @@
 </g>
 <g>
 <rect class="f-surface s-line" x="20" y="96" width="210" height="96" rx="10"/>
-<text class="t-head" x="36" y="120">Fulfillment</text>
+<text class="t-head" x="36" y="120">Fulfilment</text>
 <text class="t-2" x="36" y="142">pick by QR scan on phones</text>
 <text class="t-2" x="36" y="160">label at the pack station PC</text>
 <text class="t-2" x="36" y="178">the wall TV</text>
@@ -52,19 +52,19 @@
 <text class="t-head" x="506" y="120">Production</text>
 <text class="t-2" x="506" y="142">midnight roster of what</text>
 <text class="t-2" x="506" y="160">came in and what to make</text>
-<text class="t-2" x="506" y="178">priority and the Bridge</text>
+<text class="t-2" x="506" y="178">sent to the production system</text>
 <rect class="f-surface s-line" x="490" y="206" width="210" height="96" rx="10"/>
 <text class="t-head" x="506" y="230">Management</text>
 <text class="t-2" x="506" y="252">reports in under a second</text>
 <text class="t-2" x="506" y="270">the 06:00 Daily</text>
 <text class="t-2" x="506" y="288">MCP and the Slack agent</text>
-<rect class="s-dim dash" x="490" y="316" width="210" height="96" rx="10"/>
-<text class="t-head" x="506" y="340">Marketing</text>
-<text class="t-2" x="506" y="362">the data it collected</text>
-<text class="t-dim" x="506" y="380">no screen of its own</text>
+<rect class="f-surface s-line" x="490" y="316" width="210" height="96" rx="10"/>
+<text class="t-head" x="506" y="340">Priority</text>
+<text class="t-2" x="506" y="362">missing apparel units</text>
+<text class="t-2" x="506" y="380">a ledger, then the Bridge</text>
 <line class="s-dim w-2" x1="458" y1="144" x2="490" y2="144"/>
 <line class="s-dim w-2" x1="458" y1="254" x2="490" y2="254"/>
-<line class="s-dim w-2 dash" x1="458" y1="364" x2="490" y2="364"/>
+<line class="s-dim w-2" x1="458" y1="364" x2="490" y2="364"/>
 </g>
 <g>
 <path class="s-dim w-2" d="M360 412V440M125 440H595M125 440V456M360 440V456M595 440V456"/>
