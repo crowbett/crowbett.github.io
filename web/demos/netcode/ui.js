@@ -927,7 +927,7 @@ export async function mount(root, demo) {
     paint(performance.now());
   });
   ro.observe(canvas);
-  new IntersectionObserver(([en]) => { visible = en.isIntersecting; kick(); }).observe(canvas);
+  new IntersectionObserver((es) => { visible = es.at(-1).isIntersecting; kick(); }).observe(canvas);
   document.addEventListener("visibilitychange", kick);
   reduce.addEventListener("change", () => setPlaying(playing && !reduce.matches));
 

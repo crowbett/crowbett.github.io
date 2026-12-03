@@ -17,6 +17,25 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The demo binaries are ~97 MB of the ~111 MB tree, and fetching them
+          # made checkout 7-14 s a job: they come from the cache below, keyed
+          # on their git tree, and from git only when that misses.
+          sparse-checkout: |
+            /*
+            !/web/wasm/
+          sparse-checkout-cone-mode: false
+      - name: Wasm key
+        id: wasm
+        run: echo "tree=$(git rev-parse HEAD:web/wasm)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: wasm-cache
+        with:
+          path: web/wasm
+          key: wasm-${{ steps.wasm.outputs.tree }}
+      - name: Wasm from git
+        if: steps.wasm-cache.outputs.cache-hit != 'true'
+        run: git sparse-checkout disable
       - name: Go 1.27.0
         # setup-go spent ~4 s copying Go into the tool cache on every run.
         # A stalled download held two F5 test jobs to the 5 min timeout.
@@ -95,6 +114,25 @@ jobs:
         # own the warm start took 8-15 s on some runners and overlapped e2e.
         run: ({ find /opt/google/chrome -type f -size +100k -print0 | xargs -0 -P 16 -n 1 cat; google-chrome --headless=new --no-sandbox --disable-gpu --dump-dom about:blank; } > /dev/null 2>&1 &)
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The demo binaries are ~97 MB of the ~111 MB tree, and fetching them
+          # made checkout 7-14 s a job: they come from the cache below, keyed
+          # on their git tree, and from git only when that misses.
+          sparse-checkout: |
+            /*
+            !/web/wasm/
+          sparse-checkout-cone-mode: false
+      - name: Wasm key
+        id: wasm
+        run: echo "tree=$(git rev-parse HEAD:web/wasm)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: wasm-cache
+        with:
+          path: web/wasm
+          key: wasm-${{ steps.wasm.outputs.tree }}
+      - name: Wasm from git
+        if: steps.wasm-cache.outputs.cache-hit != 'true'
+        run: git sparse-checkout disable
       - name: Go 1.27.0
         # setup-go spent ~4 s copying Go into the tool cache on every run.
         # A stalled download held two F5 test jobs to the 5 min timeout.

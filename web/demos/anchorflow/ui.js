@@ -746,7 +746,7 @@ export async function mount(root, demo) {
 
   const redraw = () => { if (!root.isConnected) return; root.classList.toggle("af-wide", root.clientWidth >= 500); layout(); readColors(); draw(performance.now()); drawLabel(); };
   new ResizeObserver(redraw).observe(map);
-  new IntersectionObserver(([en]) => { visible = en.isIntersecting; kick(); }).observe(map);
+  new IntersectionObserver((es) => { visible = es.at(-1).isIntersecting; kick(); }).observe(map);
   document.addEventListener("visibilitychange", kick);
   window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redraw);
   addEventListener("themechange", redraw);

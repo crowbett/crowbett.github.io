@@ -90,15 +90,23 @@ const refusedCheck = `(async () => {
 // tracer finishes passes, the readouts fill with measured values and the
 // noise ratio shows the light-sampled half is the cleaner one. The stage is
 // sticky, so it is seen from the top of the page, not scrolled into view.
+// Scrolling away and straight back mid-pass must resume it, not leave it
+// paused: a visitor glancing down the page does the same.
 const stageCheck = `(async () => {
 	const f = document.querySelector("[data-stage]");
 	scrollTo(0, 0);
 	const v = (k) => f.querySelector("[data-k=" + k + "]").textContent;
 	const state = () => f.querySelector("[data-state]").textContent;
+	const frame = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+	const why = (e) => {
+		throw new Error(e.message + " [live=" + ("live" in f.dataset) + " running=" + ("running" in f.dataset) + " spp=" + v("spp") + " rate=" + v("rate") + " ratio=" + v("ratio") + " state=" + state() + " cores=" + navigator.hardwareConcurrency + " hidden=" + document.hidden + " focus=" + document.hasFocus() + " scrollY=" + scrollY + "]");
+	};
+	await until(() => "running" in f.dataset && /^live, pass \d+$/.test(state())).catch(why);
+	scrollTo(0, document.body.scrollHeight);
+	await frame();
+	scrollTo(0, 0);
 	return until(() => "live" in f.dataset && Number(v("spp")) >= 2 && /^[\d,]+k$/.test(v("rate")) && parseFloat(v("ratio")) > 1
-		&& /^live, pass \d+$/.test(state())).catch((e) => {
-		throw new Error(e.message + " [live=" + ("live" in f.dataset) + " spp=" + v("spp") + " rate=" + v("rate") + " ratio=" + v("ratio") + " state=" + state() + " cores=" + navigator.hardwareConcurrency + " hidden=" + document.hidden + " focus=" + document.hasFocus() + " scrollY=" + scrollY + "]");
-	});
+		&& /^live, pass \d+$/.test(state())).catch(why);
 })()`
 
 // orbitCheck drags the stage's picture away from its split line: the camera

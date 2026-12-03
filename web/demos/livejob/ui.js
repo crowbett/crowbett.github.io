@@ -485,7 +485,7 @@ export async function mount(root, demo) {
   line.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); typeLine(line.value, false).catch(fail); } });
 
   new ResizeObserver(() => { if (root.isConnected) fit(); }).observe(stage);
-  new IntersectionObserver(([en]) => { visible = en.isIntersecting; kick(); }).observe(stage);
+  new IntersectionObserver((es) => { visible = es.at(-1).isIntersecting; kick(); }).observe(stage);
   document.addEventListener("visibilitychange", kick);
   reduce.addEventListener("change", () => setPlaying(playing && !reduce.matches));
 
