@@ -5,39 +5,39 @@
 @font-face { font-family: "Geist Mono"; src: url("/assets/fonts/geist-mono.woff2") format("woff2"); font-weight: 400 700; font-display: optional; }
 :root {
   --tr: background-color var(--d-fast) var(--ease-in), color var(--d-fast) var(--ease-in);
-  --bg: oklch(0.966 0.005 85);
-  --surface: oklch(0.992 0.003 85);
-  --sunken: oklch(0.930 0.007 85);
-  --line: oklch(0.892 0.009 85);
-  --line-strong: oklch(0.770 0.013 80);
-  --rule: oklch(0.215 0.006 80);
-  --control-line: oklch(0.590 0.014 80);
-  --text: oklch(0.215 0.006 80);
-  --text-2: oklch(0.425 0.011 80);
-  --text-3: oklch(0.495 0.012 80);
-  --accent: oklch(0.515 0.165 42);
-  --accent-hover: oklch(0.430 0.140 40);
-  --accent-tint: oklch(0.935 0.032 55);
-  --block: oklch(0.530 0.175 41);
-  --block-hover: oklch(0.450 0.150 40);
+  --bg: oklch(0.966 0.008 262);
+  --surface: oklch(0.992 0.006 262);
+  --sunken: oklch(0.930 0.010 262);
+  --line: oklch(0.892 0.012 262);
+  --line-strong: oklch(0.770 0.016 262);
+  --rule: oklch(0.215 0.009 262);
+  --control-line: oklch(0.590 0.017 262);
+  --text: oklch(0.215 0.009 262);
+  --text-2: oklch(0.425 0.014 262);
+  --text-3: oklch(0.495 0.015 262);
+  --accent: oklch(0.480 0.200 266);
+  --accent-hover: oklch(0.410 0.180 266);
+  --accent-tint: oklch(0.940 0.028 266);
+  --block: oklch(0.480 0.200 266);
+  --block-hover: oklch(0.410 0.180 266);
   --on-block: oklch(1 0 0);
-  --signal: oklch(0.480 0.175 262);
+  --signal: oklch(0.520 0.120 66);
   --live: oklch(0.467 0.105 157);
   --live-tint: oklch(0.932 0.025 161);
   --danger: oklch(0.500 0.185 18);
   --danger-tint: oklch(0.940 0.025 15);
-  --screen: oklch(0.160 0.005 80);
-  --screen-ink: oklch(0.918 0.006 85);
-  --screen-dim: oklch(0.680 0.012 80);
+  --screen: oklch(0.160 0.008 262);
+  --screen-ink: oklch(0.918 0.009 262);
+  --screen-dim: oklch(0.680 0.015 262);
   --screen-ok: oklch(0.817 0.151 157);
-  --screen-signal: oklch(0.700 0.185 36);
-  --deny: oklch(0.550 0.012 80);
+  --screen-signal: oklch(0.700 0.160 266);
+  --deny: oklch(0.550 0.015 262);
   --attack: oklch(0.222 0.037 31);
   --band: var(--surface);
   --band-ink: var(--text);
   --band-dim: var(--text-2);
   --band-signal: var(--signal);
-  --band-edge: 0 -16px 36px -20px oklch(0.2 0.01 80 / 0.22);
+  --band-edge: 0 -16px 36px -20px oklch(0.2 0.013 262 / 0.22);
 
   --sans: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --display: "Geist", system-ui, sans-serif;
@@ -71,7 +71,7 @@
   --i-search: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272.2%27 stroke-linecap=%27round%27%3E%3Ccircle cx=%2711%27 cy=%2711%27 r=%277%27/%3E%3Cpath d=%27M20 20l-4-4%27/%3E%3C/svg%3E");
   --d-media: 450ms;
   --glass: color-mix(in oklab, var(--bg) 74%, transparent);
-  --lift: 0 28px 70px -28px oklch(0.2 0.01 80 / 0.45), 0 10px 22px -12px oklch(0.2 0.01 80 / 0.3);
+  --lift: 0 28px 70px -28px oklch(0.2 0.013 262 / 0.45), 0 10px 22px -12px oklch(0.2 0.013 262 / 0.3);
   --d-fast: 120ms;
   --d-base: 200ms;
   --d-spring: 300ms;
@@ -84,27 +84,27 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme=light]) {
-      --bg: oklch(0.160 0.004 80);
-      --surface: oklch(0.200 0.005 80);
-      --sunken: oklch(0.243 0.006 80);
-      --line: oklch(0.290 0.007 80);
-      --line-strong: oklch(0.375 0.009 80);
-      --rule: oklch(0.450 0.010 80);
-      --control-line: oklch(0.590 0.012 80);
-      --text: oklch(0.940 0.006 85);
-      --text-2: oklch(0.775 0.011 85);
-      --text-3: oklch(0.695 0.012 85);
-      --accent: oklch(0.765 0.135 52);
-      --accent-hover: oklch(0.835 0.095 58);
-      --accent-tint: oklch(0.290 0.055 45);
-      --block: oklch(0.550 0.170 42);
-      --block-hover: oklch(0.480 0.155 40);
-      --signal: oklch(0.725 0.135 262);
+      --bg: oklch(0.160 0.007 262);
+      --surface: oklch(0.200 0.008 262);
+      --sunken: oklch(0.243 0.009 262);
+      --line: oklch(0.290 0.010 262);
+      --line-strong: oklch(0.375 0.012 262);
+      --rule: oklch(0.450 0.013 262);
+      --control-line: oklch(0.590 0.015 262);
+      --text: oklch(0.940 0.009 262);
+      --text-2: oklch(0.775 0.014 262);
+      --text-3: oklch(0.695 0.015 262);
+      --accent: oklch(0.720 0.150 270);
+      --accent-hover: oklch(0.800 0.110 270);
+      --accent-tint: oklch(0.290 0.070 268);
+      --block: oklch(0.540 0.200 266);
+      --block-hover: oklch(0.470 0.185 266);
+      --signal: oklch(0.790 0.140 78);
       --live: oklch(0.766 0.151 156);
       --live-tint: oklch(0.250 0.037 159);
       --danger: oklch(0.720 0.160 15);
       --danger-tint: oklch(0.255 0.055 15);
-      --screen: oklch(0.125 0.004 80);
+      --screen: oklch(0.125 0.007 262);
       --lift: 0 30px 80px -24px oklch(0 0 0 / 0.7), 0 12px 24px -12px oklch(0 0 0 / 0.5);
       --band: var(--screen);
       --band-ink: var(--screen-ink);
@@ -113,7 +113,7 @@
       --band-edge: 0 -24px 48px -16px oklch(0 0 0 / 0.6);
     }
 }
-:root[data-theme=dark] { color-scheme: dark; --bg: oklch(0.160 0.004 80); --surface: oklch(0.200 0.005 80); --sunken: oklch(0.243 0.006 80); --line: oklch(0.290 0.007 80); --line-strong: oklch(0.375 0.009 80); --rule: oklch(0.450 0.010 80); --control-line: oklch(0.590 0.012 80); --text: oklch(0.940 0.006 85); --text-2: oklch(0.775 0.011 85); --text-3: oklch(0.695 0.012 85); --accent: oklch(0.765 0.135 52); --accent-hover: oklch(0.835 0.095 58); --accent-tint: oklch(0.290 0.055 45); --block: oklch(0.550 0.170 42); --block-hover: oklch(0.480 0.155 40); --signal: oklch(0.725 0.135 262); --live: oklch(0.766 0.151 156); --live-tint: oklch(0.250 0.037 159); --danger: oklch(0.720 0.160 15); --danger-tint: oklch(0.255 0.055 15); --screen: oklch(0.125 0.004 80); --lift: 0 30px 80px -24px oklch(0 0 0 / 0.7), 0 12px 24px -12px oklch(0 0 0 / 0.5); --band: var(--screen); --band-ink: var(--screen-ink); --band-dim: var(--screen-dim); --band-signal: var(--screen-signal); --band-edge: 0 -24px 48px -16px oklch(0 0 0 / 0.6); }
+:root[data-theme=dark] { color-scheme: dark; --bg: oklch(0.160 0.007 262); --surface: oklch(0.200 0.008 262); --sunken: oklch(0.243 0.009 262); --line: oklch(0.290 0.010 262); --line-strong: oklch(0.375 0.012 262); --rule: oklch(0.450 0.013 262); --control-line: oklch(0.590 0.015 262); --text: oklch(0.940 0.009 262); --text-2: oklch(0.775 0.014 262); --text-3: oklch(0.695 0.015 262); --accent: oklch(0.720 0.150 270); --accent-hover: oklch(0.800 0.110 270); --accent-tint: oklch(0.290 0.070 268); --block: oklch(0.540 0.200 266); --block-hover: oklch(0.470 0.185 266); --signal: oklch(0.790 0.140 78); --live: oklch(0.766 0.151 156); --live-tint: oklch(0.250 0.037 159); --danger: oklch(0.720 0.160 15); --danger-tint: oklch(0.255 0.055 15); --screen: oklch(0.125 0.007 262); --lift: 0 30px 80px -24px oklch(0 0 0 / 0.7), 0 12px 24px -12px oklch(0 0 0 / 0.5); --band: var(--screen); --band-ink: var(--screen-ink); --band-dim: var(--screen-dim); --band-signal: var(--screen-signal); --band-edge: 0 -24px 48px -16px oklch(0 0 0 / 0.6); }
 :root[data-theme=light] { color-scheme: light; }
 
 /* Page to page: the header holds still while the page slides in */
