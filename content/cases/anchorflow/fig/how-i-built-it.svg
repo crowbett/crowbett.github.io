@@ -14,7 +14,7 @@
 <text class="t-2" x="276" y="60">one concern per commit</text>
 <text class="t-2" x="276" y="78">sessions run in parallel</text>
 <rect class="f-surface s-line" x="500" y="16" width="200" height="76" rx="10"/>
-<text class="t-head" x="516" y="40">Review agents</text>
+<text class="t-head" x="516" y="40">Review</text>
 <text class="t-2" x="516" y="60">read the diff for faults</text>
 <text class="t-2" x="516" y="78">fix, then review again</text>
 </g>

@@ -50,8 +50,8 @@
 <rect class="f-sunken s-line" x="20" y="324" width="200" height="104" rx="10"/>
 <text class="t-head" x="36" y="350">PITR fork</text>
 <text class="t-2" x="36" y="372">into a new service</text>
-<text class="t-dim" x="36" y="396">failed first:</text>
-<text class="t-sig" x="36" y="414">the runbooks denied it</text>
+<text class="t-dim" x="36" y="396">never tested:</text>
+<text class="t-sig" x="36" y="414">window not measured</text>
 <rect class="f-sunken s-line" x="260" y="324" width="200" height="104" rx="10"/>
 <text class="t-head" x="276" y="350">Volume backups</text>
 <text class="t-2" x="276" y="372">daily and weekly</text>

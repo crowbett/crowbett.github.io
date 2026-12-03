@@ -64,7 +64,7 @@ The fix sets `plan_cache_mode = 'force_custom_plan'` with `SET LOCAL`, inside th
 
 | Plan | Execution | Buffers | Planning |
 |---|---|---|---|
-| Generic | 639.7 ms | 319,629 | |
+| Generic [28] | 639.7 ms | 319,629 | |
 | Custom | 5.6 ms | 3,502 | 8.6 ms |
 
 ## What it measured

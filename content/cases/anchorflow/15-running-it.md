@@ -1,15 +1,15 @@
 ---
 title: Running it: deploys, backups and the handoff
-summary: Production was the only floor. Both nets I built to rescue skipped deploys caused an incident of their own, and each backup tier failed once before I trusted it.
-figure: The one path a commit took to production, the nets added around it and what each one broke, and the three backup tiers in the order I would restore from them.
+summary: Production was the only floor. The net I built to rescue skipped deploys caused two incidents of its own, and two backup tiers were found broken before I trusted them.
+figure: The one path a commit took to production, the nets added around it and what two of them broke, and the three backup tiers in the order I would restore from them.
 ---
 AnchorFlow ran on Railway with no staging environment. Every commit to main that passed CI went straight to the system the floor was working in, and in August 2026 there were 693 pushes to main [1]. Hosting usually cost about $50–70 a month, by my account [2].
 
-The result I'd put first is not a win. The two nets I built to rescue skipped deploys each caused an incident of its own, and every backup tier failed once before I trusted it. This chapter covers those nets, the move to Postgres 18, the backups, the audit I ran before leaving, and the handoff.
+The result I'd put first is not a win. The net I built to rescue skipped deploys caused two incidents of its own, and every backup tier I could test failed once before I trusted it. This chapter covers those nets, the move to Postgres 18, the backups, the audit I ran before leaving, and the handoff.
 
 ## Before: nothing to run
 
-ShippingEasy was a hosted product, so there was nothing to deploy and nothing to back up. The alpha I built beside it already ran on Railway, and AnchorFlow inherited the platform rather than choosing it [2]. In June I planned a move to other vendors; it got as far as a map of environment variables, and I deleted that map in August as a move that "never happened" [3].
+ShippingEasy was a hosted product, so there was nothing to deploy and nothing to back up. The alpha I built beside it already ran on Railway, and AnchorFlow stayed on the same platform [2]. In June I planned a move to other vendors; it got as far as a map of environment variables, and I deleted that map in August as a move that "never happened" [3].
 
 By my account, building in production with constant pushes was rough at the start, and it became fine once I learned to roll out changes while people worked [2]. The repo records what that learning cost.
 
@@ -19,13 +19,13 @@ On 2026-04-20, 932 requests ended as HTTP 499s, cut off mid-flight. Railway's de
 
 ::figure
 
-The figure shows where it ended: one path to production, the nets around it and what each broke, and the backup tiers in recovery order.
+The figure shows where it ended: one path to production, the nets around it and what two of them broke, and the backup tiers in recovery order.
 
 ## Decisions
 
 ### No staging floor
 
-The first CI, on 2026-01-29, shipped a staging deploy job with "Placeholder deployment commands" [7]. No staging environment ever existed: "There is no staging floor — production is the only floor." [8] Production sat behind gates instead: green CI, Railway's "Wait for CI", and a `BEGIN … ROLLBACK` dry run before any data fix [9]. The cost showed in August: 693 pushes to main, each a CI fan-out of about 24 jobs, $237 in Actions minutes. The rule changed from one concern per deploy to one concern per commit, with pushes as checkpoints [1].
+On 2026-01-29 CI gained a staging deploy job with "Placeholder deployment commands" [7]. No staging environment ever existed: "There is no staging floor — production is the only floor." [8] Production sat behind gates instead: green CI, Railway's "Wait for CI", and a `BEGIN … ROLLBACK` dry run before any data fix [9]. The cost showed in August: 693 pushes to main, each a CI fan-out of about 24 jobs, $237 in Actions minutes. The rule changed from one concern per deploy to one concern per commit, with pushes as checkpoints [1].
 
 ### One way to deploy
 
@@ -33,7 +33,7 @@ Until 2026-05-12 there were two deploy paths. A CI job uploaded the runner's wor
 
 ### One backend replica
 
-On 2026-05-10 I scaled the backend to two replicas after 3 consecutive 502s on the health check during a rolling cutover [12]. The next morning a packer shipped a 31-label batch, and the summary came back empty for every order although all 31 labels printed. The batch state lived in memory on one replica; the summary request landed on the other [13]. I reverted that morning. The handoff says the backend "must stay at one" [9].
+On 2026-05-10 I scaled the backend to two replicas after 3 consecutive 502s on the health check during a rolling cutover [12]. The next morning a packer shipped a 31-label batch, and the summary came back empty for every order although all 31 labels printed. The working hypothesis in the revert: the batch state lived in memory on one replica, and the summary request landed on the other [13]. I reverted that morning. The handoff says the backend "must stay at one" [9].
 
 ### The migration runner keeps its own clock
 
@@ -45,7 +45,7 @@ On 2026-08-31 I moved production from Postgres 17 to 18. The plan changed twice 
 
 What I missed: the new service had no volume-backup schedule. The schedule did not follow the recreated service, and I found it in the handoff check on 2026-09-09 [9].
 
-## Backups: three tiers, each proven by failing first
+## Backups: three tiers, two of them found broken
 
 - **Offsite dump.** The nightly job was added on 2026-05-08 [5], but its first real run was 2026-08-25: it uploaded 2.9 GB, then crashed computing the retention cutoff [20]. From 29 August backups were dead. The bucket was versioned, so deletes freed nothing: the script counted 7,080,774,311 bytes while the bucket held 10,010,045,364 against a 10 GB cap [21]. On 31 August I found that every dump restored a database that couldn't be used: 705 GRANTs and 4 default-privilege rules dropped, and none of the 6 database-level settings carried [22]. On 2 September a verified dump of 1,813,513,107 bytes died uploading a 2.8 KB file, leaving 40 hours with no verified offsite copy, "found by looking rather than by reading the alert" [23]. The next day the real cause surfaced: the storage cap refusal arrives as a closed connection, which "reads as a network blip, and was fixed as one" [24].
 - **Point-in-time recovery.** Enabled on 2026-08-25. Until 31 August the runbooks said there was no such tier [25].
@@ -59,11 +59,11 @@ The first net, on 2026-05-22, had CI post its own success statuses to break a Ra
 
 **The three-minute outage, 2026-09-01.** Symptom: the audit log had zero rows for 14:45, 14:46 and 14:47 UTC, against a baseline of 23–49 rows a minute, "the only mid-workday hole in twelve weekdays" [29]. Diagnosis: a branch I added on 30 August to break a CI-gate deadlock force-deployed over a deploy already in flight, so Railway built a byte-identical image and cut over twice. Fix: the reconciler stands down on anything waiting, and the stale-deploy check moved to a verifier on a 10-minute schedule that refuses to deploy over anything in flight [29]. It shipped observe-only [30], and went live after eight scheduled runs each stood down for the right reason [31].
 
-**The watchdog that moved prod backwards, 2026-09-04.** Symptom: the warehouse UI served a 2026-08-25 build for 14 minutes [32]. Diagnosis: the verifier took the first row of a GitHub run listing as the newest green commit, and the listing has no promised order; five consecutive calls returned the newest run four times and a run from 25 August once. Five backend redeploys of the old commit failed only because the pre-deploy migration refused an older schema, "luck, not a designed guard"; six frontend redeploys succeeded. Fix: sort the list, and refuse any target that is an ancestor of what is live. Replaying the incident's inputs, the same listing now selects the newer commit [32].
+**The watchdog that moved prod backwards, 2026-09-04.** Symptom: the warehouse UI served a 2026-08-25 build for 14 minutes [32]. Diagnosis: the verifier took the first row of a GitHub run listing as the newest green commit, and the listing has no promised order; five consecutive calls returned the newest run four times and a run from 25 August once. Five backend redeploys of the old commit failed only because the pre-deploy migration refused an older schema, "luck, not a designed guard"; six frontend redeploys of it were made, and one served the warehouse UI from the 25 August build for 14 minutes. Fix: sort the list, and refuse any target that is an ancestor of what is live. Replaying the incident's inputs, the same listing now selects the newer commit [32].
 
 ## The audit and the handoff
 
-On 2026-09-01 I ran a read-only audit of everything that ran in production: findings first, then each accepted fix as its own commit. The fixes went live on 2026-09-02 as 25 commits [33]. Sentry had received nothing since 2026-08-20, because one printer error loop had used the quota, and I learned it from the audit, not an alert [33]. In 33 worker loops across 30 files a panic was recovered only at the top of the goroutine, so one bad tick stopped that loop until the next deploy while `/health` still returned 200; each now recovers per tick [34]. Boot was fatal without Redis, and the backend's restart policy gave up after three tries; it now restarts always [35].
+On 2026-09-01 I ran a read-only audit of the operational surface: findings first, then each accepted fix as its own commit. The fixes went live on 2026-09-02 as 25 commits [33]. Sentry had received nothing since 2026-08-20; one printer error loop made 6,213 of its last 6,220 events in 14 days, and the audit suspected it had used the quota. I learned it from the audit, not an alert [33]. In 33 worker loops across 30 files a panic was recovered only at the top of the goroutine, so one bad tick stopped that loop until the next deploy while `/health` still returned 200; each now recovers per tick [34]. Boot was fatal without Redis, and the backend's restart policy gave up after three tries; it now restarts always [35].
 
 On 2026-09-09 I filed every open gap as an issue, deleted twelve dead Actions secrets, and wrote down one deadline: on 2026-12-01 Railway would stop honouring the config file that carries the backup schedule, and "a silently unscheduled backup is the worst failure this system has" [9]. The CI runbook's on-call section still reads "Currently: nobody. Solo dev." [36]
 
@@ -82,7 +82,7 @@ On 2026-09-09 I filed every open gap as an issue, deleted twelve dead Actions se
 
 ## What I'd change
 
-- Drill a restore from each tier on a schedule and time it. Three backups that each failed once are only proven as far as the failures I found.
+- Drill a restore from each tier on a schedule and time it. Backups that failed once are only proven as far as the failures I found.
 - Give every net a direction check from its first commit. The verifier shipped observe-only and still moved prod backwards.
 - Watch the watchers from outside. Sentry went dark without an alert, and an outage check that reads the audit log cannot fire when the process itself is dead [33].
 
@@ -121,8 +121,8 @@ The rest is dates: my last day was 2026-09-08; the next morning I wrote the hand
 29. `anchorflow` d83126090 — "Prod served nothing for three minutes": zero audit_log rows at 14:45, 14:46 and 14:47 UTC against a 23-49/min baseline; net moved to a 10-minute verifier, 2026-09-01
 30. `anchorflow` 03fc47c9c — the scheduled deploy verifier starts observe-only, 2026-09-01
 31. `anchorflow` 8ecceaaa2 — "Eight scheduled runs … each stood down for the right reason"; dry run off, 2026-09-01
-32. `anchorflow` 139c4cf0a — the verifier drew a 2026-08-25 run once in five calls; five backend deploys failed, six frontend deploys served an old build for 14 minutes; ancestor targets refused, 2026-09-04
-33. `anchorflow` docs/audits/2026-09-01-ops-surface-audit.md@4460c5f9e — read-only audit 2026-09-01; Phase 2 live 2026-09-02 as 25 commits; Sentry dark since 2026-08-20; the audit-log outage check cannot fire if the process is dead
+32. `anchorflow` 139c4cf0a — the verifier drew a 2026-08-25 run once in five calls; five backend deploys failed, six frontend deploys made, one serving an old build for 14 minutes; ancestor targets refused, 2026-09-04
+33. `anchorflow` docs/audits/2026-09-01-ops-surface-audit.md@4460c5f9e — read-only audit of the operational surface, 2026-09-01; Phase 2 live 2026-09-02 as 25 commits; Sentry dark since 2026-08-20, 6,213 of 6,220 events in 14d from one printer loop, quota suspected; the audit-log outage check cannot fire if the process is dead
 34. `anchorflow` 8986edf43 — "33 loops across 30 files" now recover panics per tick, 2026-09-01
 35. `anchorflow` dd33eb53a — backend restart policy ALWAYS instead of three retries; boot is fatal when Redis is unreachable, 2026-09-01
 36. `anchorflow` docs/runbooks/cicd-and-deploy.md:116@4460c5f9e — "Currently: nobody. Solo dev."

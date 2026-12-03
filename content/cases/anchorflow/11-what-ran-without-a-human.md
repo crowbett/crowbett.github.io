@@ -88,7 +88,7 @@ The fix throttled that capture to once per hour per printer [30]. The quota had 
 ## What I'd change
 
 - Make the checker prove it is alive, and check that Sentry is still receiving, from the first day. The heartbeat arrived in September; a check on Sentry itself never did.
-- Count fires per subject every week: 8 subjects behind 9,159 fires would have pointed at the constant keys in June.
+- Count fires per subject every week: 8 subjects behind 9,159 fires [2] would have pointed at the constant keys in June.
 - Add a prober outside the process. `serving_quiet` cannot fire if the process itself is dead [32].
 
 ## Sources

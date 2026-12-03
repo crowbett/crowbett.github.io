@@ -63,7 +63,7 @@ On 1 September the roster began dealing each mystery line round-robin across rea
 
 For units still unshipped at their roster, in SKUs production made, the share never sent to production was 6.2% for order dates 05-25 to 06-09, 8.2% while the netter ran, and 1.1% from 07-02 to 08-09 [30]. Units never sent and then shipped more than four days after the order ran 36 to 64 a day from 06-04 to 06-09, 126 on 06-10, and 143 to 195 a day from 06-16 to 06-30 [30]. It is a proxy: lines pushed later as priority also mint, which lowers the never-sent share.
 
-**Fix.** On the night of 1 July, 520 units sat pending in production's priority queue from pushes made by hand [22]. On 3 July I deleted the netter, and the roster went back to sending "the full un-netted book" [24]. On 10 July the priority deficit still read 1,160 units, or 1,048 once units already pushed were credited by SKU [31]. I remember it as around 1,000 priority units [1]. July was also a slow month, so production and the floor caught up [1]; the fall to 1.1% is not the fix alone.
+**Fix.** On the night of 1 July, 520 units sat pending in production's priority queue from pushes made by hand [22]. On 3 July I deleted the netter, and the roster went back to sending "the full un-netted book" [24]. On 10 July the priority deficit still read 1,160 units, or 1,048 once units already pushed were credited by SKU [31]. I remember it as around 1,000 priority units [1]. July was also a slow month, so production and the floor caught up [1]; the fall to 1.1% [30] is not the fix alone.
 
 ## What it measured
 

@@ -3,7 +3,7 @@ title: How I built it
 summary: Built with Claude Code as my pair programmer. Go tests went from 85 to 5,026, with commits on 175 of 225 days while I co-managed the floor.
 figure: The loop every change went around, from my plan to a measurement on production, with the first rule in the middle.
 ---
-I built AnchorFlow with Claude Code as my pair programmer throughout, from the first commit on 27 January 2026 to my last day on 8 September. The plan was mine. The code came out of sessions I ran, reviewed and shipped into a warehouse that was working at the same time, and I was co-managing that warehouse while I did it [1]. Counted from git, I committed on 175 of the 225 days from the first commit to my last day, in 1,651 distinct clock-hours [2].
+I built AnchorFlow with Claude Code as my pair programmer throughout, from the first commit on 27 January 2026 to my last day on 8 September. The plan was mine. The code came out of sessions I ran, reviewed and shipped into a warehouse that was working at the same time, and I was co-managing that warehouse while I did it [1]. Counted from git, main has commits on 175 of the 225 days from the first commit to my last day, in 1,651 distinct clock-hours [2].
 
 The result I care most about in this chapter is a sentence, not a number. The first rule in the project's rules file reads "Do NOT present INFERENCE as MEASUREMENT" [3]. Every number in this case study was held to it.
 
@@ -11,15 +11,15 @@ The result I care most about in this chapter is a sentence, not a number. The fi
 
 Before AnchorFlow I had built one thing: the alpha, a small Python app that read ShippingEasy's API. A developer friend told me Python wasn't ideal for a backend like this and to use Go. I rewrote the alpha in Go in about two days, and I soon found out why [1].
 
-The plan for AnchorFlow was entirely mine, and I started it before management formally asked me to build anything, by my account [1]. The first commit carried the plan alongside the code: a migration plan whose list of problems opens with "Labels must print BEFORE picking" [4]. There was no engineering team. For most of the project it was me, the model and the floor.
+The plan for AnchorFlow was entirely mine, and I started it before management formally asked me to build anything, by my account [1]. The first commit carried the plan alongside the code: a migration plan whose list of problems ends with "Labels must print BEFORE picking" [4]. There was no engineering team. For most of the project it was me, the model and the floor.
 
 ## The loop
 
 ::figure
 
-Every change went around the same loop. I wrote the plan: what the floor needed and what done would look like. A Claude Code session did the work against that plan. Review agents read the diff before it merged, and the commit subjects record what they caught: "two ways the drill-through lied, both found in review", "review round — actors get names, truncation stops eating rows" [5]. Then the gate: build, tests and the integration suite. A skill called `verify` described itself as "The done-gate — run before claiming any arc or unit done" [6]. After that, `main` deployed itself to production [3], onto the screens people were picking and packing from. The last step was to measure what the change did, on production, before I believed it.
+Every change went around the same loop. I wrote the plan: what the floor needed and what done would look like. A Claude Code session did the work against that plan. Review read the diff before it merged, and the commit subjects record what they caught: "two ways the drill-through lied, both found in review", "review round — actors get names, truncation stops eating rows" [5]. Then the gate: build, tests and the integration suite. A skill called `verify` described itself as "The done-gate — run before claiming any arc or unit done" [6]. After that, `main` deployed itself to production [3], onto the screens people were picking and packing from. The last step was to measure what the change did, on production, before I believed it.
 
-The working rules sat in the root `CLAUDE.md`, the file Claude Code reads at the start of every session. The handoff lists the ones I would keep whoever took over: "one concern per commit, DRY-RUN destructive SQL, fail loud at boundaries, verify before claiming" [7].
+The working rules sat in the root `CLAUDE.md`, the file Claude Code reads at the start of every session. The handoff names the ones that apply whether or not the next developer uses Claude Code: "one concern per commit, DRY-RUN destructive SQL, fail loud at boundaries, verify before claiming" [7].
 
 - **One concern per commit**, so any one change can be reverted alone [3].
 - **Dry-run destructive SQL**: every `INSERT`, `UPDATE`, `DELETE`, schema change or partition drop gets a `BEGIN; … ROLLBACK;` or `EXPLAIN` pass first [3].
@@ -33,7 +33,7 @@ The rules were not there on day one. The first `CLAUDE.md` was a project overvie
 - **2 May.** One rules file became 11, each sitting beside the code it governed: the migrations folder got its own rules, the repository layer its own, and so on [9].
 - **10 June.** A former colleague who had left about a year earlier came back, learned the system and worked under me. I reviewed and merged their pull requests [1]. The repo records the switch: a two-developer onboarding pass, and a review gate on `main` [10]. Their 25 commits landed between 2026-06-10 and 2026-07-15 [11].
 - **15 July.** "Inference is not measurement" became rule #1, and the old first rule moved to #2 [12]. It went to the top because, in my experience, the model loves to assume and make stuff up: it fills a gap with something that sounds right [1]. The rule makes every claim say where it came from: what was run, what was read, and what is a guess [3].
-- **7 August.** On 27 July I had found that the integration suite "has never run once" in CI. From 7 August it ran and could hold the backend deploy [13].
+- **7 August.** On 27 July I found the integration suite "has never run once" in CI; by 7 August all of it ran and held the backend deploy [13].
 - **1 September.** The busiest day in the history: 247 commits, 246 of them from 20 distinct Claude Code sessions [14]. They ran in parallel and spread over about 20 hours, with review agents and subagent workflows checking the work. Once I had the experience, that way of working was "like 99% successful", by my account [1].
 
 ## Decisions
@@ -54,9 +54,9 @@ The paperwork went the same way. On 4 August one commit deleted 89,635 lines: "1
 
 ## What broke
 
-**The audit the day before go-live.** On the morning of 17 March, the day before the warehouse went live on AnchorFlow, a "comprehensive codebase audit" of 33 fixes went to production at 08:18. I reverted it at 08:32 [22]. The record doesn't say which fix broke what. Thirty-three fixes in one commit could only come out together, which is the case rule 5 was later written for: one concern per commit, so any one can be reverted alone [3].
+**The audit the day before go-live.** On the morning of 17 March, the day before the warehouse went live on AnchorFlow, a "comprehensive codebase audit" of 33 fixes went to production at 08:18. I reverted it at 08:32 [22]. The record doesn't say which fix broke what. Thirty-three fixes in one commit could only come out together; rule 5 now asks for one concern per commit, so any one can be reverted alone [3].
 
-**The tests that never ran.** On 27 July I found the integration tests had never run in CI. The fix records 34 integration call sites across 14 files "that executed nowhere", covering batch finalize, pack-station resume and receiving. When they finally ran they passed, "337s locally on first measure", and from 7 August they gated the deploy, because "a suite that cannot hold a deploy is decorative" [13].
+**The tests that never ran.** On 27 July I found the testcontainer suite "has never run once" in CI: an unset variable made every test skip, and a skip reports green. I wired it in and made it hold the backend deploy. On 7 August I found the rest: 34 integration call sites across 14 files in the services package "that executed nowhere", covering batch finalize, pack-station resume and receiving. They passed, "337s locally on first measure", and they too gated the deploy, because "a suite that cannot hold a deploy is decorative" [13].
 
 ## What it measured
 
