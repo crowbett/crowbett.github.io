@@ -5,7 +5,7 @@
 .stage-in { display: grid; align-items: center; gap: var(--sp-6); width: min(80rem, 100% - 2 * var(--edge)); margin-inline: auto; padding-block: var(--sp-6) calc(var(--sp-7) + 28px); }
 .stage-text { display: grid; gap: var(--sp-4); }
 .stage h1 { max-width: 30em; font: 400 clamp(1.0625rem, 0.95rem + 0.5vw, 1.5rem)/1.4 var(--sans); letter-spacing: -0.01em; color: var(--band-dim); }
-.stage h1 b { display: block; margin-bottom: var(--sp-3); font: 800 clamp(3rem, 2rem + 4vw, 4.5rem)/0.9 var(--display); letter-spacing: -0.05em; color: var(--band-ink); }
+.stage h1 b { display: block; margin-bottom: var(--sp-3); font: 600 clamp(3.25rem, 1.8rem + 5.5vw, 6.5rem)/0.9 var(--display); letter-spacing: -0.04em; color: var(--band-ink); }
 .stage-hook { max-width: 34em; margin: 0; font-size: var(--t-small); color: var(--band-ink); }
 @media (min-width: 40rem) { .stage-hook { font-size: var(--t-body); } }
 .stage-go { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-5); margin: var(--sp-2) 0 0; }
@@ -121,7 +121,7 @@ html:not(.js) :is(.play, .stage-play) { display: none; }
 .work-toc li a { display: flex; align-items: baseline; gap: var(--sp-2); padding: var(--sp-1) var(--sp-3); color: var(--text); text-decoration: none; transition: var(--tr); }
 .work-toc li a:is(:hover, :focus-visible) { background: var(--block); color: var(--on-block); outline-offset: -2px; }
 .work-toc li a:is(:hover, :focus-visible) span { color: inherit; }
-.work-toc b { min-width: 0; overflow: hidden; text-overflow: ellipsis; font: 800 1rem/1.5 var(--display); letter-spacing: -0.02em; }
+.work-toc b { min-width: 0; overflow: hidden; text-overflow: ellipsis; font: 600 1rem/1.5 var(--display); letter-spacing: -0.02em; }
 .toc-n, .toc-l { color: var(--text-3); }
 .toc-l { display: none; margin-left: auto; white-space: nowrap; }
 @media (min-width: 40rem) { .toc-l { display: inline; } }
@@ -136,7 +136,7 @@ html:not(.js) :is(.play, .stage-play) { display: none; }
 .it-text > * { margin: 0; }
 .it-g { font: 400 var(--t-meta)/1.4 var(--sans); letter-spacing: 0; color: var(--band-dim); }
 /* One size for every name: the widest (edgecache, 6.5em) fits beside its number. */
-.it h4 { font: 800 min(clamp(2.75rem, 1.2rem + 6vw, 6.5rem), (100cqi - 2.5rem) / 6.6)/0.88 var(--display); letter-spacing: -0.05em; }
+.it h4 { font: 600 min(clamp(2.75rem, 1.2rem + 6vw, 6.5rem), (100cqi - 2.5rem) / 6.6)/0.88 var(--display); letter-spacing: -0.04em; }
 .it h4 a { display: flex; align-items: baseline; gap: var(--sp-3); color: var(--band-ink); text-decoration: none; }
 .it h4 a:hover .it-name { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.08em; }
 .it-n { font: 400 var(--t-meta)/1 var(--sans); letter-spacing: 0; color: var(--band-dim); font-variant-numeric: tabular-nums; }
@@ -203,7 +203,7 @@ html:not(.js) .dock { display: none; }
 .dock-peek[data-on] { opacity: 1; translate: calc(var(--x, 0px) - 50%) 0; }
 .dock-peek img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 9px; background: var(--screen); }
 .dock-peek img[hidden] { display: none; }
-.dock-peek b { font: 800 1.05rem/1 var(--display); letter-spacing: -0.02em; padding-inline: 4px; }
+.dock-peek b { font: 600 1.05rem/1 var(--display); letter-spacing: -0.02em; padding-inline: 4px; }
 .dock-peek span { padding-inline: 4px; color: var(--band-dim); font: 400 0.8rem/1.35 var(--sans); }
 .js .it-in { padding-bottom: calc(var(--sp-6) + 3.5rem); }
 @media (max-width: 39.99rem) {
@@ -242,7 +242,7 @@ html:not(.js) .all-f { display: none; }
   .card-shot img[data-in] { transition: opacity 500ms var(--ease-in), scale var(--d-spring) var(--spring-soft); }
 }
 @keyframes shimmer { from { translate: -100% 0; } to { translate: 100% 0; } }
-.card h4 { margin: 0; font: 800 clamp(1.5rem, 1.25rem + 0.9vw, 2rem)/1 var(--display); letter-spacing: -0.04em; }
+.card h4 { margin: 0; font: 600 clamp(1.5rem, 1.25rem + 0.9vw, 2rem)/1 var(--display); letter-spacing: -0.04em; }
 .card h4 a { display: flex; align-items: baseline; gap: var(--sp-2); color: var(--text); text-decoration: none; }
 .card h4 a:hover .card-name { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.1em; }
 .card-n { font: 400 var(--t-meta)/1 var(--sans); letter-spacing: 0; color: var(--text-3); font-variant-numeric: tabular-nums; }

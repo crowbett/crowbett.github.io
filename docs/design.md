@@ -4,18 +4,18 @@ How the site looks and behaves. A change that contradicts this file updates it i
 
 ## Feel
 
-- **An instrument panel**: cold paper, black rules, one signal blue, dark screens only where real output runs. Labelled, ruled, exact.
+- **A warm instrument panel**: stone paper, near-black ink, one burnt-orange accent for actions, cobalt for the mechanism in diagrams, dark screens only where real output runs. Labelled, ruled, exact.
 - Made by someone who measures before claiming: data set like data, nothing decorative that is not also information, fast on a cheap phone.
 - **Depth comes from layers that mean something**: a band, a sheet sliding over it, the screens that run real code, glass only where a bar floats over content.
 - References (principles, not pixels): teenage.engineering, oxide.computer, tigerbeetle.com, ciechanow.ski, samwho.dev, jepsen.io, danluu.com.
 
 ## Type
 
-Three self-hosted OFL faces, 24,532 bytes of woff2 in total (measured 2026-11-09), built by `make fonts` (`scripts/fonts.sh`) from google/fonts at a pinned commit, sha256-checked:
+Three self-hosted OFL files from two families, 24,872 bytes of woff2 in total (measured 2026-12-02), built by `make fonts` (`scripts/fonts.sh`) from google/fonts at a pinned commit, sha256-checked:
 
-- `--display`: Archivo Expanded (`wdth 125, wght 800`, 7,752 B). Headings, the name, row names. Tracking −0.03em, −0.05em at h1.
-- `--sans`: Archivo (`wdth 100, wght 400`, 7,704 B). The one voice: prose, nav, keys, labels, metrics, sources, the work index, links, and big numerals (stage dials, the 404 code) with `tabular-nums`. No bold cut; emphasis is colour or the display face.
-- `--mono`: Martian Mono (`wdth 100`, `wght 400-700`, 9,076 B), so 600 in demos and mask labels is real bold. Only code, file paths and live instrument readouts (demo cells and controls, timelines, the terminal); lowercase, no tracking, no uppercase.
+- `--display`: Geist 600 (`geist-600.woff2`, 7,868 B). Headings, the name, row names. Tracking −0.03em, −0.035 to −0.04em at h1.
+- `--sans`: Geist 400 (`geist-400.woff2`, 7,660 B); 500 maps to it. The one voice: prose, nav, keys, labels, metrics, sources, the work index, links, and big numerals (stage dials, the 404 code) with `tabular-nums`. No bold cut; emphasis is colour or the display face.
+- `--mono`: Geist Mono (`wght 400-600`, 9,344 B), so 600 in demos and mask labels is real bold. Only code, file paths and live instrument readouts (demo cells and controls, timelines, the terminal); lowercase, no tracking, no uppercase.
 - Subset, features and axes are in `scripts/fonts.sh` (no hinting, name records kept); licences in `web/assets/fonts/OFL-*.txt`.
 - All preloaded with `font-display: optional`, so nothing swaps in late.
 - `tabular-nums` wherever numbers sit in columns or update live. Prose stops at `--measure: 42rem`.
@@ -34,42 +34,42 @@ Fluid `clamp()` scale from a 360 to a 1280 px viewport (Utopia), so no breakpoin
 
 ## Colour
 
-Named by role; light and dark both first-class; screen tokens are the same in both. site.css writes `oklch()`; the hex is the sRGB each renders as. Contrast measured 2026-10-26 (WCAG 2 relative luminance); brackets are against `bg` / `surface` / `sunken`, or the named ground. `TestTokenContrast` (e2e/quality_test.go) re-measures the pairs from site.css on every run.
+Named by role; light and dark both first-class; screen tokens are the same in both. site.css writes `oklch()`; the hex is the sRGB each renders as. Contrast measured 2026-12-02 (WCAG 2 relative luminance); brackets are against `bg` / `surface` / `sunken`, or the named ground. `TestTokenContrast` (e2e/quality_test.go) re-measures the pairs from site.css on every run.
 
 | Token | Light | Dark | Role |
 |---|---|---|---|
-| `--bg` | `#f2f5f7` | `#0a0d13` | page |
-| `--surface` | `#fcfdfe` | `#12161d` | modules |
-| `--sunken` | `#e4e7ec` | `#1c202a` | code, output wells, index head |
-| `--line` | `#d3d7de` | `#262b34` | decorative hairlines |
-| `--line-strong` | `#a9afb8` | `#3a404c` | panel hairlines and borders |
-| `--rule` | `#101317` | `#4b5361` | key borders, load bar, share-card frames |
-| `--control-line` | `#7a818a` (3.6 / 3.9) | `#747c8a` (4.6 / 4.3) | input borders (3:1 minimum) |
-| `--text` | `#101317` (17.0 / 18.2 / 15.1) | `#e7eaee` (16.1 / 15.0 / 13.5) | body, headings |
-| `--text-2` | `#474c55` (7.9 / 8.5 / 7.0) | `#a9afba` (8.8 / 8.2 / 7.4) | ledes, taglines, diagram ink |
-| `--text-3` | `#5a606a` (5.8 / 6.2 / 5.1) | `#8f96a3` (6.5 / 6.1 / 5.5) | labels, sources |
-| `--accent` | `#2b3bd6` (7.1 / 7.7 / 6.3) | `#919ffc` (7.9 / 7.4 / 6.6) | blue ink: links |
-| `--accent-hover` | `#1f2aa8` (9.8 / 10.5) | `#b3bcfb` (10.6 / 9.9) | link hover |
-| `--accent-tint` | `#dfe4fc` | `#1e2350` | wash behind accent in demo UIs (accent on it 6.2 / 6.1) |
-| `--block` | `#2b3bd6` (7.1 on bg) | `#354edb` (3.0 on bg) | blue fill: plates, filled keys, hovered row |
-| `--block-hover` | `#1f2aa8` | `#4765e8` | filled key hover |
-| `--on-block` | `#ffffff` (7.8 / 10.7 hover) | `#ffffff` (6.4 / 4.9 hover) | text and drawings on blocks |
-| `--signal` | `#bd330b` (5.2 / 5.6) | `#fe7249` (7.2 / 6.7) | vermilion: the mechanism, mask accents |
+| `--bg` | `#f5f4f0` | `#0e0d0b` | page |
+| `--surface` | `#fdfcfa` | `#171614` | modules |
+| `--sunken` | `#eae8e3` | `#21201d` | code, output wells, index head |
+| `--line` | `#dedbd5` | `#2d2b27` | decorative hairlines |
+| `--line-strong` | `#b9b3ab` | `#44413c` | panel hairlines and borders |
+| `--rule` | `#1b1916` | `#58554f` | key borders, load bar, share-card frames |
+| `--control-line` | `#827c74` (3.7 / 4.0) | `#817d75` (4.7 / 4.4) | input borders (3:1 minimum) |
+| `--text` | `#1b1916` (15.9 / 17.1 / 14.3) | `#edebe7` (16.3 / 15.2 / 13.7) | body, headings |
+| `--text-2` | `#524e48` (7.5 / 8.1 / 6.7) | `#b9b5ae` (9.5 / 8.9 / 8.0) | ledes, taglines, diagram ink |
+| `--text-3` | `#65615a` (5.6 / 6.0 / 5.0) | `#a09c95` (7.1 / 6.7 / 6.0) | labels, sources |
+| `--accent` | `#b03b00` (5.5 / 5.9) | `#f6985d` (8.8 / 8.3) | orange ink: links |
+| `--accent-hover` | `#8b2a00` (7.8 / 8.4) | `#f8ba8b` (11.4 / 10.7) | link hover |
+| `--accent-tint` | `#fbe5d6` | `#422213` | wash behind accent (active nav, rail) |
+| `--block` | `#ba3a00` | `#be4400` | orange fill: primary keys, Email, plates |
+| `--block-hover` | `#952c00` | `#a13300` | filled key hover |
+| `--on-block` | `#ffffff` (5.7 / 8.0 hover) | `#ffffff` (5.2 / 7.0 hover) | text and drawings on blocks |
+| `--signal` | `#2055be` (6.1 / 6.6) | `#77a5fb` (7.9 / 7.4) | cobalt: the mechanism in diagrams, mask accents |
 | `--live` | `#106b41` (6.0 / 6.4 / 5.3) | `#50cf8a` (9.8 / 9.2 / 8.2) | lamps for live things only |
 | `--live-tint` | `#dbeee3` | `#10271b` | lamp halo |
 | `--danger` | `#b41b39` (6.0 / 6.5 / 5.5 on tint) | `#f87584` (7.3 / 6.8 / 6.0 on tint) | errors only (crimson, never the signal) |
 | `--danger-tint` | `#fce5e6` | `#39161a` | error panel ground |
-| `--screen` | `#0b0d10` | `#060709` | stage, panel and project screens |
-| `--screen-ink` | `#dde3e8` (15.1) | `#dde3e8` (15.6) | screen text |
-| `--screen-dim` | `#8b96a2` (6.5) | `#8b96a2` (6.7) | screen axis labels |
+| `--screen` | `#0e0d0b` | `#070605` | stage, panel and project screens |
+| `--screen-ink` | `#e6e4df` | `#e6e4df` | screen text |
+| `--screen-dim` | `#9c9890` | `#9c9890` | screen axis labels |
 | `--screen-ok` | `#60e09b` (11.7) | `#60e09b` (12.1) | allowed bars |
 | `--screen-signal` | `#fb6b44` (6.8 / 6.0) | `#fb6b44` (7.0 / 6.0) | limit line, attack label (on screen / attack) |
-| `--deny` | `#66717d` (3.9 / 3.5) | `#66717d` (4.1 / 3.5) | denied bars (on screen / attack) |
+| `--deny` | `#75716a` | `#75716a` | denied bars |
 | `--attack` | `#2a1410` | `#2a1410` | attack band on the screen |
 | `--band` | `--surface` | `--screen` | home stage, reel panels, numbers head, 404 |
 | `--band-ink` / `--band-dim` / `--band-signal` | `--text` / `--text-2` / `--signal` | `--screen-ink` / `--screen-dim` / `--screen-signal` | text on the band |
 
-- Signal blue is the one interface colour (ink `--accent`, fill `--block`). Vermilion marks the mechanism, green means live, crimson means error; nothing else.
+- Burnt orange is the one interface colour (ink `--accent`, fill `--block`). Cobalt (`--signal`) marks the mechanism, green means live, crimson means error; nothing else.
 - `--line` is decorative; a control boundary needs ≥ 3:1 against its ground (WCAG 1.4.11).
 - Theme follows `prefers-color-scheme`, or the header switch.
 - The band follows the theme; the screens on it (the stage picture, reel clips, code, the terminal) stay dark in both, framed by `--lift`. The project head stays a dark screen.
@@ -143,7 +143,7 @@ For: every demo running at once, to browse by eye (`templates/live.html`, `web/a
 
 ## Navigation
 
-- **Rail** (`web/assets/rail.css`, `rail.js`): from 64rem a fixed column down the left edge, the brand icon and then Work, each project group (its icon and short name), Live and Numbers. The page's own section is marked; on home the group in view is marked as you scroll. Pointing at or focusing a group opens its projects beside it, each with its poster, a live tag and its tagline, built from `/search.json` on first use so no page carries the list. Under 64rem a Sections key left of the brand opens the same rail as a drawer with every group's projects; Escape, the scrim or a link closes it, and the page behind is inert while it is open.
+- **Header** (`templates/layout.html`, site.css): one glass bar. The brand mark and name, the four sections (Home, Work, Cases, Numbers) as a segmented control with the current one raised, then Search, the terminal, the theme switch and an Email key. Under 56rem the sections fold into a `<details>` menu; under 30rem Search becomes an icon and Email moves to the footer.
 - **Search key** in the top bar opens the command palette (web/assets/palette.js, loaded on first use; `/search.json` from the build). ⌘K, Ctrl+K or `/` anywhere. Without JS it is a link to the home index. The key label has a fixed box, so filling it in moves nothing.
 - **Palette**: a modal `<dialog>` with a combobox over a listbox. "This page" actions first (run the demo, full screen, previous / next, work index), then projects with their diagram, language, group and a live or source label, then Contact (copy or write an email), so ⌘K then Enter never copies the email. A `--block` "Go to" plate heads it like a demo frame; the backdrop is flat `--bg` at 88%, no blur or shadow. Title hits rank first; a subsequence matches too ("rlim" finds ratelimitd).
 - **Keys sheet** (web/assets/keys.js): `?`, the footer's "Keyboard shortcuts" (hidden where nothing hovers) or the palette opens every shortcut in the palette's frame, grouped by where it works.

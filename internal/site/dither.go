@@ -25,7 +25,7 @@ type MaskSize struct {
 var MaskSizes = []MaskSize{{"s", 112, 54, false}, {"l", 224, 108, true}}
 
 // MaskDeps are the files a mask sheet loads besides its own HTML.
-var MaskDeps = []string{"web/assets/fonts/martian-mono.woff2"}
+var MaskDeps = []string{"web/assets/fonts/geist-mono.woff2"}
 
 // maskTone is the grey that node fills dither to.
 const maskTone = template.CSS("#d4d4d4")

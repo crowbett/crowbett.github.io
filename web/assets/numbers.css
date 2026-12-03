@@ -4,7 +4,7 @@
 .nums-in > * { margin: 0; }
 .nums .crumb { font-size: var(--t-meta); color: var(--band-dim); }
 .nums .crumb a { color: var(--band-ink); }
-.nums h1 { font-size: var(--t-h1); line-height: 0.88; letter-spacing: -0.05em; color: var(--band-ink); }
+.nums h1 { font-size: var(--t-h1); line-height: 0.88; letter-spacing: -0.04em; color: var(--band-ink); }
 .nums .lede { max-width: 36em; font-size: var(--t-lede); line-height: 1.4; color: var(--band-dim); text-wrap: balance; }
 
 .nums .sheet { position: relative; margin-top: -28px; border-radius: 28px 28px 0 0; background: var(--bg); box-shadow: var(--band-edge); }

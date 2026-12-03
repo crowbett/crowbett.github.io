@@ -5,7 +5,7 @@ main:has(> .wall) { width: auto; }
 .wall-in > * { margin: 0; }
 .wall .crumb { font-size: var(--t-meta); color: var(--band-dim); }
 .wall .crumb a { color: var(--band-ink); }
-.wall h1 { font-size: var(--t-h1); line-height: 0.88; letter-spacing: -0.05em; color: var(--band-ink); }
+.wall h1 { font-size: var(--t-h1); line-height: 0.88; letter-spacing: -0.04em; color: var(--band-ink); }
 .wall .lede { max-width: 36em; font-size: var(--t-lede); line-height: 1.4; color: var(--band-dim); text-wrap: balance; }
 .wall-note { display: grid; max-width: 36em; font-size: var(--t-small); line-height: 1.5; color: var(--band-dim); }
 .wall-note > span { grid-area: 1 / 1; }

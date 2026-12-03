@@ -5,9 +5,9 @@
 <meta charset="utf-8">
 <link rel="stylesheet" href="/assets/site.css">
 <style>
-@font-face { font-family: "OG Sans"; src: url("/assets/fonts/archivo-400.woff2") format("woff2"); font-weight: 400; font-display: block; }
-@font-face { font-family: "OG Display"; src: url("/assets/fonts/archivo-expanded-800.woff2") format("woff2"); font-weight: 800; font-display: block; }
-@font-face { font-family: "OG Mono"; src: url("/assets/fonts/martian-mono.woff2") format("woff2"); font-weight: 400 700; font-display: block; }
+@font-face { font-family: "OG Sans"; src: url("/assets/fonts/geist-400.woff2") format("woff2"); font-weight: 400; font-display: block; }
+@font-face { font-family: "OG Display"; src: url("/assets/fonts/geist-600.woff2") format("woff2"); font-weight: 600 900; font-display: block; }
+@font-face { font-family: "OG Mono"; src: url("/assets/fonts/geist-mono.woff2") format("woff2"); font-weight: 400 700; font-display: block; }
 :root { --sans: "OG Sans", sans-serif; --display: "OG Display", sans-serif; --mono: "OG Mono", monospace; }
 html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
 .og { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) 452px; grid-template-rows: auto 1fr; gap: 0 56px; width: 1200px; height: 630px; padding: 0 64px 56px; }
@@ -21,7 +21,7 @@ html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
 .og .led::before { width: 12px; height: 12px; }
 .og-fig { align-self: stretch; display: grid; place-items: center; border: 2px solid var(--rule); }
 .og-fig .dm { width: 448px; height: 216px; --m: var(--ml); }
-.og .og-mark { margin: 0 0 0 -8px; font: 800 240px/0.8 var(--display); letter-spacing: -0.055em; }
+.og .og-mark { margin: 0 0 0 -8px; font: 600 240px/0.8 var(--display); letter-spacing: -0.055em; }
 .og.home .og-tag { max-width: 34em; margin-top: 28px; font-size: 26px; }
 .og-strip { align-self: end; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); border: 2px solid var(--rule); }
 .og-strip div { display: grid; place-items: center; height: 84px; }
