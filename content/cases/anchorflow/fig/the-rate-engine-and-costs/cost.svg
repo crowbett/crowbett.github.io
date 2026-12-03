@@ -1,0 +1,49 @@
+<svg viewBox="0 0 720 300" role="img" aria-labelledby="fig-the-rate-engine-and-costs-cost-t fig-the-rate-engine-and-costs-cost-d">
+<title id="fig-the-rate-engine-and-costs-cost-t">Average cost of a label, Priority Mail against Ground Advantage, March to August 2026</title>
+<desc id="fig-the-rate-engine-and-costs-cost-d">Priority Mail: 2026-03 15.61, 2026-04 18.06, 2026-05 17.08, 2026-06 11.93, 2026-07 19.16, 2026-08 32.72; Ground Advantage: 2026-03 7.82, 2026-04 7.77, 2026-05 7.55, 2026-06 8.52, 2026-07 7.45, 2026-08 8.41.</desc>
+<line class="s-faint" x1="64" y1="260.0" x2="704" y2="260.0"/>
+<text class="t-dim t-mono end" x="58" y="264.0">0</text>
+<line class="s-faint" x1="64" y1="207.0" x2="704" y2="207.0"/>
+<text class="t-dim t-mono end" x="58" y="211.0">10</text>
+<line class="s-faint" x1="64" y1="154.0" x2="704" y2="154.0"/>
+<text class="t-dim t-mono end" x="58" y="158.0">20</text>
+<line class="s-faint" x1="64" y1="101.0" x2="704" y2="101.0"/>
+<text class="t-dim t-mono end" x="58" y="105.0">30</text>
+<line class="s-faint" x1="64" y1="48.0" x2="704" y2="48.0"/>
+<text class="t-dim t-mono end" x="58" y="52.0">40</text>
+<text class="t-dim t-mono" x="64" y="34">$</text>
+<rect class="f-acc" x="78.9" y="177.3" width="36.4" height="82.7" data-tip="Mar: $15.61 Priority Mail"/>
+<text class="t-2 t-mono end" x="115.3" y="171.3">$15.61</text>
+<rect class="f-sig" x="117.3" y="218.6" width="36.4" height="41.4" data-tip="Mar: $7.82 Ground Advantage"/>
+<text class="t-2 t-mono" x="117.3" y="212.6">$7.82</text>
+<text class="t-dim t-mono mid" x="117.3" y="278">Mar</text>
+<rect class="f-acc" x="185.6" y="164.3" width="36.4" height="95.7" data-tip="Apr: $18.06 Priority Mail"/>
+<text class="t-2 t-mono end" x="222.0" y="158.3">$18.06</text>
+<rect class="f-sig" x="224.0" y="218.8" width="36.4" height="41.2" data-tip="Apr: $7.77 Ground Advantage"/>
+<text class="t-2 t-mono" x="224.0" y="212.8">$7.77</text>
+<text class="t-dim t-mono mid" x="224.0" y="278">Apr</text>
+<rect class="f-acc" x="292.3" y="169.5" width="36.4" height="90.5" data-tip="May: $17.08 Priority Mail"/>
+<text class="t-2 t-mono end" x="328.7" y="163.5">$17.08</text>
+<rect class="f-sig" x="330.7" y="220.0" width="36.4" height="40.0" data-tip="May: $7.55 Ground Advantage"/>
+<text class="t-2 t-mono" x="330.7" y="214.0">$7.55</text>
+<text class="t-dim t-mono mid" x="330.7" y="278">May</text>
+<rect class="f-acc" x="398.9" y="196.8" width="36.4" height="63.2" data-tip="Jun: $11.93 Priority Mail"/>
+<text class="t-2 t-mono end" x="435.3" y="190.8">$11.93</text>
+<rect class="f-sig" x="437.3" y="214.8" width="36.4" height="45.2" data-tip="Jun: $8.52 Ground Advantage"/>
+<text class="t-2 t-mono" x="437.3" y="208.8">$8.52</text>
+<text class="t-dim t-mono mid" x="437.3" y="278">Jun</text>
+<rect class="f-acc" x="505.6" y="158.5" width="36.4" height="101.5" data-tip="Jul: $19.16 Priority Mail"/>
+<text class="t-2 t-mono end" x="542.0" y="152.5">$19.16</text>
+<rect class="f-sig" x="544.0" y="220.5" width="36.4" height="39.5" data-tip="Jul: $7.45 Ground Advantage"/>
+<text class="t-2 t-mono" x="544.0" y="214.5">$7.45</text>
+<text class="t-dim t-mono mid" x="544.0" y="278">Jul</text>
+<rect class="f-acc" x="612.3" y="86.6" width="36.4" height="173.4" data-tip="Aug: $32.72 Priority Mail"/>
+<text class="t-2 t-mono end" x="648.7" y="80.6">$32.72</text>
+<rect class="f-sig" x="650.7" y="215.4" width="36.4" height="44.6" data-tip="Aug: $8.41 Ground Advantage"/>
+<text class="t-2 t-mono" x="650.7" y="209.4">$8.41</text>
+<text class="t-dim t-mono mid" x="650.7" y="278">Aug</text>
+<line class="s-line" x1="64" y1="260" x2="704" y2="260"/>
+<rect class="f-acc" x="404" y="12" width="12" height="12"/><text class="t-2" x="422" y="22">Priority Mail</text>
+<rect class="f-sig" x="554" y="12" width="12" height="12"/><text class="t-2" x="572" y="22">Ground Advantage</text>
+
+</svg>
