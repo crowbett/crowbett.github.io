@@ -32,7 +32,7 @@
 .project-head .crumb { color: var(--screen-dim); }
 .project-head .crumb a { color: var(--screen-ink); }
 .project-head h1.long { font-size: calc(var(--t-h1) * 0.84); }
-.project-head h1 { padding-block: var(--sp-2) var(--sp-3); font-size: var(--t-h1); line-height: 0.88; letter-spacing: -0.05em; text-indent: -0.04em; overflow-wrap: anywhere; color: var(--screen-ink); }
+.project-head h1 { padding-block: var(--sp-2) var(--sp-3); font-size: var(--t-h1); line-height: 0.88; letter-spacing: -0.04em; text-indent: -0.04em; overflow-wrap: anywhere; color: var(--screen-ink); }
 .ph-text { display: grid; gap: var(--sp-5); align-content: start; }
 .ph-text > * { margin: 0; }
 .project-head .lede { max-width: 32em; font-size: var(--t-lede); line-height: 1.4; color: var(--screen-dim); text-wrap: balance; }
@@ -132,7 +132,7 @@
 .pg-shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: scale var(--d-spring) var(--spring-soft); }
 .pg-shot .dm { scale: 1; }
 .pg-k { font: 400 var(--t-label)/1.4 var(--mono); color: var(--text-3); }
-.pg-t { font: 800 clamp(1.125rem, 1rem + 0.5vw, 1.5rem)/1 var(--display); letter-spacing: -0.03em; }
+.pg-t { font: 600 clamp(1.125rem, 1rem + 0.5vw, 1.5rem)/1 var(--display); letter-spacing: -0.03em; }
 .pager [rel=prev] .pg-k::before { content: "← "; }
 .pager [rel=next] { text-align: end; }
 .pager [rel=next] .pg-k::after { content: " →"; }
