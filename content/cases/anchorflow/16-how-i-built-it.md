@@ -33,7 +33,7 @@ The rules were not there on day one. The first `CLAUDE.md` was a project overvie
 - **2 May.** One rules file became 11, each sitting beside the code it governed: the migrations folder got its own rules, the repository layer its own, and so on [9].
 - **10 June.** A former colleague who had left about a year earlier came back, learned the system and worked under me. I reviewed and merged their pull requests [1]. The repo records the switch: a two-developer onboarding pass, and a review gate on `main` [10]. Their 25 commits landed between 2026-06-10 and 2026-07-15 [11].
 - **15 July.** "Inference is not measurement" became rule #1, and the old first rule moved to #2 [12]. It went to the top because, in my experience, the model loves to assume and make stuff up: it fills a gap with something that sounds right [1]. The rule makes every claim say where it came from: what was run, what was read, and what is a guess [3].
-- **1 September.** The busiest day in the history: 247 commits, 246 of them from 20 distinct Claude Code sessions [14]. They ran in parallel and spread over about 20 hours, with review agents and subagent workflows checking the work. Once I had the experience, that way of working was "like 99% successful", by my account [1].
+- **1 September.** The busiest day in the history: 247 commits from 20 distinct Claude Code sessions [14]. They ran in parallel and spread over about 20 hours, with review agents and subagent workflows checking the work, by my account [1].
 
 ## Decisions
 
@@ -82,7 +82,7 @@ My last day was 8 September 2026. I wrote the handoff the next morning, 9 Septem
 
 ## Sources
 
-1. My own account, recorded 2026-12-02 — not a measurement. Claude Code used throughout; the plan was mine; Python to Go on a developer friend's advice; co-managing the floor; the model "loves to assume and make stuff up"; 1 September spread over about 20 hours, "like 99% successful"; rough at the start, fine once I learned to roll out mid-shift; a former colleague who had left about a year earlier, whose pull requests I reviewed and merged; what I am proudest of.
+1. My own account, recorded 2026-12-02 — not a measurement. Claude Code used throughout; the plan was mine; Python to Go on a developer friend's advice; co-managing the floor; the model "loves to assume and make stuff up"; 1 September spread over about 20 hours; rough at the start, fine once I learned to roll out mid-shift; a former colleague who had left about a year earlier, whose pull requests I reviewed and merged; what I am proudest of.
 2. `anchorflow` main history — commits on 175 of the 225 days from 2026-01-27 to 2026-09-08, in 1,651 distinct clock-hours (author time), measured 2026-12-02 by `git log`
 3. `anchorflow` CLAUDE.md@4460c5f9e — "main auto-deploys to production" (line 7); rule 1 "Do NOT present INFERENCE as MEASUREMENT" (13); rule 4 verify before claiming (21); rule 5 one concern per commit, "so any one can be reverted alone" (27); rule 6 DRY-RUN before destructive SQL (30); rule 7 fail loud at boundaries (34)
 4. `anchorflow` e0ca18220 MIGRATION_PLAN.md — first commit, "Labels must print BEFORE picking", 2026-01-27
@@ -95,7 +95,7 @@ My last day was 8 September 2026. I wrote the handoff the next morning, 9 Septem
 11. `anchorflow` main history — 25 commits by the second contributor, 2026-06-10 to 2026-07-15, measured 2026-12-02 by `git log`
 12. `anchorflow` 58ab5382c — "Inference is not measurement" added as rule #1, 2026-07-15
 13. `anchorflow` f83a4898a, 661e05d8c — the integration suite "has never run once" (2026-07-27); 34 call sites across 14 files, 337s locally, gating the backend deploy (2026-08-07)
-14. `anchorflow` main history — 247 commits on 2026-09-01, 246 with a Claude Code session footer from 20 distinct sessions, measured 2026-12-02 by `git log`
+14. `anchorflow` main history — 247 commits on 2026-09-01 from 20 distinct Claude Code sessions, measured 2026-12-02 by `git log`
 15. `anchorflow` 729b39332, bd62dac3e — the production-hours deploy gate written into the rules 2026-05-02 and removed 2026-05-13
 16. `anchorflow` 7d70cd52b — the boot reclaim waits for the previous replica to drain, 2026-09-01
 17. `anchorflow` b461ace80 — rule 5 moves from the deploy to the commit; August 2026: 693 pushes to main, $237 in Actions minutes, 2026-09-01

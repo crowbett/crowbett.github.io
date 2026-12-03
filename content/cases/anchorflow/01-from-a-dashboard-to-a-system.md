@@ -19,7 +19,7 @@ The key was not purely read-only. In January the alpha pushed customer service's
 
 By my account, a developer friend told me Python wasn't ideal for this backend and to use Go, and I soon found out why [1]. The Python app's last weeks raised the Gunicorn timeout to 300 seconds and fell back to polling because "Railway doesn't support WebSocket upgrade" [4]. On 5 January I began the Go rewrite against the same database; its first commit claims 104 API routes ported [5], and by my account it took about two days [1]. Its README, doc-claimed, put one kiosk endpoint at about 4 ms against 45 ms in Python, and memory at about 30 MB against 200 MB [5].
 
-By my account the priority wall is what convinced management: priority had been someone's full-time job and became a five-minute task. That, and how quickly the app had come together, led the company to negotiate an API-only ShipStation/ShipEngine plan at about $9k a year, and around 1 February to ask whether I could build the real system. I said yes [1].
+By my account the alpha's priority wall was what convinced management: priority had been someone's full-time job and became a five-minute task. That, and how quickly the app had come together, led the company to negotiate an API-only ShipStation/ShipEngine plan at about $9k a year, and around 1 February to ask whether I could build the real system. I said yes [1].
 
 I had already started. AnchorFlow's first commit restates the alpha's bugs as requirements: "Sync lag (labels print before orders appear in system)", "Ghost orders stuck in 'ready' status", "Labels must print BEFORE picking (causes verification issues)" [10]. By my account the plan was mine alone, and it was not a migration: the Go alpha "was left in the dust", and for weeks I mapped the new backend by myself against the ShipStation API's specs [1]. The alpha kept running beside it. Its last commit, a kiosk fix, is dated 25 March, the 831st since the rewrite began [9].
 
@@ -37,7 +37,7 @@ The first plan ran five phases over ten weeks, ending with "Parallel run with Sh
 
 In March, 2,293 orders were labelled in AnchorFlow and 7,029 elsewhere. In April it was 54,933 against 16,660. From May to August the monthly count labelled elsewhere was 55, 49, 87 and 12, against 68,981, 60,364, 61,364 and 48,786 in AnchorFlow [22].
 
-Changes went out fast even then: on 17 March, the day before go-live, one commit of 33 audit fixes went out at 08:18 and was reverted at 08:32 [18], a story [chapter 16](../how-i-built-it/) tells in full.
+On 17 March, the day before go-live, one commit of 33 audit fixes reached production at 08:18 and was reverted at 08:32 [18], a story [chapter 16](../how-i-built-it/) tells in full.
 
 ## The data model
 
@@ -49,7 +49,7 @@ A week before go-live I partitioned `orders` by month on `created_at`, then `ord
 
 ### Go, chi and pgx, and most of the plan dropped
 
-The 27 January plan named PostgreSQL 16, Redis, Asynq, sqlc, React 18 with Vite, a Hetzner or DigitalOcean VPS, and BoxHero for inventory. Its `go.mod` required only chi and pgx [10]. Within a week the frontend became Next.js as its own service and the hosting became Railway [11]. sqlc and Asynq never shipped [13]. The repo records no comparison with another language; my reason was the alpha, where by my account Go's advantages showed within days [1]. The core held: at the end `go.mod` read Go 1.27.0, chi v5.3.2 and pgx v5.10.0 [13].
+The 27 January plan named PostgreSQL 16, Redis, Asynq, sqlc, React 18, a Hetzner or DigitalOcean VPS, and BoxHero for inventory. Its `go.mod` required only chi and pgx [10]. Within a week the frontend became Next.js as its own service and the hosting became Railway [11]. sqlc and Asynq never shipped [13]. The repo records no comparison with another language; my reason was the alpha, where by my account Go's advantages showed within days [1]. The core held: at the end `go.mod` read Go 1.27.0, chi v5.3.2 and pgx v5.10.0 [13].
 
 ### Shadow mode per store, not per org
 

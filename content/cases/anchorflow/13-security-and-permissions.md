@@ -25,7 +25,7 @@ The history has the timeline:
 - **07:01 to 10:03.** 16 new passwords were set through the migration path as the shift started [9].
 - **13:45 and 13:46.** Clerk ripped out of the backend and the frontend, 6,565 and 2,848 lines deleted; the Clerk key had already been removed from production [10].
 
-Sessions became opaque tokens, stored hashed [6] and checked in the database on every request [27]. Under Clerk a revoked person kept working until their token expired: on 19 August I worked out that window as 20 minutes ("fire someone at 9:00 and their pack station still buys labels until 9:20") and cut it to 3 [11]. The same afternoon I mounted an OAuth 2.1 authorization server so the MCP clients could sign in as a person [30]; [chapter 14](../the-ai-agent-and-mcp/) tells that part.
+Sessions became opaque tokens, stored hashed [6] and checked in the database on every request [27]. Under Clerk a revoked person kept working until their token expired: on 19 August I worked out that window as 20 minutes ("fire someone at 9:00 and their pack station still buys labels until 9:20") and cut it to 3 [11]. On the afternoon of 25 August I mounted an OAuth 2.1 authorization server so the MCP clients could sign in as a person [30]; [chapter 14](../the-ai-agent-and-mcp/) tells that part.
 
 ::figure
 

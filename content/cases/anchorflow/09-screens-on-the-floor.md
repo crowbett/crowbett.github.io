@@ -19,7 +19,7 @@ The home dashboard was the first screen everyone saw, and I kept rebuilding it: 
 - **June.** Tiles you could drag and pin, and the one-day wallboard mode. On 30 June I removed the drag-and-drop for a static KPI grid [7].
 - **4 August.** The command centre that lasted, built from one open-orders pass "so no two bands can disagree". It ran for admins for a day, then went to everyone, because "Two live dashboards would mean two sets of numbers to keep honest" [10].
 
-The rule was there from 4 August [10], and by the handoff the page was two objects, a table of stores and a shipped trend, under a header that still carries it: "No named people anywhere — per-person output lives on the Team tab only." [11] Three days later the names went somewhere else: the wall.
+From 4 August [10] the dashboard kept names off, and by the handoff the page was two objects, a table of stores and a shipped trend, under a header that still carries the rule: "No named people anywhere — per-person output lives on the Team tab only." [11] Three days later the names went somewhere else: the wall.
 
 ## The wall, round by round
 
@@ -28,7 +28,7 @@ The repo records the room as "facts about the room and the hardware, not design 
 ::figure
 
 - **7 August.** A dark ranked table that drew its own liveness lamp, "because a wall display that silently freezes is worse than one that is obviously broken" [3].
-- **9 August.** One scorecard per packer, because the table put five numbers on every row and "a passer-by had to parse all of them to find the one they came for" [14]. That evening I asked for a light board. The assistant's commit retracted its own earlier comment, "a light board on a wall TV is glare", as "my inference about a room I have never seen, from someone who has" [15]. It is the plainest case of a rule I kept: inference is not measurement.
+- **9 August.** One scorecard per packer, because the table put five numbers on every row and "a passer-by had to parse all of them to find the one they came for" [14]. That evening I asked for a light board. Claude Code's commit retracted its own earlier comment, "a light board on a wall TV is glare", as "my inference about a room I have never seen, from someone who has" [15]. It is the plainest case of a rule I kept: inference is not measurement.
 - **17 to 20 August.** Six looks and five colourways went in as auditions. "Console was on the wall when the call came", and the rest came out, 1,118 lines from one file [16].
 - **20 August.** A generative wall: cards rotating through five slots, each on its own clock, in a look called Pit Wall [17]. The racing metaphor went too far, and that night I asked: "what is a LAP? it's an order. we have never used the word lap." Every racing word came off the glass [18].
 - **21 August.** My verdict that morning was "it just looks like every other dashboard. the goal was 1 of 1". The brief that followed set the method: "MOCK THE REAL OUTPUT first" [13]. I picked a dark umber ground called Asphalt, and the wall's design document was rewritten from the built wall [19].

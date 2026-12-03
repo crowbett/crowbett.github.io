@@ -17,7 +17,7 @@ Letting a model read the floor's data is older than AnchorFlow. On 13 December 2
 
 ## The Slack agent
 
-I built the agent on 8 July. The first commit gave Slack a way in, with a fast path that answers a bare order number without any model and a pilot allowlist that admits nobody when it is empty [7]. The second commit was the agent: a bounded tool-use loop on a Claude model, `claude-sonnet-5`, over the read-only MCP tools, called in-process through the same checks as HTTP. Every question and its tool calls went into an audit table [8].
+I built the agent on 8 July. The first commit gave Slack a way in, with a fast path that answered a bare order number without any model and a pilot allowlist that admitted nobody when it is empty [7]. The second commit was the agent: a bounded tool-use loop on a Claude model, `claude-sonnet-5`, over the read-only MCP tools, called in-process through the same checks as HTTP. Every question and its tool calls went into an audit table [8].
 
 That evening I widened its tools from 10 to 25 and ran an effort sweep. Low effort held the eval at 5.31 s, high took 9.59 s, and medium failed it, 28 of 29. Low shipped, passing 33 of 33 at 5.7 s on average [9]. The next day I fixed five correctness bugs before ten people got access. One was a low-stock tool that flagged full shelves as low; the fix cut its result from 5,292 rows to 1,239 [10].
 
@@ -86,7 +86,7 @@ The durable tool-call log began on 31 August [32]; its first week, eval runs inc
 - Gate each tool by permission before the first connector, not after: until 26 August every connected person reached the write tools [16].
 - Log every tool call from the first day. Connector use before 31 August was never kept [32].
 
-The rule behind that check, that a number has to come from a tool, was the first rule I wrote for working with a model at all: [chapter 16](../how-i-built-it/).
+The rule behind that check, that a number has to come from a tool, is the project's rule #1 applied to the agent: [chapter 16](../how-i-built-it/).
 
 ## Sources
 
@@ -117,7 +117,7 @@ The rule behind that check, that a number has to come from a tool, was the first
 25. `anchorflow` 19dedfca7 — three holes found by a spec review before the authorization server was mounted, 2026-08-25
 26. `anchorflow` 9dae2366a — discovery documents live; S256 only, code flow only, 2026-08-25
 27. `anchorflow` 81e030580 — deploy 5, the last before going live: dynamic registration, off by default, 2026-08-25
-28. `anchorflow` cb8b81c5b — CSP form-action blocked every connector sign-in; shipped 20:16:20 UTC on 2026-08-25, last completed authorization 20:09:20 UTC; fixed 2026-08-26
+28. `anchorflow` cb8b81c5b — CSP form-action blocked every connector sign-in; shipped 20:16:20 UTC on 2026-08-25, last completed authorization 20:09:20 UTC; fixed 2026-08-26 14:31 UTC, about 18 hours later
 29. `anchorflow` 2f3dca755 — on 2026-08-03, 9 packers over 8 weeks spent exactly 8,192 tokens in 69.7 s with no text; cap raised to 32,768, committed 2026-08-04
 30. `anchorflow` final production database, aggregate query of MCP tool calls — 2,990 calls in the week starting 2026-08-31, eval runs included, measured 2026-12-02
 31. `anchorflow` ff88275d0 — the MCP log, begun 2026-08-31, held 2,300 calls across 38 tools, of 61 registered, 2026-09-03

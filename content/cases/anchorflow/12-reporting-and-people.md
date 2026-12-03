@@ -5,7 +5,7 @@ figure: Orders labelled per day, 23 March to 15 September 2026, with the days th
 ---
 On ShippingEasy a report was something I ran for other people. Upper management was not at home in Excel, so when they wanted to know what had shipped, they asked me, and I exported a CSV, waited, and built the answer by hand [1]. In AnchorFlow the year-to-date shipped-products report answered in 87 ms once I precomputed it, down from 5,292 ms, measured on production [2].
 
-The other half of this chapter is people. ShippingEasy could not say who had packed an order [1]. By the end, AnchorFlow named the packer on 319,997 shipped orders, March to 15 September [3], and the people being measured could see their own numbers.
+The other half of this chapter is people. ShippingEasy could not say who had packed an order [1]. By the end, AnchorFlow named the packer on 319,997 of the 382,207 shipped orders in the final database, a total that includes orders labelled outside it [3], and the people being measured could see their own numbers.
 
 ## Before: every report went through Excel
 
@@ -67,7 +67,7 @@ July looks like the best month on every measure: a median of 25.1 hours from ord
 | Shipped products, 30 days | 1,849 ms → 48 ms [2] |
 | Insights → Products query execution | 2,079 ms → 1,189 ms [25] |
 | Low-stock report | 6.3 s → 1.05 s [26] |
-| Shipped orders naming a packer, March to 15 September | 319,997 [3] |
+| Shipped orders naming a packer, of 382,207 in the final database | 319,997 [3] |
 | Units credited to packers, May to September | 543,906 [15] |
 | Stock-only orders, median order to label | 9.4–10.6 h [27] |
 

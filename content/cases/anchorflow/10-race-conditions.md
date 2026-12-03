@@ -17,7 +17,7 @@ At the handoff, the first four stood on the path a person takes, from the pack s
 
 1. **The idempotency key.** Lost responses left packers re-clicking Ship and getting an error for an order that had shipped fine. From 22 June the browser sent one key per ship intent: a repeat in flight (a 120 s marker) got a 409; one after success replayed the first result [10]. It began as best effort: on a Redis error it let the request through, "which on a retried click is a second label". From 1 September it refused with a 503 instead [15].
 2. **The batch check.** On 14 July an office Buy won an order that a backlogged batch driver had not reached yet. The driver then treated that claim as its own, "both flows purchasing concurrently": a near-double purchase. From then on, interactive ship refused while a batch job owned the order, and a failed ship rolled back only `WHERE status='production'`, so a loser could not overwrite a winner's `shipped` [12].
-3. **The claim.** One conditional `UPDATE` moves the order to `production` only while it is still in a shippable status; zero rows affected means someone else won [4][7]. On 25 March I found the batch path "had zero concurrency protection", and a deferred rollback that could hand a failed order back to `ready` for a second request to ship [5]. By 1 April every pack-station path claimed first [6] (the batch-API path later checked the lease per row instead [13]).
+3. **The claim.** One conditional `UPDATE` moved the order to `production` only while it was still in a shippable status; zero rows affected meant someone else won [4][7]. On 25 March I found the batch path "had zero concurrency protection", and a deferred rollback that could hand a failed order back to `ready` for a second request to ship [5]. By 1 April every pack-station path claimed first [6] (the batch-API path later checked the lease per row instead [13]).
 4. **The pack lease, inside the claim.** On 1 September a packer's commit failed, the office fixed the order, a second packer claimed it 27 s later, and the office bought the label while that packer had the box in hand. From then on the claim refused when another pack station held a live lease, for every caller that shared it: the office page, the MCP `ship_order` tool, cart batches and the batch driver [13].
 
 The other three stood on the batch path:
@@ -82,7 +82,7 @@ The fix set `plan_cache_mode = 'force_custom_plan'` with `SET LOCAL`, inside the
 ## What I'd change
 
 - Gate the deploy on the kill test the day I wrote it. It existed from 8 May and first held a deploy on 7 August [18][20].
-- Take row locks in key order from the first transaction that locks more than one row. Its stack trace was in Sentry from 7 August [22].
+- Take row locks in key order from the first transaction that locks more than one row. The deadlock's stack trace was in Sentry from 7 August [22].
 - Fail closed from day one on anything that spends money. The idempotency guard let requests through on a Redis error from June to September [10][15].
 
 The batch driver was one of the jobs that ran with nobody watching; the rest are in [chapter 11](../what-ran-without-a-human/).

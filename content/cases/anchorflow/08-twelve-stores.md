@@ -19,7 +19,7 @@ On the morning of 12 March, the week before go-live, I wrote a design to replace
 
 At 13:05 the next day a new design appeared, a rebuild, with the line "Replaces: ShipEngine Order Sources approach (removed)". Within about an hour the Shopify client was back from git history and the vendor's order-source code was gone [10]. The commits record no reason. By my account, the vendor's Shopify order source was poor, and a full Shopify module of our own could be tailored to how the company worked. Restoring it "ended up being the right choice" [1].
 
-The tailoring shows in what the module became: by 1 September `shopify_sync.go` was 4,281 lines and the most-churned file in the repository, with 83 touches since June. I split it into nine files by what it did: order ingest, bundle expansion, product sync, webhook registration, fulfilment writeback, reconciliation, digital-line fulfilment, and importing orders shipped elsewhere [11].
+The tailoring shows in what the module became: by 1 September `shopify_sync.go` was 4,281 lines and the most-churned file in the repository, with 83 touches since June. I split it into nine files by what it did, among them order ingest, bundle expansion, product sync, webhook registration, fulfilment writeback, reconciliation, digital-line fulfilment, and importing orders shipped elsewhere [11].
 
 ## One order, exactly once
 
@@ -53,7 +53,7 @@ On 3 June I connected WooCommerce as a second platform on the same `stores` and 
 
 ### Twin subscriptions
 
-On five stores, every order update on the busiest path was processed twice. Webhook registration was create-only: it asked which topics a store was missing, never how many it had. Eight duplicate subscription rows built up across five stores between 18 March and 27 May, each a live Shopify subscription delivering in parallel with its twin [25]. Each twin has its own id, so the delivery-id ledger saw two different deliveries and processed both. Measured on 18 August across those five stores: 62,831 deliveries in 24 hours, 35,127 of them (55.9%) arriving under a second after the previous delivery of the same store and topic, against 0-31% for the stores holding a single subscription [26].
+On five stores, every order update on the busiest path was processed twice. Webhook registration was create-only: it asked which topics a store was missing, never how many it had. Eight duplicate subscription rows built up across five stores between 18 March and 27 May, each a live Shopify subscription delivering in parallel with its twin [25]. Each twin had its own id, so the delivery-id ledger saw two different deliveries and processed both. Measured on 18 August across those five stores: 62,831 deliveries in 24 hours, 35,127 of them (55.9%) arriving under a second after the previous delivery of the same store and topic, against 0-31% for the stores holding a single subscription [26].
 
 Registration was changed to delete extras and keep the original [25], migration 390 put a unique index on store and topic [26], and the subscription audit moved to run at boot: it had been a bare six-hour ticker that every deploy reset, so on a day with five deploys it never ran. "A repair that only runs when nobody deploys is not a scheduled repair." [27] The repository holds no measurement after the fix.
 

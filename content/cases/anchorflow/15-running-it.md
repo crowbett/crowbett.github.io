@@ -5,7 +5,7 @@ figure: The one path a commit took to production, the nets added around it and w
 ---
 AnchorFlow ran on Railway with no staging environment. Every commit to main that passed CI went straight to the system the floor was working in, and in August 2026 there were 693 pushes to main [1]. Hosting usually cost about $50–70 a month, by my account [2].
 
-The net I built to rescue skipped deploys caused two incidents of its own, and every backup tier I could test failed once before I trusted it. This chapter covers those nets, the move to Postgres 18, the backups, the audit I ran before leaving, and the handoff.
+The net I built to rescue skipped deploys caused two incidents of its own, and two of the three backup tiers failed once before I trusted them. This chapter covers those nets, the move to Postgres 18, the backups, the audit I ran before leaving, and the handoff.
 
 ## Before: nothing to run
 
@@ -63,7 +63,7 @@ The first net, on 22 May, had CI post its own success statuses to break a Railwa
 
 ## The audit and the handoff
 
-On 1 September I ran a read-only audit of the operational surface: findings first, then each accepted fix as its own commit. The fixes went live on 2 September as 25 commits [30]. Its first finding, that Sentry had received nothing since 20 August, came from the audit, not an alert [30]; [chapter 11](../what-ran-without-a-human/) tells why nothing noticed, and how panics in 33 loops were made to recover per tick. Boot was fatal without Redis, and the backend's restart policy gave up after three tries; from then on it restarted always [31].
+On 1 September I ran a read-only audit of the operational surface: findings first, then each accepted fix as its own commit. The fixes went live on 2 September as 25 commits [30]. Its first finding was that Sentry had received nothing since 20 August, and no alert had said so [30]; [chapter 11](../what-ran-without-a-human/) tells why nothing noticed, and how panics in 33 loops were made to recover per tick. Boot was fatal without Redis, and the backend's restart policy gave up after three tries; from then on it restarted always [31].
 
 On 9 September I filed every open gap as an issue, deleted twelve dead Actions secrets, and wrote down one deadline: on 1 December Railway would stop honouring the config file that carries the backup schedule, and "a silently unscheduled backup is the worst failure this system has" [9]. The CI runbook's on-call section still reads "Currently: nobody. Solo dev." [32]
 

@@ -49,7 +49,7 @@ Then the opposite guard: a CS order should not become production demand by accid
 
 ### Wrap ReturnGO instead of replacing it
 
-On 8 July I scoped returns again. The native module had no rows; 100% of intake came through ReturnGO's portal; and "None of it flows into AnchorFlow; returns are invisible to the WMS." The spec lists what I would not rebuild: the portal, the policy engine, refunds and return labels. "We never touch Shopify's money path." [6] The mirror shipped that night, read-only into ReturnGO [19], and the write and restock paths that followed were "hard-gated OFF" [20]. By 9 July the mirror held 184 returns. The native module never held a row, and through the final database dump of 8 October no stock movement was ever a return [21].
+On 8 July I scoped returns again. The native module had no rows; 100% of intake came through ReturnGO's portal; and "None of it flows into AnchorFlow; returns are invisible to the WMS." The spec lists what I would not rebuild: the portal, the policy engine, refunds and return labels. "We never touch Shopify's money path." [6] The mirror shipped that night, read-only into ReturnGO [19], and the write and restock paths that followed were "hard-gated OFF" [20]. By 9 July the mirror held 184 returns. The native module never held a row, and no stock movement was ever a return [21].
 
 I only mirrored ReturnGO's data and never used AnchorFlow's own returns path; perfecting returns was on my list, but I left first [1]. Of the 331 return lines mirrored by 9 July, 45 were flagged restockable [21]. The reusable ones went back by hand: one of our best pickers restocked them to the shelf, so a same-day order for that product could ship without production making an extra, by my account [1].
 

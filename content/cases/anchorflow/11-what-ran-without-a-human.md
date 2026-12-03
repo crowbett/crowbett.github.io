@@ -65,7 +65,7 @@ Noise showed early. On 5 June a commit removed or narrowed three other checks th
 - `webhook_dlq_depth` counted retries, not stuck orders [25].
 - `stranded_production_orders` was a tripwire meant to stay at zero [29]. Once tripped, its constant key repeated it [24].
 
-In those 30 days `webhook_dlq_depth` fired 1,300 times, `stranded_production_orders` 1,299 and `pipeline_tracker_stale` 692 [24]. The 1 September audit found `webhook_dlq_depth` and `stranded_production_orders` last fired on 28 August, and `pipeline_tracker_stale` gone from the checker [3].
+In the 30 days to 27 August, `webhook_dlq_depth` fired 1,300 times, `stranded_production_orders` 1,299 and `pipeline_tracker_stale` 692 [24]. The 1 September audit found `webhook_dlq_depth` and `stranded_production_orders` last fired on 28 August, and `pipeline_tracker_stale` gone from the checker [3].
 
 ### Sentry went dark, and nothing said so
 

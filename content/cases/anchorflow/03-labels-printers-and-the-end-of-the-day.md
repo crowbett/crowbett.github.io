@@ -20,7 +20,7 @@ Then the moment moved later:
 - **24 February.** Finishing a cart stopped buying labels. The cart went to the pack station, where the packer scanned each tote and bought its label [10].
 - **3 March.** "Orders now import without auto-shipping" [11], before the warehouse went live on 18 March [12].
 - **11 April.** The picker's last scan stopped buying labels: "Labels are ONLY created at the pack station, never during picking" [13]. On 25 March I had formalised that very path, "picker scans last item → auto-buy label", so this reversed my own decision [14].
-- **10 June.** Serial Pack: the label is bought when the packer presses Enter on the one order in their hands [15].
+- **10 June.** Serial Pack: the label was bought when the packer presses Enter on the one order in their hands [15].
 
 ::figure
 
@@ -62,7 +62,7 @@ A single close was only safe with next-day stamping. Once the day's first close 
 
 Version 1.8.0 of the agent updated itself and stopped. "ApplyUpdate called os.Exit(0) which Windows SCM treats as clean stop", so Windows never restarted the service, and "agents that auto-updated never came back online" [41]. On 16 April, version 1.8.1 exited with os.Exit(1) so Windows restarted it, set restart-on-failure at install, and repaired that setting on every start. Stations already dark got a manual PowerShell upgrade script [41].
 
-The updater had a quieter failure too. On 4 August I found that "v1.9.0 and v1.10.0 were published and never reached a single agent" [42]. The installer job ran on Linux and had failed on every tag since at least v1.10.0, so tagging a release published nothing; v1.7.0 to v1.10.0 had been uploaded by hand [43]. No server screen showed a station's version; from then agents reported it when they connected [42].
+The updater had a quieter failure too. On 4 August I found that "v1.9.0 and v1.10.0 were published and never reached a single agent" [42]. The installer job ran on Linux and had failed on every tag, so tagging a release published nothing; v1.7.0 to v1.10.0 had been uploaded by hand [43]. No server screen showed a station's version; from then agents reported it when they connected [42].
 
 ### The printer loop that blinded Sentry
 

@@ -42,7 +42,7 @@ Running the system cost far less than postage.
 
 ### Compare what a label bills, not what it advertises
 
-Every comparison sorted on the base rate; the surcharge field "was parsed and referenced nowhere in the repo" [14]. USPS puts nothing in that field, so the bug cost nothing while we bought USPS only. UPS puts residential, rural and fuel charges there, and they "ran 25-58% of the base on every UPS quote measured" that day [14]. On one 22×10×10 parcel, UPS Ground's base of $7.74 beat Ground Advantage's $11.72, but the billed totals were $12.50 against $11.72 [14]. On base, we would have bought the dearer label and logged a saving.
+Every comparison sorted on the base rate; the surcharge field "was parsed and referenced nowhere in the repo" [14]. USPS puts nothing in that field, so the bug cost nothing while we bought USPS only. UPS puts residential, rural and fuel charges there, and they "ran 25-58% of the base on every UPS quote measured" on 24 August [14]. On one 22×10×10 parcel, UPS Ground's base of $7.74 beat Ground Advantage's $11.72, but the billed totals were $12.50 against $11.72 [14]. On base, we would have bought the dearer label and logged a saving.
 
 I made every sort use the billed total and checked it against a purchased label: a quote of 7.74 + 2.90 = 10.64, billed at 10.61 [14]. The order page followed two days later, after the first pilot UPS label read $7.74 for a label that cost $13.15 [15].
 

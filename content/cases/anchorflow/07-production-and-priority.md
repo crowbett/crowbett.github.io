@@ -13,7 +13,7 @@ Each row is a weekday and each column an hour. The busiest cell is Thursday's mi
 
 ## Before: a morning report, a spreadsheet and sticky notes
 
-The morning count started from ShippingEasy's unshipped-products report, parsed in Excel [1]. Priority was worse. An order missing a unit got a sticky note with the SKU written on it by hand, a Google Sheet listed the priority units, and the production manager checked the sheet and made them. I called it "a nightmare" [1].
+The morning count started from ShippingEasy's unshipped-products report, parsed in Excel [1]. Priority was worse. An order missing a unit got a sticky note with the SKU written on it by hand, a Google Sheet listed the priority units, and the production manager checked the sheet and made them. It was "a nightmare" [1].
 
 The make-list reached production as a 15-column CSV that an operator uploaded into the production manager's app [3], which ran on a Raspberry Pi [11]. AnchorFlow did not help at first. On 24 February I removed the "production" status entirely and set every imported order straight to ready [4], so until April the system had no idea that a shirt might not exist yet.
 
@@ -33,7 +33,7 @@ Priority was the workflow for missing apparel units: orders already waiting on a
 2. **An export and a button** (24 and 28 April). AnchorFlow computed the deficit, demand minus inventory minus what was already in the pipeline, and showed it on screen [10]. A Push to Production button replaced the CSV download [11].
 3. **A machine reconciler** (11 May). A worker computed deficits and pushed them into production's priority queue itself [12]: every 60 seconds as first built, then that same night once a day at midnight, as production was used to, then every 60 seconds again from 19 May [12][13]. Its mirror table logged 4,057 pushes, and 3,310 of them ended cancelled [14].
 4. **A production-blind manual pusher** (3 July). An admin reviewed open apparel demand and pushed it, and a ledger keyed on the order line meant a daily re-run never pushed the same line twice [15]. It carried 418 units in July and 47 in August [16].
-5. **The Bridge** (21 July). A read-only needs compute over local mirrors of production's state [17]: deficit = demand − on hand − in flight − pending priority [18]. A person pressed Compute, then pushed. Until 10 August its make-list was a CSV that someone retyped into the priority queue; from then it pushed directly, naming the deficit allocated oldest order first, never the raw demand [19].
+5. **The Bridge** (21 July). A read-only needs compute over local mirrors of production's state [17]: deficit = demand − on hand − in flight − pending priority [18]. A person pressed Compute, then pushed. Until 10 August its make-list was a CSV that someone retyped into the priority queue; from then it pushed directly, sending the deficit allocated oldest order first, never the raw demand [19].
 
 On 20 August, 60 of the Bridge's 71 deficit units turned out to have been rostered within four days with nothing yet built; counting units already asked for took the deficit from 71 to 11 [20].
 
@@ -45,7 +45,7 @@ The double fire forced a choice about the roster's bookmark, the date it had las
 
 ### Take the machine out of priority
 
-By July the deficit number had oscillated for weeks, partly because hand pushes made straight to production were recorded nowhere the engines read [22]. The alternative I built on 2 July was a SKU-level engine behind a flag, on the argument that per-order keys slip whenever an interchangeable unit ships to a neighbouring order [23]. On 3 July I chose neither: I deleted the automatic reconciler along with the roster's netter, 2,158 lines, and made priority operator-driven [24]. From then on a person decided what to rush.
+By July the deficit number had oscillated for weeks, partly because hand pushes made straight to production were recorded nowhere the engines read [22]. The alternative I built on 2 July was a SKU-level engine behind a flag, on the argument that per-order keys slip whenever an interchangeable unit ships to a neighbouring order [23]. On 3 July I chose neither: I deleted the automatic reconciler along with the roster's netter, 2,158 lines, and made priority operator-driven: a person decided what to rush [24].
 
 ### Deal mystery tees into colours
 
@@ -96,7 +96,7 @@ The roster was one of the jobs that ran on a clock, which is [chapter 11](../wha
 8. `anchorflow` final production database, aggregate query — `order_units` minted (units asked of production): 102,355 in July 2026, 107,363 in August, measured 2026-12-02
 9. `anchorflow` 0f6eb5486 — priority production system with wall locations 1–100, 2026-04-13
 10. `anchorflow` 5a31727f7 — priority wall deleted (~1,750 LOC); Production Export with deficit = demand − inventory − pipeline, 2026-04-24
-11. `anchorflow` 522de5907 — Push to Production button replaces the manual CSV download, 2026-04-28
+11. `anchorflow` 522de5907 — Push to Production button replaces the manual CSV download, by webhook to the production manager's Pi, 2026-04-28
 12. `anchorflow` 5d8fb719b — automatic priority reconciler and `priority_pushes` mirror, 2026-05-11
 13. `anchorflow` 9af5ff3d6, cbae50980 — reconciler once a day at midnight, mirroring production's CSV cadence (2026-05-11); moved to a 60 s ticker (2026-05-19)
 14. `anchorflow` final production database, aggregate query — `priority_pushes`: 4,057 rows, 3,310 cancelled, 715 fulfilled, 32 pending, 2026-05-12 to 2026-06-24, measured 2026-12-02
