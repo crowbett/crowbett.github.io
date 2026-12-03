@@ -229,7 +229,8 @@ func pageQuality(t *testing.T, ctx context.Context) {
 }
 
 // tabOrder presses Tab through the page: focus must visit every visible
-// focusable element once, in document order, each with a visible ring.
+// focusable element once, in document order, each with a visible ring,
+// passing only those the page has since disabled or hidden.
 func tabOrder(t *testing.T, ctx context.Context) {
 	n, err := chromedp.Run(ctx, chromedp.Evaluate[int](`(() => {
 		// Restart sequential focus at the top: a demo leaves focus in its mount.
@@ -247,14 +248,17 @@ func tabOrder(t *testing.T, ctx context.Context) {
 		t.Fatal(err)
 	}
 	type stop struct {
-		Index int
-		Tag   string
-		Ring  bool
+		Index   int
+		Skipped bool
+		Tag     string
+		Ring    bool
+		Want    int
 	}
 	var got []stop
+	want := 0
 	// Focusing a rail section opens its projects beside it: Tab walks them
 	// before the next section, so stops inside an open flyout are extra.
-	for tries := 0; len(got) < int(n) && tries < int(n)+60; tries++ {
+	for tries := 0; want < int(n) && tries < int(n)+60; tries++ {
 		err := chromedp.Do(ctx, chromedp.Func(func(ctx context.Context, tg *chromedp.Target) error {
 			for _, typ := range []input.DispatchKeyEventType{input.DispatchKeyEventTypeRawKeyDown, input.DispatchKeyEventTypeKeyUp} {
 				if _, err := cdp.Call(ctx, tg, input.DispatchKeyEvent, input.DispatchKeyEventParams{
@@ -268,14 +272,19 @@ func tabOrder(t *testing.T, ctx context.Context) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		s, err := chromedp.Run(ctx, chromedp.Evaluate[stop](`(() => {
+		// A control the page disabled or hid after the list was taken (a demo
+		// that plays to its end disables its Next button) is rightly passed by.
+		s, err := chromedp.Run(ctx, chromedp.Evaluate[stop](fmt.Sprintf(`((want) => {
 			const el = document.activeElement, cs = getComputedStyle(el);
+			const i = el.closest(".rail-fly") && !window.__tab.includes(el) ? -2 : window.__tab.indexOf(el);
+			const gone = (e) => e.disabled || e.tabIndex < 0 || e.getClientRects().length === 0 || !e.checkVisibility();
 			return {
-				Index: el.closest(".rail-fly") && !window.__tab.includes(el) ? -2 : window.__tab.indexOf(el),
+				Index: i,
+				Skipped: i > want && window.__tab.slice(want, i).every(gone),
 				Tag: el.outerHTML.slice(0, 60),
 				Ring: el.matches(":focus-visible") && cs.outlineStyle !== "none" && parseFloat(cs.outlineWidth) >= 2,
 			};
-		})()`))
+		})(%d)`, want)))
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -286,14 +295,19 @@ func tabOrder(t *testing.T, ctx context.Context) {
 			}
 			continue
 		}
+		s.Want = want
+		if s.Skipped {
+			s.Want = s.Index
+		}
+		want = s.Want + 1
 		got = append(got, s)
 	}
 	if _, err := chromedp.Run(ctx, chromedp.Evaluate[bool](`(document.activeElement?.blur(), true)`)); err != nil {
 		t.Fatal(err)
 	}
 	for i, s := range got {
-		if s.Index != i {
-			t.Errorf("tab stop %d reached %s (index %d), want element %d in document order", i+1, s.Tag, s.Index, i)
+		if s.Index != s.Want {
+			t.Errorf("tab stop %d reached %s (index %d), want element %d in document order", i+1, s.Tag, s.Index, s.Want)
 			return
 		}
 		if !s.Ring {

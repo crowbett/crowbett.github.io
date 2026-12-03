@@ -788,7 +788,7 @@ export async function mount(root, demo) {
     if (!root.isConnected || !L) return;
     if (size()) frameAt(L.frames.length - 1);
   }).observe(svg);
-  new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(svg);
+  new IntersectionObserver((es) => { visible = es.at(-1).isIntersecting; }).observe(svg);
   reduce.addEventListener("change", () => { if (reduce.matches) setPlaying(false); });
 
   size();

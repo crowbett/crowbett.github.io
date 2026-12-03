@@ -975,7 +975,7 @@ export async function mount(root, demo) {
 
   const recolor = () => { readColors(); draw(performance.now()); };
   new ResizeObserver(() => { if (!root.isConnected || !w) return; layout(); recolor(); }).observe(canvas);
-  new IntersectionObserver(([en]) => { visible = en.isIntersecting; kick(); }).observe(canvas);
+  new IntersectionObserver((es) => { visible = es.at(-1).isIntersecting; kick(); }).observe(canvas);
   document.addEventListener("visibilitychange", kick);
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", recolor);
   addEventListener("themechange", recolor);
