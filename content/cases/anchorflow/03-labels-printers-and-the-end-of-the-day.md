@@ -3,7 +3,7 @@ title: Labels, printers and the end of the day
 summary: I moved the label purchase from order import to the packer's Enter until none was bought before the pack station, and closed each day's USPS mail in one run.
 figure: The five places AnchorFlow bought a label, from earliest in an order's life to latest; the three before the pack station were all retired by April.
 ---
-On ShippingEasy the label came first. It printed with the packing slip before anyone knew whether the items were on the shelf. In AnchorFlow I moved the purchase later, a step at a time, until the product doc could state the rule plainly: "Labels never print before the pack station" [2]. A small Go agent on each pack station's PC put the label on paper, and at the end of the day one person closed out the USPS mail. Over the system's life that close filed 765 SCAN forms (the carrier's end-of-day manifest) covering 119,180 labels [3].
+On ShippingEasy the label came first. It printed with the packing slip before anyone knew whether the items were on the shelf. In AnchorFlow I moved the purchase later, a step at a time, until the product doc could state the rule plainly: "Labels never print before the pack station" [2]. A small Go agent on each pack station's PC put the label on paper, and at the end of the day one person closed out the USPS mail. From 30 June to 14 September the USPS closes filed 765 SCAN forms (the carrier's end-of-day manifest) covering 119,180 labels [3].
 
 ## Before: print first, find out later
 
@@ -32,7 +32,7 @@ Bulk printing never went away: an admin could still stage a run and print it at 
 
 ## Closing the day
 
-On 30 June I switched the manifest code on. A lead pressed "Close out for pickup" when the truck came, and every unmanifested USPS label went onto forms of up to 500 [7]. The screen said "No manifests yet" because the UI read the wrong response shape, and the chunks ran one after another until the request timed out with "~1000 of ~1800" labels manifested [20]. All 15 forms that day sat "frozen at status='created'", because nothing recorded acceptance [21].
+On 30 June I switched the manifest code on. A "Close out for pickup" button, open to carrier managers, put every unmanifested USPS label onto forms of up to 500 [7]. The screen said "No manifests yet" because the UI read the wrong response shape, and the chunks ran one after another until the request timed out with "~1000 of ~1800" labels manifested [20]. All 15 forms that day sat "frozen at status='created'", because nothing recorded acceptance [21].
 
 Then the close multiplied. By 23 July the driver was being handed 19–37 SCAN forms a day. Labels bought between 15:00 and 17:00 often never reached a form (386 of 581 on 21 July), and about 40% of closes happened after the truck had gone [22]. Part of the splitting was upstream. Labels bought with an inline ship-from address were filed under hidden per-address warehouse records, so one 228-label close came back as 8 forms. Sending an explicit `warehouse_id` fixed it, and ShipStation's support confirmed the mechanism [23].
 
@@ -50,7 +50,7 @@ On 22 June, 3 of ~1,200 jobs printed at the wrong station, across 2 operators. T
 
 ### PDF from the carrier, ZPL to the printer
 
-The default label format flipped three times: ZPL to PDF on 27 February, back to ZPL on 10 March, and PDF for good on 14 April, when I found that "When requesting ZPL, ShipStation only generates a tracking strip" [35][36][37]. That stub, ~300-800 bytes with no address block, had printed blank [38]. The server asks the carrier for a PDF and rasterises it into ZPL for the Zebra. The same converter crops the USPS SCAN form onto a thermal label, so the day's forms print at a station like any other job [39][22].
+The label format flipped three times: the default went from ZPL to PDF on 27 February, the pack station went back to ZPL on 10 March, and the default went to PDF for good on 14 April, when I found that "When requesting ZPL, ShipStation only generates a tracking strip" [35][36][37]. That stub, ~300-800 bytes with no address block, had printed blank [38]. The server asks the carrier for a PDF and rasterises it into ZPL for the Zebra. The same converter crops the USPS SCAN form onto a thermal label, so the day's forms print at a station's Zebra [39][22].
 
 ### Tomorrow's labels wait for tomorrow
 
@@ -60,9 +60,9 @@ A single close was only safe with next-day stamping. Once the day's first close 
 
 ### An update that never came back
 
-On 16 April, version 1.8.0 of the agent updated itself and stopped. "ApplyUpdate called os.Exit(0) which Windows SCM treats as clean stop", so Windows never restarted the service, and "agents that auto-updated never came back online" [42]. Version 1.8.1 exits with os.Exit(1) so Windows restarts it, sets restart-on-failure at install, and repairs that setting on every start. Stations already dark got a manual PowerShell upgrade script [42].
+Version 1.8.0 of the agent updated itself and stopped. "ApplyUpdate called os.Exit(0) which Windows SCM treats as clean stop", so Windows never restarted the service, and "agents that auto-updated never came back online" [42]. On 16 April, version 1.8.1 exited with os.Exit(1) so Windows restarts it, sets restart-on-failure at install, and repairs that setting on every start. Stations already dark got a manual PowerShell upgrade script [42].
 
-The updater had a quieter failure too. On 4 August I found that "v1.9.0 and v1.10.0 were published and never reached a single agent" [43]. The installer job ran on Linux, failed on every tag, and left the release with no assets [44]. No server screen showed a station's version; agents now report it when they connect [43].
+The updater had a quieter failure too. On 4 August I found that "v1.9.0 and v1.10.0 were published and never reached a single agent" [43]. The installer job ran on Linux and had failed on every tag since at least v1.10.0, so tagging a release published nothing; v1.7.0 to v1.10.0 had been uploaded by hand [44]. No server screen showed a station's version; agents now report it when they connect [43].
 
 ### The printer loop that blinded Sentry
 
@@ -85,7 +85,7 @@ On 12 August a station was deleted and re-enrolled under a new name. Its printer
 ## What I'd change
 
 - **Make the fleet visible on day one.** The agent updated itself from February, but the server could not see a station's version until August [29][43].
-- **Sign the binary and roll back a bad start.** The agent checks a checksum the server sends, and restores the old binary only if the new one cannot be moved into place [48]. A version that installs and then crashes stays installed.
+- **Sign the binary and roll back a bad start.** The agent checks a checksum the server sends, and restores the old binary only if the new one cannot be moved into place [29][48]. A version that installs and then crashes stays installed.
 - **Record failed reprints.** A reprint goes straight to the agent and writes no `print_queue` row, so one that reaches no printer leaves no trace. I named the fix on 3 September and left it as an open decision [49].
 
 ## Sources
@@ -128,7 +128,7 @@ On 12 August a station was deleted and re-enrolled under a new name. Its printer
 36. `anchorflow` 0b38cda9e — ZPL instead of PDF at the pack station, 2026-03-10
 37. `anchorflow` 9a337fabf — "When requesting ZPL, ShipStation only generates a tracking strip"; labels requested as PDF, 2026-04-14
 38. `anchorflow` aa82527b1 — tracking-strip stub "~300-800 bytes, no address block", "printed blank", 2026-04-16
-39. `anchorflow` internal/services/pdf_to_zpl.go:145@4460c5f9e — a cropped SCAN form region rendered to ZPL with a header
+39. `anchorflow` internal/services/pdf_to_zpl.go:32, 145@4460c5f9e — a label PDF rasterised to ZPL; a cropped SCAN form region rendered to ZPL with a header
 40. `anchorflow` final production database, aggregate query — USPS labels (GlobalPost excluded) on a real SCAN form: 48,278 of 60,576 in July 2026, 48,242 of 48,314 in August, measured 2026-12-02
 41. `anchorflow` final production database, aggregate query — real SCAN forms after the 2026-07-23 close-day cutover, to 2026-09-14: 388 forms over 37 days, 10.5 a day, 83,732 labels, measured 2026-12-02
 42. `anchorflow` 4effbc508 — v1.8.0 "ApplyUpdate called os.Exit(0) which Windows SCM treats as clean stop … agents that auto-updated never came back online"; v1.8.1 uses os.Exit(1), 2026-04-16

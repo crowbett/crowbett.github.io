@@ -9,7 +9,7 @@ I made the first commit of AnchorFlow on 27 January 2026, and the warehouse went
 
 ## Before: an app on someone else's API
 
-In December 2025 I plugged ShippingEasy's API key into a Python app on Railway. Its first commit is dated 11 December [2], and on 23 December I reset its pick and pack stats "for launch" on the floor [3]. Packers scanned the label ShippingEasy had already printed, and the app recorded who picked and packed what. ShippingEasy's API identified no person, so every per-worker number was the app's own. By my account it was not perfect, but it was "more than we ever thought we had" [1].
+In December 2025 I plugged ShippingEasy's API key into a Python app on Railway. Its first commit is dated 11 December [2], and on 23 December I reset its pick and pack stats "for launch" on the floor [3]. Packers scanned the label ShippingEasy had already printed, and the app recorded who picked and packed what. ShippingEasy's API identified no person, so every per-worker number was the app's own [40]. By my account it was not perfect, but it was "more than we ever thought we had" [1].
 
 The API set the ceiling. It allowed 120 requests a minute, and the 12 stores had to be synced separately [10]. It silently ignored sort parameters, so the alpha had been "relying on non-existent sorting". Orders printed while a sync ran were missed too; the fix started each window at the previous sync's start minus two minutes, because "Missing orders is NOT acceptable" [6]. Status filters it did not recognise were ignored, and different filters all returned the same 16,907 orders [7].
 
@@ -17,7 +17,7 @@ The key was not purely read-only. In January the alpha pushed customer service's
 
 ## From the Go alpha to a plan
 
-By my account, a developer friend told me Python was the wrong choice for this backend and to use Go, and I soon found out why [1]. The Python app's last weeks raised the Gunicorn timeout to 300 seconds and fell back to polling because "Railway doesn't support WebSocket upgrade" [4]. On 5 January I began the Go rewrite against the same database; its first commit claims 104 API routes ported [5], and by my account it took about two days [1]. Its README, doc-claimed, put one kiosk endpoint at about 4 ms against 45 ms in Python, and memory at about 30 MB against 200 MB [5].
+By my account, a developer friend told me Python wasn't ideal for this backend and to use Go, and I soon found out why [1]. The Python app's last weeks raised the Gunicorn timeout to 300 seconds and fell back to polling because "Railway doesn't support WebSocket upgrade" [4]. On 5 January I began the Go rewrite against the same database; its first commit claims 104 API routes ported [5], and by my account it took about two days [1]. Its README, doc-claimed, put one kiosk endpoint at about 4 ms against 45 ms in Python, and memory at about 30 MB against 200 MB [5].
 
 By my account the priority wall is what convinced management: priority had been someone's full-time job and became a five-minute task. That, and how quickly the app had come together, led the company to negotiate an API-only ShipStation plan at about $9k a year, and around 1 February to ask whether I could build the real system. I said yes [1].
 
@@ -37,11 +37,11 @@ The first plan ran five phases over ten weeks, ending with "Parallel run with Sh
 
 In March, 2,293 orders were labelled in AnchorFlow and 7,029 elsewhere. In April it was 54,933 against 16,660. From May to August the monthly count labelled elsewhere was 55, 49, 87 and 12, against 68,981, 60,364, 61,364 and 48,786 in AnchorFlow [22].
 
-By my account the start was rough: I was building in production with constant pushes while people worked, and it settled once I learned to roll changes out mid-shift [1]. The day before go-live shows why. At 08:18 on 17 March I pushed one commit of 33 audit fixes across 75 files, and reverted it at 08:32, during floor hours [18].
+By my account the start was rough: I was building in production with constant pushes while people worked, and it settled once I learned to roll changes out mid-shift [1]. Even before go-live, changes went out fast: at 08:18 on 17 March, the day before go-live, I pushed one commit of 33 audit fixes across 75 files, reverted it at 08:32 and reapplied it at 08:40 [18].
 
 ## The data model
 
-The final database held 149 logical tables: 145 plain tables and 4 partitioned parents, whose 69 monthly partitions make 218 [23]. They carried 21,202,667 rows and 1,447 indexes in 12,298,016,447 bytes [23]. Every table came from a numbered migration, 467 files reaching version 478 [26]. All SQL was hand-written through pgx, with no ORM [13]. Rows were scoped by store, with `store_id → org_id` as the join [27].
+The final database held 149 logical tables: 145 plain tables and 4 partitioned parents, whose 69 monthly partitions make 218 [23]. They carried 21,202,667 rows and 1,447 indexes in 12,298,016,447 bytes [23]. The schema lived in numbered migrations: 467 files, with production at version 478 at handoff [26]. All SQL was hand-written through pgx, with no ORM [13]. Rows were scoped by store, with `store_id → org_id` as the join [27].
 
 A week before go-live I partitioned `orders` by month on `created_at`, then `order_items`, `audit_log` and `stock_movements` [24]. The migration wrote down its two costs: the Shopify-order unique index lost its uniqueness, because a partitioned table's unique index must include the partition key, and foreign keys into `orders` were "intentionally NOT re-added" [25]. The first cost came due. On 9 June I added a small unpartitioned claims table to restore database-enforced dedup, after production had collected 16 duplicate orders [28]. Empty partitions cost planning time as well: on 11 May, dropping 16 empty future partitions, with fresh planner statistics, took one analytics query from 2,079 ms to 1,189 ms [29].
 
@@ -53,7 +53,7 @@ The 27 January plan named PostgreSQL 16, Redis, Asynq, sqlc, React 18 with Vite,
 
 ### Shadow mode per store, not per org
 
-The requirement read "Shadow/observer mode per org" [30]. The stores were consolidated into one warehouse pipeline under one org [27], so a per-org switch would have moved all of them at once. I put the flag on the store instead: "Operator flips shadow_mode off to go live on a per-store basis" [14]. The flag shipped on the evening of 13 March, the first store went live on 18 March, and eight were labelling in AnchorFlow by 21 April [14][20].
+The requirement read "Shadow/observer mode per org" [30]. The stores were consolidated into one warehouse pipeline [27], so a per-org switch would have moved all of them at once. I put the flag on the store instead: "Operator flips shadow_mode off to go live on a per-store basis" [14]. The flag shipped on the evening of 13 March, the first store went live on 18 March, and eight were labelling in AnchorFlow by 21 April [14][20].
 
 ### An audit plan instead of a roadmap
 
@@ -105,7 +105,7 @@ The live cutover took a write freeze of about 33 minutes [37]. Two settings had 
 15. `anchorflow` de0cee89b .planning/PROJECT.md:49 — "start with 1-2 pilot stores running in parallel with ShippingEasy", 2026-03-13
 16. `anchorflow` 2f64ea674 — go-live hardening plan: "Fix all 11 audit findings (5 must-fix, 6 should-fix)", "No new features", 2026-03-16
 17. `anchorflow` main history — 123 commits on 2026-03-16, measured 2026-12-02 by `git log`
-18. `anchorflow` 38b7f0086, 673f2fa86 — 33 audit fixes across 75 files at 08:18, reverted at 08:32, 2026-03-17
+18. `anchorflow` 38b7f0086, 673f2fa86, 9f51f7281 — 33 audit fixes across 75 files at 08:18, reverted at 08:32, reapplied at 08:40, 2026-03-17
 19. `anchorflow` internal/coverage/prompt.go:16 and internal/coverage/registry.go:77-80 @4460c5f9e — went live "at the ShippingEasy cutover on 2026-03-18"; first shipped order 2026-03-18T21:35:25Z
 20. `anchorflow` final production database, aggregate query — first AnchorFlow label per store, in order: first 2026-03-18, sixth 2026-03-31, eighth 2026-04-21, measured 2026-12-02
 21. `anchorflow` 784351f04, 03e5a6412 — ShippingEasy orders ("no label_id, tracking, or shipping cost in our system") excluded from insights, 2026-03-26; shadow mode warnings removed, 2026-03-27
@@ -127,5 +127,6 @@ The live cutover took a write freeze of about 33 minutes [37]. Two settings had 
 37. `anchorflow` docs/stack-roadmap-2026-08-28.md:66-67 @4460c5f9e — dump/restore into the new service, 18.6, "~33 min write freeze", 2026-08-31
 38. `anchorflow` 6c950884d — two settings dropped in transcription, applied to the live 18 cluster that night, 2026-08-31
 39. `anchorflow` 4ac6e554f — PG18's min_dynamic_shared_memory retires the /dev/shm constraint that pinned parallel workers to 0; measured on prod 18.6: GetTopProducts 2,803ms serial vs 886ms with 2 workers (2,803 ms to 886 ms), 2026-08-31
+40. `worker-dashboard` d481388 — per-worker picks, packs and units from the app's own activity log; workers scanned the tracking number on the label ShippingEasy had printed, and ShippingEasy's API identified no person, 2025-12-15 (repo not on hand; checked against the precursor-alpha dossier)
 
 Source is private; available on request.

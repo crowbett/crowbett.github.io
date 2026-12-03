@@ -14,7 +14,7 @@
 <text class="t-head" x="36" y="176">Session lookup</text>
 <text class="t-2" x="36" y="198">opaque token, stored hashed</text>
 <text class="t-2" x="36" y="218">checked in the database each time</text>
-<text class="t-2" x="36" y="238">revoked means signed out at once</text>
+<text class="t-2" x="36" y="238">only its hash is kept</text>
 <rect class="f-surface s-line" x="20" y="292" width="280" height="90" rx="10"/>
 <text class="t-head" x="36" y="318">Person and assurance</text>
 <text class="t-2" x="36" y="340">enrolled a second factor?</text>

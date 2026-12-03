@@ -9,11 +9,11 @@ The hard part was knowing where a parcel was without spending the carrier API bu
 
 ## Before: a printed label and a status code
 
-On ShippingEasy, customer service created manual orders, and when the CS manager printed one of those labels, that unit silently became a priority for production. In my words, it was "absolutely horrible" [1].
+On ShippingEasy, customer service created manual orders, and when the CS manager printed one of those labels, that unit became a priority for production. In my words, it was "absolutely horrible" [1].
 
 AnchorFlow's own first tracking was thin. Until 12 July each order kept only its latest two-character carrier code, and every scan behind it "has always flowed through the system and been discarded" [4]. That code was written by the carrier's webhook alone, so a dropped webhook froze an order mid-route for good: on 10 June ~31k orders shipped more than 30 days earlier still sat in non-terminal states [5]. The design doc puts the webhook's completion rate at ~25–40% of orders (doc-claimed) and counts 48k orders gone stale in 5 weeks [2].
 
-Returns ran through ReturnGO, a Shopify app with its own customer portal [1]. AnchorFlow had a complete returns module of its own, built in February; on 8 July it held "0 rows ever" [6].
+Returns ran through ReturnGO, a Shopify app with its own customer portal [1][6]. AnchorFlow had a complete returns module of its own, built in February [26]; on 8 July it held "0 rows ever" [6].
 
 ## Tracking v2: cheapest signal first
 
@@ -23,7 +23,7 @@ The engine that replaced it the same day has three layers, cheapest first [8]:
 
 - **The webhook**: free, pushed by the carrier.
 - **An hourly sweep** of the label list, sorted by last-modified time. Tracking events bump that time, so everything that changed sits at the top, and the sweep stops after two pages with nothing new: ~3–6 calls a pass. A nightly full sweep of ~214 calls is the exact backstop [2]. I did not want to sweep 106,928 labels every time, and said so [8].
-- **One detail check per order**, only when the sweep flags it or it falls due: first at the ship date plus the carrier's promised days (default 5; the measured median from ship to delivery was ~5.6 days), then backing off 1, 2 and 4 days. A parcel with no scan after 3 checks is parked for a person [2].
+- **One detail check per order**, only when the sweep flags it or it falls due: first at the ship date plus the carrier's promised days (default 5; the measured median from ship to delivery was ~5.6 days), then backing off 1, 2 and 4 days. A parcel with no scan after 3 checks is parked as never scanned [2].
 
 Every write, from the webhook, the engine or a backfill, goes through one judgment layer and one writer: `ReconcileDecision`, `NormalizeToStatusCode` and `OrderRepo.Update` [2]. The doc's call math is headed "validated against prod 2026-06-11", and it is still a projection: ~144k calls a day for the old loop, ~2–3k for the engine [2]. Even the projection moved within the same change; its first version said ~3–4k a day [8].
 
@@ -49,7 +49,7 @@ Then the opposite guard: a CS order should not become production demand by accid
 
 ### Wrap ReturnGO instead of replacing it
 
-On 8 July I scoped returns again. The native module had no rows; 100% of intake came through ReturnGO's portal; and "None of it flows into AnchorFlow; returns are invisible to the WMS." The spec lists what I would not rebuild: the portal, the policy engine, refunds and return labels. "We never touch Shopify's money path." [6] The mirror shipped that night, read-only into ReturnGO [19], and the write and restock paths that followed were "hard-gated OFF" [20]. By 9 July the mirror held 184 returns. The native module never held a row, and no stock movement in the database was ever a return [21].
+On 8 July I scoped returns again. The native module had no rows; 100% of intake came through ReturnGO's portal; and "None of it flows into AnchorFlow; returns are invisible to the WMS." The spec lists what I would not rebuild: the portal, the policy engine, refunds and return labels. "We never touch Shopify's money path." [6] The mirror shipped that night, read-only into ReturnGO [19], and the write and restock paths that followed were "hard-gated OFF" [20]. By 9 July the mirror held 184 returns. The native module never held a row, and through the final database dump of 8 October no stock movement was ever a return [21].
 
 I only mirrored ReturnGO's data and never used AnchorFlow's own returns path; perfecting returns was on my list, but I left first [1]. Of the 331 return lines mirrored by 9 July, 45 were flagged restockable [21]. The reusable ones went back by hand: one of our best pickers restocked them to the shelf, so a same-day order for that product could ship without production making an extra, by my account [1].
 
@@ -61,7 +61,7 @@ Consolidated international mail is handed from USPS to a US hub, where the USPS 
 
 **The dry-run fence that orphaned orders.** About 30 minutes after I flipped the engine live on 11 June, the checked-but-not-rescheduled ratio was wrong: 354 checked, 1 backed off, 83 stuck. A fence kept dry run from re-seeding orders it had already verified as delivered, because dry run could not write their status. It ran unconditionally, so after the flip those 83 sat frozen in transit with no next check. The fix made the fence follow the dry-run flag. No data repair was needed: the next seed tick picked up all 83 [23].
 
-**The backfill that skipped the judgment.** On 24 August I found that the tracking backfill passed the carrier's raw status straight to the judgment function, skipping the international check the engine applied at the same point. Its header claimed "Same trap, same guards as the worker"; it had neither. 208 international orders carried exactly that false delivery, $27,090 of product, and the backfill was how more of them would have been made [24]. The repair selected 207 orders in 16 countries, excluding one cancelled order with the same signature, demoted them to in transit and handed them back to the engine. None had shipped since 1 August, so the July guard held. The repair deliberately does not choose the corrected status: "Re-deriving the status here would be a second opinion on the same question, and those drift." [25]
+**The backfill that skipped the judgment.** On 24 August I found that the tracking backfill passed the carrier's raw status straight to the judgment function, skipping the international check the engine applied at the same point. Its header claimed "Same trap, same guards as the worker"; it had neither. 208 international orders carried exactly that false delivery, $27,090 of product, and the backfill was how more of them would have been made [24]. The repair selected 207 orders in 16 countries, excluding one cancelled order with the same signature, demoted them to in transit and handed them back to the engine [25]. None had shipped since 1 August, so the July guard held. The repair deliberately does not choose the corrected status: "Re-deriving the status here would be a second opinion on the same question, and those drift." [25]
 
 ## What it measured
 
@@ -83,7 +83,7 @@ Consolidated international mail is handed from USPS to a US hub, where the USPS 
 
 ## Sources
 
-1. My own account, recorded 2026-12-02 — not a measurement. About 10 people in CS used AnchorFlow for order investigation, manual orders and tracking data; on ShippingEasy a CS manual label printed by the CS manager silently became a priority ("absolutely horrible"); returns stayed on ReturnGO, a Shopify app, which I only mirrored, never using AnchorFlow's own returns path, and perfecting returns was on my list when I left; one of our best pickers restocked reusable returns by hand.
+1. My own account, recorded 2026-12-02 — not a measurement. About 10 people in CS used AnchorFlow for order investigation, manual orders and tracking data; on ShippingEasy a CS manual label printed by the CS manager became a priority ("absolutely horrible"); returns stayed on ReturnGO, a Shopify app, which I only mirrored, never using AnchorFlow's own returns path, and perfecting returns was on my list when I left; one of our best pickers restocked reusable returns by hand.
 2. `anchorflow` docs/tracking-engine-v2.md@4460c5f9e — call math "validated against prod 2026-06-11", projected ~144k/day to ~2–3k/day; v1 re-polled 500 orders every 5 minutes, ~100 calls/min, 20% of a 500/min budget, ~300–400/min bursts, disabled 2026-06-11; webhook completes ~25–40% of orders; 48k orders stale in 5 weeks; ~3–6 calls per pass; ~214-call nightly sweep; default 5 days, median ship to delivered ~5.6 days; back-off 1, 2, 4 days; parked after 3 checks
 3. `anchorflow` c4b93d4c7 — tracking_events 5.19M rows / 2.5 GB, ~45k rows/day, 2026-09-01
 4. `anchorflow` a0182b165 — per-scan carrier history persisted; the scan array "has always flowed through the system and been discarded"; full histories back to the oldest label (2026-03-18), 2026-07-12
@@ -103,10 +103,11 @@ Consolidated international mail is handed from USPS to a US hub, where the USPS 
 18. `anchorflow` 5791c5aba — edits to already-rostered orders staged for admin approval, 2026-07-06
 19. `anchorflow` 627fe8d4e — ReturnGO mirror into rmas, read-only into ReturnGO, 2026-07-08
 20. `anchorflow` 7e191eeaa — returns console; write and restock paths "hard-gated OFF", 2026-07-08
-21. `anchorflow` final production database, aggregate query — 184 ReturnGO returns created by 2026-07-09 with 331 lines, 45 restockable; 0 native returns; no return stock movements, measured 2026-12-02
+21. `anchorflow` final production database, aggregate query — 184 ReturnGO returns created by 2026-07-09 with 331 lines, 45 restockable; 0 native returns and no return stock movements at the final dump, 2026-10-08; measured 2026-12-02
 22. `anchorflow` d836bd6df — 214 international orders claiming delivery on a US-hub scan; postal code rejected ("5 digits"), 2026-07-15
 23. `anchorflow` dad1906ad — dry-run seed fence orphaned 83 orders after the live flip; caught ~30min later (354 checked, 1 backed off), 2026-06-11
 24. `anchorflow` 81567f03f — the tracking backfill skipped the international check; 208 orders with a false delivery, $27,090 of product, 2026-08-24
-25. `anchorflow` 0d0ceef23 — 207 orders in 16 countries demoted to in transit; none since August 1, 2026-08-24
+25. `anchorflow` 0d0ceef23 — 207 orders in 16 countries demoted to in transit; none since August 1, 2026-08-24; 5803b4ad5 — the cohort unfrozen on 2026-08-24
+26. `anchorflow` 8460195aa — inventory and RMA (returns) features added, 2026-02-03
 
 Source is private; available on request.

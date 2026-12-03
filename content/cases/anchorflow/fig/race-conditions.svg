@@ -1,6 +1,6 @@
 <svg viewBox="0 0 720 680" role="img" aria-labelledby="fig-race-conditions-t fig-race-conditions-d">
 <title id="fig-race-conditions-t">Seven guards on the label-purchase path</title>
-<desc id="fig-race-conditions-d">Two ways into a label purchase. A person clicking Ship passes the idempotency key and the batch check. A committed batch passes the one-live-job-per-order index and is run by driver workers. Both meet at the claim, a single conditional UPDATE that also refuses when another bench holds the pack lease. The batch path then checks that the driver still holds its lease and asks the carrier for an existing label before buying. Below the carrier sits a unique index on the label id, which only catches a second label after it is bought.</desc>
+<desc id="fig-race-conditions-d">Two ways into a label purchase. A person clicking Ship passes the idempotency key and the batch check. A committed batch passes the one-live-job-per-order index and is run by driver workers. Both normally meet at the claim (the batch-API path checks the pack lease per row instead), a single conditional UPDATE that also refuses when another bench holds the pack lease. The batch path then checks that the driver still holds its lease and asks the carrier for an existing label before buying. Below the carrier sits a unique index on the label id, which only catches a second label after it is bought.</desc>
 <defs>
 <marker id="fig-race-conditions-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="f-dim" d="M0 0L8 4L0 8z"/></marker>
 </defs>
@@ -25,12 +25,12 @@
 <circle class="f-acc" cx="44" cy="124" r="12"/>
 <text class="t-on mid" x="44" y="129">1</text>
 <text class="t-head" x="66" y="119">Idempotency key</text>
-<text class="t-2" x="66" y="139">a repeat replays; Redis down refuses</text>
+<text class="t-2" x="66" y="139">409 in flight, replay after; Redis down: 503</text>
 <rect class="f-surface s-acc w-2" x="20" y="176" width="320" height="56" rx="10"/>
 <circle class="f-acc" cx="44" cy="204" r="12"/>
 <text class="t-on mid" x="44" y="209">2</text>
 <text class="t-head" x="66" y="199">Batch check</text>
-<text class="t-2" x="66" y="219">an order a batch owns waits for it</text>
+<text class="t-2" x="66" y="219">refuses an order a batch owns</text>
 </g>
 <g>
 <rect class="f-surface s-acc w-2" x="380" y="96" width="320" height="56" rx="10"/>

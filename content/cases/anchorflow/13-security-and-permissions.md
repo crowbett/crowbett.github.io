@@ -5,17 +5,17 @@ figure: The path every request takes: first who the person is, then a ladder of 
 ---
 Every action in AnchorFlow, from buying a label to voiding one, ran as a named person. Until August that identity came from Clerk, a hosted sign-in service, and the permissions on top of it existed mostly on paper. On 19 August the audit log showed 253,647 mutating requests recorded in August and not one denial; 18 people were in-app admins [15].
 
-Both changed within weeks. My own authentication went live overnight on 24–25 August and Clerk was deleted from the code the next afternoon [6][10]. By 28 August production had exactly three admins [23], and the catalogue had stopped granting permissions to people nobody had granted them to [22].
+Both changed within weeks. My own authentication went live overnight on 24–25 August and Clerk was deleted from the code that afternoon, 25 August [6][10]. By 28 August production had exactly three admins [23], and the catalogue had stopped granting permissions to people nobody had granted them to [22].
 
 ## Before: nobody was anybody
 
-On ShippingEasy, by my account, the company couldn't track users at all: nobody could say who had done what [1]. AnchorFlow had the opposite problem early on. In its first week the web app shipped a catch-all route that gave any signed-in user direct database reads and writes; I deleted it on 9 February, before go-live, along with the admission that "any authenticated user could access all resources across all tenants" [3]. Clerk had handled sign-in since 2 February [2].
+On ShippingEasy, by my account, the company couldn't track users [1]. AnchorFlow had the opposite problem early on. Early on, the web app shipped a catch-all route that gave any signed-in user direct database reads and writes. I deleted it on 9 February, before go-live; the commit records that "any authenticated user could access all resources across all tenants" [3]. Clerk had handled sign-in since 2 February [2].
 
 Permissions arrived on 11 March as 9 boolean columns, all defaulting to true. New users switched to deny-by-default on 27 March, but only after every existing user had been backfilled with true [4].
 
 ## Leaving Clerk in one night
 
-By my account, Clerk had become too expensive, so I researched authentication properly and built it to the spec, saving $100 a month [1]. The build plan records the cost: Pro at $25 plus a $100 add-on for organizations, because all 30 staff sat in one organization and it had crossed 20 members. That is about $125 a month, of which $100 bought a multi-tenant feature for a single tenant [5]. The plan measured the "buy" option too: Keycloak 26.7.2, run locally, needed 557 MiB of memory [5]. The spec I built to was NIST SP 800-63B: passwords of 8 or more characters with no composition rules, checked against a breach corpus, and sessions that carry an assurance level [5].
+By my account, Clerk had become too expensive, so I researched authentication properly and built it to the spec, saving $100 a month [1]. The build plan records the cost: Pro at $25 plus a $100 add-on for organizations, because all 30 staff sat in one organization and it had crossed 20 members. That is about $125 a month, of which $100 bought a multi-tenant feature for a single tenant [5]. The plan measured the "buy" option too: Keycloak 26.7.2, run locally, needed 557 MiB of memory [5]. The spec I built to was NIST SP 800-63B, including sessions that carry an assurance level [5].
 
 The history has the timeline:
 
@@ -25,15 +25,15 @@ The history has the timeline:
 - **07:01 to 10:03.** 16 new passwords were set through the migration path as the shift started [9].
 - **13:45 and 13:46.** Clerk ripped out of the backend and the frontend, 6,565 and 2,848 lines deleted; the Clerk key had already been removed from production [10].
 
-Sessions became opaque tokens, stored hashed and checked in the database on every request. Under Clerk a revoked person kept working until their token expired: on 19 August I worked out that window as 20 minutes ("fire someone at 9:00 and their pack station still buys labels until 9:20") and cut it to 3 [11]. With opaque sessions, revoking one ends it on the next request. The same afternoon I mounted an OAuth 2.1 authorization server so the MCP clients could sign in as a person [30]; that belongs to the next chapter.
+Sessions became opaque tokens, stored hashed [6] and checked in the database on every request [27]. Under Clerk a revoked person kept working until their token expired: on 19 August I worked out that window as 20 minutes ("fire someone at 9:00 and their pack station still buys labels until 9:20") and cut it to 3 [11]. The same afternoon I mounted an OAuth 2.1 authorization server so the MCP clients could sign in as a person [30]; that belongs to the next chapter.
 
 ::figure
 
-The figure is the order in the code at handoff [12]. Identity comes first; then one function answers for one key: an owner-only key is decided by the person's stored flag alone; an admin is allowed; an explicit per-person flag decides either way; then any role they hold can grant; then the catalogue default; then the old columns; otherwise 403. The route gate and the permissions panel answer through the same function, so the screen and the 403 cannot disagree [23].
+The figure is the order in the code at handoff [12]. Identity comes first; then one function answers for one key: an owner-only key is decided by the person's stored flag alone; an admin is allowed; an explicit per-person flag decides either way; then any role they hold can grant; then the catalogue default; then the old columns; otherwise 403. The route gate and the permissions panel answer through the same function, so the screen and the 403 cannot disagree [12].
 
 ## The permission system that never said no
 
-The catalogue replaced the boolean columns on 19 May with 61 keys, and later that day 47 of them were made on by default. It peaked at 76 keys on 29 May, and on 3 June 59 keys were on by default [13]. A checkbox panel with that many keys per person had one practical answer, and on 3 August a commit noted that "~all org users here are admins" [14].
+The catalogue replaced the boolean columns on 19 May with 61 keys, and later that day 47 of them were made on by default. It reached 76 keys on 29 May, and on 3 June 59 keys were on by default [13]. A checkbox panel with that many keys per person had one practical answer, and on 3 August a commit noted that "~all org users here are admins" [14].
 
 On 19 August I measured it: 18 live in-app admins against 5 Clerk organization admins, and "0 denials in 253,647 audited mutating requests in August" [15]. To be exact about that figure: the audit log stopped storing reads on 8 June, so the count covers mutating requests (writes) only [16], from 1 August to the day of the commit. It does not cover sign-in, reads, or the months before. It says that in August, up to that day, no permission gate refused a write, because almost everyone was an admin or held the key by default.
 
@@ -61,9 +61,9 @@ On 28 August, 38 action keys lost their default and only 6 default-on views stay
 
 ## The 1 September audits
 
-A security audit that day produced numbered findings. Finding #1 was an account-takeover chain through setup links that could reach owner accounts; a setup link now works only for an account that has never held a password, and an admin reset emails the person a code [26]. Finding #5: enrolling a second factor protected nothing, because sign-in minted a full session from the password alone. Now an enrolled person must prove the second factor first; 2 people had enrolled [27].
+A security audit that day produced numbered findings. Finding #1 was an account-takeover chain through setup links that could reach owner accounts; a setup link now works only for an account that has never held a password, and an admin reset emails the person a code [26]. Finding #5: enrolling a second factor did not protect any business route, because sign-in minted a full session from the password alone. Now an enrolled person must prove the second factor first [27].
 
-The read-only ops audit that afternoon applied nothing in its first phase [28]. Two of its findings bear on security. Sentry, the error tracker, had been dark since 20 August, so no capture path was reporting [28]. And the deploy gate's overrides left out the secret scan, so a leaked credential would turn a run red while Railway still deployed [28]. That was deliberate until the scan had a run history; I had only added it on 28 August, when its first run found 22 hits across 5,451 commits, 2 of them real and both already dead [29]. On 1 September I folded it into the security job, so a finding now holds the deploy as well as the merge [29].
+The read-only ops audit that afternoon applied nothing in its first phase [28]. Two of its findings bear on security. Sentry, the error tracker, had been dark since 20 August, so no capture path was reporting [28]. And the deploy gate's overrides left out the secret scan, so a leaked credential would turn a run red while Railway still deployed [28]. That was deliberate until the scan had a run history; I had only added it on 28 August, after a one-off scan of 5,451 commits found 22 hits, 2 of them real and both already dead [29]. On 1 September I folded it into the security job, so a finding now holds the deploy as well as the merge [29].
 
 ## What it measured
 
@@ -72,7 +72,7 @@ The read-only ops audit that afternoon applied nothing in its first phase [28]. 
 | Clerk cost before, doc-claimed | about $125 a month, $100 of it the add-on [5] |
 | first-party auth merge | 124 files, 18,889 lines [6] |
 | passwords migrated the first morning | 16, 07:01–10:03 [9] |
-| revocation window | 20 minutes, then 3, then the next request [11] |
+| revocation window | 20 minutes, then 3 [11] |
 | denials in August, to 19 August | 0 of 253,647 audited writes [15] |
 | admins | 18 in-app on 19 August; 3 on 28 August [15][23] |
 | default-on keys | 47 (May), 59 (June), 6 (28 August) [13][22] |
@@ -91,7 +91,7 @@ The read-only ops audit that afternoon applied nothing in its first phase [28]. 
 2. `anchorflow` 3d95adfc2 — Clerk authentication middleware added, 2026-02-02
 3. `anchorflow` 35fd7d679 — "insecure DB proxy route (direct CRUD for any user)" deleted; "any authenticated user could access all resources across all tenants", 2026-02-09
 4. `anchorflow` 5666b8972, 5c13f5542 — `user_permissions` with 9 booleans, all default true (2026-03-11); default flipped to deny for new users (2026-03-27)
-5. `anchorflow` 85b94c786 docs/own-auth-build-plan.md — "Decided 2026-08-24"; Pro $25 + B2B $100 ≈ $125/mo; 30 staff in one organization, crossing 20 members forced the $100/mo add-on; doing the org decoupling "once or twice"; Clerk hashes not exportable; NIST SP 800-63B, 8 characters, no composition rules; Keycloak 26.7.2 measured at 557 MiB, 2026-08-24
+5. `anchorflow` 85b94c786 docs/own-auth-build-plan.md — "Decided 2026-08-24"; Pro $25 + B2B $100 ≈ $125/mo; 30 staff in one organization, crossing 20 members forced the $100/mo add-on; doing the org decoupling "once or twice"; Clerk hashes not exportable; NIST SP 800-63B; Keycloak 26.7.2 measured at 557 MiB, 2026-08-24
 6. `anchorflow` 85b94c786 — own authentication merged dark behind a flag, 124 files changed, 18,889 insertions, 2026-08-24 21:59
 7. `anchorflow` 32fcfee25 — flip-day migration: old password checked once against Clerk, one screen to choose a new one; Clerk unreachable answers 503, 2026-08-24 23:55
 8. `anchorflow` ebd637b50 — two healthcheck-failed cutover deploys; the mode committed into the build config, 2026-08-25 00:41
@@ -113,9 +113,9 @@ The read-only ops audit that afternoon applied nothing in its first phase [28]. 
 24. `anchorflow` 7e0388285 — hand census found 16 ungated mutators, chi.Walk found 52; every mutating route names a gate or a reason, 2026-08-28
 25. `anchorflow` internal/permissions/catalog.go@4460c5f9e — 82 keys, 6 default-on, counted 2026-12-02
 26. `anchorflow` 8f3f673b4 — security audit 9/1 finding #1, the setup-link takeover chain closed; admin reset emails a code, 2026-09-01
-27. `anchorflow` aae484ccb — security audit 9/1 finding #5: an enrolled second factor becomes a login requirement; 2 users with a confirmed second factor, 2026-09-01
+27. `anchorflow` aae484ccb — security audit 9/1 finding #5: an enrolled second factor becomes a login requirement, checked in the same database round trip as the session verify, 2026-09-01
 28. `anchorflow` docs/audits/2026-09-01-ops-surface-audit.md:3,19,29@4460c5f9e — read-only, Phase 1 "findings only, nothing applied"; Sentry dark since 2026-08-20; override needs omit `secret-scan`, 2026-09-01
-29. `anchorflow` 2039a577e, e06abf32b — first secret scan: 22 findings across 5,451 commits, 2 real, both dead (2026-08-28); a gitleaks finding now holds the deploy as well as the merge (2026-09-01)
-30. `anchorflow` 5b0867093, 4366c7e96 — OAuth 2.1 authorization server mounted for MCP, 2026-08-25 14:20 to 14:36
+29. `anchorflow` 2039a577e, e06abf32b — one-off gitleaks scan of history before the CI job was added: 22 findings across 5,451 commits, 2 real, both dead (2026-08-28); a gitleaks finding now holds the deploy as well as the merge (2026-09-01)
+30. `anchorflow` 9dae2366a, 81e030580 — OAuth 2.1 authorization server mounted for MCP: discovery documents, then registration, 2026-08-25 14:31 to 14:34
 
 Source is private; available on request.

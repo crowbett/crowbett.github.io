@@ -5,7 +5,7 @@ figure: Orders labelled per day, 23 March to 15 September 2026, with the days th
 ---
 On ShippingEasy a report was something I ran for other people. Upper management was not at home in Excel, so when they wanted to know what had shipped, they asked me, and I exported a CSV, waited, and built the answer by hand [1]. In AnchorFlow the year-to-date shipped-products report answered in 87 ms once I precomputed it, down from 5,292 ms, measured on production [2].
 
-The other half of this chapter is people. ShippingEasy could not say who had packed an order [1]. By the end, AnchorFlow named the packer on 319,997 of 382,207 shipped orders [3], and the people being measured could see their own numbers.
+The other half of this chapter is people. ShippingEasy could not say who had packed an order [1]. By the end, AnchorFlow named the packer on 319,997 shipped orders, March to 15 September [3], and the people being measured could see their own numbers.
 
 ## Before: every report went through Excel
 
@@ -23,23 +23,23 @@ Every one of these reports reads the same stream of labels. Over the label era t
 
 ## What I built: who did what
 
-Attribution started from nothing. On 26 February I added a `printed_by` column "to track which user packed each order" [12], and on 2 April a `picked_by` column, with both names shown on the order [13]. On 13 May migration 211 added hourly rollup tables for orders, shipments, picks and packs, each row written in the same transaction as the work it counted [14]. Over the life of the system the packing rollup credited 543,906 units across 226,489 orders to 23 packers, from 1 May to 15 September [15].
+Attribution started from nothing. On 26 February I added a `printed_by` column "to track which user packed each order" [12], and on 2 April a `picked_by` column, with both names shown on the order [13]. On 13 May migration 211 added hourly rollup tables for orders, shipments, picks and packs, each row written in the same transaction as the work it counted [14]. Over its life, from 1 May to 15 September, the packing rollup credited 543,906 units across 226,489 orders to 23 packers [15].
 
 The Team tab, rebuilt on 28 July, put one card per station on one screen: each person's share, a sparkline on a shared day axis, a delta and a real personal best [16]. On 25 August I added what a number was made of: a drill-down under each name by product category, store and cart. Each breakdown sums to the tile above it by construction. Across August the packing tiles and their breakdowns read 9,984 against 9,992, 14,144 against 14,181 and 12,055 against 12,063, the gap being the few orders with no packer recorded [17].
 
-By my account about 14 pickers and packers used it, and they loved seeing their own data [1]. Eight to ten managers wanted sub-second reporting, and once they had it they "stared and questioned and used the data for hours" [1]. Marketing never used ShippingEasy; what influence AnchorFlow had there came from the sheer volume of data it collected [1]. The shipped-products rollup alone holds 770,319 units across 3,817 SKUs, one row per SKU, store and day [18].
+By my account about 14 pickers and packers used it, and they loved seeing their own data [1]. Eight to ten managers wanted sub-second reporting; with the MCP and the Slack agent they "stared and questioned and used the data for hours" [1]. Marketing never used ShippingEasy; what influence AnchorFlow had there came from the sheer volume of data it collected [1]. The shipped-products rollup alone holds 770,319 units across 3,817 SKUs, 18 March to 15 September, one row per SKU, store and day [18].
 
 ## Decisions
 
 ### Prebuilt reports, not a report builder
 
-The plan said a report builder would serve every department [4]. On 7 March I moved to prebuilt reports instead [5], and on 21 April removed the Custom Reports tab as "unused surface area" [19]. The final database holds 0 saved custom reports [20]. The builder's engine stayed behind the API, which is why a bug in it was still being fixed on 1 September: order-level metrics were summed over item rows, so revenue came out multiplied by the number of lines [21]. A surface nobody uses still has to be kept correct.
+The plan's goal was that every department could use its data, and its answer was a report builder [4]. On 7 March I moved to prebuilt reports instead [5], and on 21 April removed the Custom Reports tab as "unused surface area" [19]. The final database holds 0 saved custom reports [20]. The builder's engine stayed behind the API, which is why a bug in it was still being fixed on 2 September: order-level metrics were summed over item rows, so revenue came out multiplied by the number of lines [21]. A surface nobody uses still has to be kept correct.
 
 ### Precompute what grows with the business
 
 The shipped-products report re-derived every answer from raw order lines on every page load: 1,849 ms for the 30-day default and 5,292 ms for year to date, and it slowed as order volume grew [2]. I measured the cheaper fixes first and rejected each one: rewriting the postage join gained 1.29x, parallel query 1.14x, partition pruning did not apply because an April order can ship in July, and the database was 94% idle, so hardware was not the problem [2]. Precomputing was the only change that worked: 87 ms for year to date and 48 ms for 30 days [2].
 
-What mattered was the shape, not the multiple. The rollup grows by about 370 rows a day, one per SKU shipped, whatever the order count [2]. Past days come from the rollup and today from the live tables, joined at a watermark so that a dead worker makes the report slow but never wrong. Days are bucketed in Chicago time because the server ran on UTC [2]. Before I wired it in, I checked it on production: live and precomputed agreed on all 2,303 rows over the same snapshot [2].
+What mattered was the shape, not the multiple. The rollup grows by about 370 rows a day, with the SKUs shipped, not the order count [2]. Past days come from the rollup and today from the live tables, joined at a watermark so that a dead worker makes the report slow but never wrong. Days are bucketed in Chicago time because the server ran on UTC [2]. Before I wired it in, I checked it on production: live and precomputed agreed on all 2,303 rows over the same snapshot [2].
 
 ### Counts for people, not rates
 
@@ -49,7 +49,7 @@ I held surfaces that measure named people to a higher bar than surfaces that mea
 
 ### Insights → Products took 15 seconds
 
-In May the Products tab took 15 seconds to load [25]. Three causes were stacked. Sixteen empty future monthly partitions were planned and scanned on every query. The partitions had never been analysed, so row estimates were 14× off. And a sort spilled 22 MB to disk under the default 8 MB of working memory [25]. I dropped the empty partitions, ran ANALYZE and raised the working memory for the product queries. Buffer hits fell from 2.4M to 69k and execution from 2,079 ms to 1,189 ms [25]. Better, but still more than a second, and the shipped report kept growing with every order until I precomputed it.
+In May the Products tab took 15 seconds to load [25]. Three causes were stacked. Sixteen empty future monthly partitions were planned and scanned on every query. The partitions had never been analysed, so row estimates were 14× off. And a sort spilled 22 MB to disk under the default 8 MB of working memory [25]. I dropped the empty partitions, ran ANALYZE and raised the working memory for the product queries. Buffer hits fell from 2.4M to 69k and the query's execution from 2,079 ms to 1,189 ms [25]. Better, but still more than a second, and the shipped report kept growing with every order until I precomputed it.
 
 ### A KPI that counted an order twice
 
@@ -57,7 +57,7 @@ The out-of-stock report's Blocked Orders tile summed each SKU's order count in t
 
 ## What it measured
 
-Because every order carried its placement time and its label time, the database could say how long an order waited. Orders that needed no production were labelled in a median of 9.4 to 10.6 hours, month by month from 20 May, and 99.4% to 99.6% were labelled within a day from July on [27]. Orders that needed apparel made took a median of 46.7 to 96.3 hours [27].
+Because every order carried its placement time and its label time, the database could say how long an order waited. Orders that needed no production were labelled in a median of 9.4 to 10.6 hours, month by month for orders placed 20 May to 10 September, and 99.4% to 99.6% were labelled within a day from July on [27]. Orders that needed apparel made took a median of 46.7 to 96.3 hours [27].
 
 July looks like the best month on every measure: a median of 25.1 hours from order to label, and 41.4% labelled the same day [28]. It was also a quieter month, with 56,076 labelled orders placed against 66,247 in May [28]. By my account the floor simply caught up [1]. I don't count July as an engineering result.
 
@@ -65,9 +65,9 @@ July looks like the best month on every measure: a median of 25.1 hours from ord
 |---|---|
 | Shipped products, year to date | 5,292 ms → 87 ms [2] |
 | Shipped products, 30 days | 1,849 ms → 48 ms [2] |
-| Insights → Products | 2,079 ms → 1,189 ms [25] |
+| Insights → Products query execution | 2,079 ms → 1,189 ms [25] |
 | Low-stock report | 6.3 s → 1.05 s [26] |
-| Shipped orders naming a packer | 319,997 of 382,207 [3] |
+| Shipped orders naming a packer, March to 15 September | 319,997 [3] |
 | Units credited to packers, May to September | 543,906 [15] |
 | Stock-only orders, median order to label | 9.4–10.6 h [27] |
 
@@ -79,10 +79,10 @@ July looks like the best month on every measure: a median of 25.1 hours from ord
 
 ## Sources
 
-1. My own account, recorded 2026-12-02 — not a measurement. ShippingEasy's four report types (unshipped products, shipped products, shipped orders, custom), CSV-only output, ~30-minute or failed exports over ~2 weeks, management relying on me, inventory's ~5-minute pivot, no user tracking; ~14 pickers and packers who loved seeing their own data; ~8–10 managers who wanted sub-second reporting; marketing's influence from data volume; July a slow month.
+1. My own account, recorded 2026-12-02 — not a measurement. ShippingEasy's four report types (unshipped products, shipped products, shipped orders, custom), CSV-only output, ~30-minute or failed exports over ~2 weeks, management relying on me, inventory's ~5-minute pivot, no user tracking; ~14 pickers and packers who loved seeing their own data; ~8–10 managers who wanted sub-second reporting and used the MCP and Slack bot ("stared and questioned and used the data for hours"); marketing's influence from data volume; July a slow month.
 2. `anchorflow` f7a547cb0 — Shipped Products rollup: year to date 5,292 ms → 87 ms, 30 days 1,849 ms → 48 ms; rejected fixes 1.29x and 1.14x; DB 94% idle; ~370 rows/day; 2,303 rows verified both ways, measured on production, 2026-07-15
-3. `anchorflow` final production database, aggregate query — 319,997 of 382,207 shipped orders carry a packer (`printed_by`), measured 2026-12-02
-4. `anchorflow` a1dd18657 — data-visibility design: "Flexible, build-your-own-report system. No pre-built dashboards.", 2026-02-25
+3. `anchorflow` final production database, aggregate query — 319,997 of 382,207 shipped orders carry a packer (`printed_by`); packer-credited orders shipped 2026-03 to 2026-09-15 (none in October), status at the final dump, measured 2026-12-02
+4. `anchorflow` a1dd18657 — data-visibility design: goal "every department can see and use data"; "Flexible, build-your-own-report system. No pre-built dashboards.", 2026-02-25
 5. `anchorflow` 56c802d18 — Insights rebrand with prebuilt reports in a card grid, 2026-03-07
 6. `anchorflow` dd786a91c — 14 sidebar reports cut to 5 tabs; 6 unused reports deleted, 2026-04-06
 7. `anchorflow` web/components/insights/tabs/ and web/components/insights/reports/@4460c5f9e — three tabs (Orders, Products, Team); unshipped-products, shipped-products and shipped-orders reports
@@ -99,10 +99,10 @@ July looks like the best month on every measure: a median of 25.1 hours from ord
 18. `anchorflow` final production database, aggregate query — `shipped_product_daily`: 54,699 rows, 770,319 units, 3,817 SKUs, 2026-03-18 to 2026-09-15, measured 2026-12-02
 19. `anchorflow` acdcd7847 — Custom Reports tab removed: "Was unused surface area", 2026-04-21
 20. `anchorflow` final production database, aggregate query — 0 rows in `custom_reports`, measured 2026-12-02
-21. `anchorflow` 2b443827f — custom reports summed order-grain metrics over item rows, "revenue came out × line count", 2026-09-01
+21. `anchorflow` 2b443827f — custom reports summed order-grain metrics over item rows, "revenue came out × line count", 2026-09-02
 22. `anchorflow` PRODUCT.md:92–93@4460c5f9e — "a confident zero is worse than an em dash"; surfaces that measure named people held to a higher bar
 23. `anchorflow` 9486cf4ce — the 06:00 morning report; floor timing excluded: pack clocks cover 21.9% of orders, 677 units in 28 min renders 1,455 u/hr beside 343, 2026-07-15
-24. `anchorflow` web/components/kiosk/DESIGN.md:395@4460c5f9e — "no deficit columns; a person compares only to their own history"
+24. `anchorflow` web/components/kiosk/DESIGN.md:395-396@4460c5f9e — "no deficit columns; a person compares only to their own history"
 25. `anchorflow` 5e4799321 — Insights → Products 15 s: 16 empty future partitions, estimates 14× off, 22 MB sort spill at 8 MB; buffer hits 2.4M → 69k, 2,079 ms → 1,189 ms, 2026-05-11
 26. `anchorflow` 07959a8e9 — Blocked Orders deduplicated (4,596 vs 4,129); 12,077 units / 4,133 orders reconciled; low stock 6.3 s → 1.05 s, 2026-07-10
 27. `anchorflow` final production database, aggregate query — orders placed 2026-05-20 to 2026-09-10: no production units, median order to label 9.4 to 10.6 hours by month, 99.4% to 99.6% within one day from July; with production units, median 46.7 to 96.3 hours, measured 2026-12-02

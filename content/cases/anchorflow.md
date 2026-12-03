@@ -15,7 +15,7 @@ I co-managed fulfillment at an e-commerce company that shipped for 12 online sto
 
 In December 2025 I plugged ShippingEasy's API key into a small Python app that scanned labels and showed who was picking and packing what. It was on the floor by 23 December [2]. Two weeks later I rewrote it in Go in about two days [3][1]. It was not perfect, but it was more than the company had ever had. A board of priority slots that it ran turned what had been someone's full-time job into a five-minute task, by my account [1]. That, and how quickly the app had come together, gave management the confidence to negotiate an API-only plan with ShipStation (about $9k a year, my account) and ask whether I could build the real thing [1].
 
-I had already started. The first commit of AnchorFlow is dated 27 January 2026, and it opens with the problems I wanted gone: "Labels must print BEFORE picking", "12 separate store syncs with rate limiting issues" [4]. I spent weeks mapping the backend against the carrier API's specs, and the warehouse went live on it on 18 March, seven weeks after that first commit [5]. Of the orders placed in May, only 55 were labelled anywhere else [6].
+I had already started. The first commit of AnchorFlow is dated 27 January 2026, and it opens with the problems I wanted gone: "Labels must print BEFORE picking", "12 separate store syncs with rate limiting issues" [4]. I spent weeks mapping the backend against the carrier API's specs, and the warehouse went live on it on 18 March, seven weeks after that first commit [5]. In May, only 55 shipped orders were labelled anywhere else [6].
 
 This is the story of that system: built around how one company actually worked, until every department ran on it.
 
@@ -26,14 +26,14 @@ Each line below is my account of how the department worked on ShippingEasy, pair
 - **Fulfillment** (my department). Batches were assigned by hand, and I put bin locations on packing slips "so we kind of had a chance". Labels were printed before anyone knew whether the items were on the shelf. Afterwards, pickers scanned QR codes on phones and iPads [1], and a label was bought only at the pack station, once the order was in hand [7].
 - **Production**. Every morning someone exported an unshipped-products report and parsed it in Excel to decide which apparel to make. From late May a job at 00:05 pushed the night's full demand to production, replacing that upload [8].
 - **Priority**. An order missing a unit got a sticky note with the SKU written on it, and a Google Sheet listed what production had to rush. It became a ledger that never pushes the same order line twice [25], and then the Bridge, which netted demand against stock and work already in progress [26].
-- **Customer service**. CS created manual orders in ShippingEasy, and once a manual label was printed that unit silently became a priority. Manual orders became their own explicit class in AnchorFlow [9].
+- **Customer service**. CS created manual orders in ShippingEasy, and once a manual label was printed that unit became a priority. Manual orders became their own explicit class in AnchorFlow [9].
 - **Inventory**. "How many of this are in the queue?" meant exporting a CSV, pasting it into Excel and building a pivot table for one product, about five minutes each time, by my count [1]. An unshipped-units-by-SKU report answered it for every product at once [10].
 - **Management** relied on me to pull ShippingEasy reports. Exports longer than about two weeks could take around 30 minutes, by my account [1]. The year-to-date shipped-products report in AnchorFlow went from 5,292 ms to 87 ms once it was precomputed, measured on production [11]. Managers also got a 06:00 report on what had happened yesterday and what could ship today [12], and a Slack agent they could ask: 328 questions from people in July and 273 in August [13].
 - **Marketing** never used ShippingEasy. What reached them later was the sheer volume of data AnchorFlow collected.
 
 ## By the numbers
 
-Measured on the final production database unless noted. The floor's label era ran from 18 March to 15 September 2026.
+Measured on the final production database, whose dump ran to 8 October 2026; each window is in its source. The first AnchorFlow order shipped on 18 March, and the floor bought its last AnchorFlow label on 15 September.
 
 ::stats
 
@@ -43,13 +43,13 @@ Measured on the final production database unless noted. The floor's label era ra
 | postage bought through it | $2,164,335 [15] |
 | orders labelled on the median weekday, April to August | 2,762 [16] |
 | orders labelled on the busiest day, 4 May | 5,615 [16] |
-| of all orders arrived in the midnight hour | 54.0% [17] |
-| median order to label for stock-only orders, by month | 9.4–10.6 h [18] |
+| of orders received 18 March to 8 October, arrived in the midnight hour | 54.0% [17] |
+| median order to label for stock-only orders, by month, placed 20 May to 10 September | 9.4–10.6 h [18] |
 | stores: 11 on Shopify, 1 on WooCommerce | 12 [19] |
 | tables in the database, 218 counting monthly partitions | 149 [20] |
 | days with a commit, first commit to my last day | 175 of 225 [21] |
 
-Most of the company's orders were supplement subscriptions that renewed just after midnight. 213,739 of the 395,650 orders arrived between 00:00 and 00:59 [17], and 96.0% of the orders placed in that hour carried a subscription tag [27]. That one fact shaped the whole system: a midnight roster of exactly what had come in and what apparel had to be made, a morning wave on the floor, and a day measured in hours from order to label.
+Most of the company's orders were supplement subscriptions that renewed just after midnight. 213,739 of the 395,650 orders received by the final dump arrived between 00:00 and 00:59 [17], and in a separate count over every order in the database, 96.0% of those placed in that hour carried a subscription tag [27]. That one fact shaped the whole system: a midnight roster of exactly what had come in and what apparel had to be made, a morning wave on the floor, and a day measured in hours from order to label.
 
 By my account about 14 pickers and packers, about 10 people in customer service, 8 to 10 managers and 2 in production used it [1].
 
@@ -94,7 +94,7 @@ I built it with Claude Code as my pair programmer throughout. I chose the proble
 3. `worker-dashboard-go` d13b39a — the alpha rewritten in Go (Gin), 104 API routes ported, 2026-01-05
 4. `anchorflow` e0ca18220 MIGRATION_PLAN.md — first commit; pain points "Labels must print BEFORE picking" and "12 separate store syncs with rate limiting issues (120 req/min)", 2026-01-27
 5. `anchorflow` internal/coverage/registry.go:80 and internal/coverage/prompt.go:16 @4460c5f9e — the ShippingEasy cutover on 2026-03-18, first AnchorFlow shipped order at 2026-03-18 21:35:25Z
-6. `anchorflow` final production database, aggregate query — orders shipped with no AnchorFlow label: 16,660 placed in April 2026, 55 in May, measured 2026-12-02
+6. `anchorflow` final production database, aggregate query — shipped orders labelled outside AnchorFlow, by month: 16,660 in April 2026, 55 in May, measured 2026-12-02
 7. `anchorflow` fc12ee52f, c71b3112b — QR codes for bins (2026-03-03); "Labels are ONLY created at the pack station, never during picking" (2026-04-11)
 8. `anchorflow` 9e30c30f7, 854aaf926 — midnight roster push at 00:05 replaces the operator-driven CSV upload, code landed 2026-05-19; firing nightly by 2026-05-21
 9. `anchorflow` b0911fb69 — manual order creation, and tracking which user packed each order, 2026-02-26
@@ -102,7 +102,7 @@ I built it with Claude Code as my pair programmer throughout. I chose the proble
 11. `anchorflow` f7a547cb0 — Shipped Products rollup, year to date 5,292 ms to 87 ms, measured on production, 2026-07-15
 12. `anchorflow` 9486cf4ce — The Daily, a 06:00 weekday report on yesterday and today, 2026-07-15
 13. `anchorflow` final production database, aggregate query — Slack agent sessions asked by people: 328 in July 2026, 273 in August, measured 2026-12-02
-14. `anchorflow` final production database, aggregate export of labels per day — 319,584 labelled orders (label set, not deleted), 2026-03-23 to 2026-09-15, measured 2026-12-02
+14. `anchorflow` final production database, aggregate export of labels per day — 319,584 labelled orders (label set, not deleted), by labelled time 2026-03-23 to 2026-09-15, measured 2026-12-02
 15. `anchorflow` final production database, aggregate export of labels and postage per day — postage $2,164,335.61 over the 319,584 labelled orders, measured 2026-12-02
 16. `anchorflow` final production database, aggregate export of labels per day — weekdays April to August 2026: median 2,762 orders labelled a day; maximum 5,615 on 2026-05-04, measured 2026-12-02
 17. `anchorflow` final production database, aggregate export of order arrivals by weekday and hour — 213,739 of 395,650 orders (54.0%) arrived 00:00–00:59 Chicago time, 2026-03-18 to 2026-10-08, measured 2026-12-02
@@ -115,6 +115,6 @@ I built it with Claude Code as my pair programmer throughout. I chose the proble
 24. `anchorflow` docs/HANDOFF.md@4460c5f9e — the handoff, "Last verified: 2026-09-09"
 25. `anchorflow` 02cc27598 — the manual priority pusher and its `priority_sends` ledger, deduplicated per order line, 2026-07-03
 26. `anchorflow` 3f9931eb0 — the needs compute behind the Bridge, 2026-07-21
-27. `anchorflow` final production database, aggregate query — of the 216,032 orders placed 00:00–00:59 Chicago time, 207,347 (96.0%) carried a subscription tag, measured 2026-12-02
+27. `anchorflow` final production database, aggregate query — of the 216,032 orders placed 00:00–00:59 Chicago time, 207,347 (96.0%) carried a subscription tag; every not-deleted order to the final dump of 2026-10-08, measured 2026-12-02
 
 Source is private; available on request.
