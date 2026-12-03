@@ -11,9 +11,9 @@ figure: Orders labelled per day, 23 March to 15 September 2026, with the days th
 - **Key decision.** Precompute the shipped-products report instead of re-deriving it on every load, after measuring cheaper fixes and rejecting each [2]. Past days came from a rollup and today from live tables, so a dead worker made it slow, never wrong [2].
 - **Result.** The year-to-date report fell from 5,292 ms to 87 ms on production [2], and AnchorFlow named the packer on 319,997 of 382,207 shipped orders in the final database [3].
 
-On ShippingEasy a report was something I ran for other people. Upper management was not at home in Excel, so when they wanted to know what had shipped, they asked me, and I exported a CSV, waited, and built the answer by hand [1]. In AnchorFlow the year-to-date shipped-products report answered in 87 ms once I precomputed it, down from 5,292 ms, measured on production [2].
+In May the Products tab of Insights, AnchorFlow's reports, took 15 seconds to load [25]. Reports were supposed to be the easy part. On ShippingEasy a report was something I ran for other people: upper management was not at home in Excel, so when they wanted to know what had shipped, they asked me, and I exported a CSV, waited, and built the answer by hand [1]. By 15 July the year-to-date shipped-products report answered in 87 ms once I precomputed it, down from 5,292 ms, measured on production [2].
 
-The other half of this chapter is people. ShippingEasy could not say who had packed an order [1]. By the end, AnchorFlow named the packer on 319,997 of the 382,207 shipped orders in the final database, a total that includes orders labelled (given a carrier shipping label, which pays the postage) outside it [3], and the people being measured could see their own numbers.
+The other half of this chapter is people. ShippingEasy could not say who had packed an order [1]. By the end, AnchorFlow named the packer on 319,997 of the 382,207 shipped orders in the final database [3]. That base counts every shipped order, including those whose shipping label was bought outside AnchorFlow. The people being measured could see their own numbers.
 
 ## Milestones
 
@@ -34,7 +34,7 @@ The other half of this chapter is people. ShippingEasy could not say who had pac
 
 By my account [1], ShippingEasy had four kinds of report: unshipped products, shipped products, shipped orders and custom reports. They came out as CSV only, so everything went through Excel. Exporting more than about two weeks could take around 30 minutes to load, or fail outright. Inventory did not use ShippingEasy except to ask how many orders or units of a product were in the queue when stock looked low, and every answer was an export, a paste into Excel and a pivot table for one product at a time: about five minutes, asked constantly. And the system had no record of which person had picked or packed anything.
 
-## What I built: reports in the floor's words
+## What I built: reports under the names people knew
 
 My first plan, on 25 February, was the opposite of what shipped. It called for a "flexible, build-your-own-report system. No pre-built dashboards" [4]. On 7 March I rebuilt the analytics pages as Insights, a grid of prebuilt reports [5]. A month later I cut 14 sidebar reports down to five tabs and deleted six unused ones [6]. By the handoff, Insights had three tabs, Orders, Products and Team, and its reports kept ShippingEasy's names: unshipped products, shipped products, shipped orders [7][1]. The vocabulary carried over; the data behind it was replaced. Orders shipped through ShippingEasy had no label, tracking or cost in AnchorFlow, so I filtered them out of every Insights query instead of letting them pollute the numbers [8].
 

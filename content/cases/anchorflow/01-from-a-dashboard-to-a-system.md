@@ -11,9 +11,9 @@ figure: Orders labelled in AnchorFlow and elsewhere each month: ShippingEasy sti
 - **Key decision.** Shadow mode per store, not per org: a store's orders arrived while label buying stayed off, so stores went live singly rather than all at once. The move took weeks: eight stores by 21 April [14][20].
 - **Result.** Seven weeks from first commit to go-live on 18 March [10][19]. In April, 16,660 shipped orders were still labelled elsewhere; in May, 55 were [22].
 
-I made the first commit of AnchorFlow on 27 January 2026, and the warehouse went live on it on 18 March, seven weeks later [10][19]. It ran beside ShippingEasy while the stores came over one at a time. In April, 16,660 shipped orders were still labelled elsewhere; in May, 55 were [22].
+Around 1 February 2026 the company asked whether I could build the real system, and I said yes [1]. What it had until then was a small app of mine on ShippingEasy's API, on the floor since 23 December [3]. The company shipped for 12 online stores out of one warehouse, and every label came out of ShippingEasy [10]. I co-managed fulfilment (picking, packing and shipping orders). By my account ShippingEasy was slow, its reports took around 30 minutes or failed, it could not say who had done what, and labels were printed before anyone knew whether the items were on the shelf [1].
 
-Until then the company shipped for 12 online stores out of one warehouse, and every label came out of ShippingEasy [10]. I co-managed fulfilment (picking, packing and shipping orders). By my account it was slow, its reports took around 30 minutes or failed, it could not say who had done what, and labels were printed before anyone knew whether the items were on the shelf [1]. This chapter is how a small app on ShippingEasy's API turned into the system the company ran on, and how it went live without stopping the floor, the warehouse team that picked, packed and shipped the orders.
+This chapter is how that small app turned into the system the company ran on, and how it went live without stopping the floor (the warehouse team that picked, packed and shipped the orders): beside ShippingEasy, one store at a time.
 
 ## Milestones
 
@@ -42,29 +42,28 @@ The key was not purely read-only. In January the alpha pushed customer service's
 
 By my account, a developer friend told me Python wasn't ideal for this backend and to use Go, and I soon found out why [1]. The Python app's last weeks raised the Gunicorn timeout to 300 seconds and fell back to polling because "Railway doesn't support WebSocket upgrade" [4]. On 5 January I began the Go rewrite against the same database; its first commit claims 104 API routes ported [5], and by my account it took about two days [1]. Its README, doc-claimed, put one endpoint at about 4 ms against 45 ms in Python, and memory at about 30 MB against 200 MB [5].
 
-By my account the alpha's priority wall, a warehouse screen listing the clothing units production (the department that made the clothes in-house) had to rush for orders already waiting, was what convinced management: priority had been someone's full-time job and became a five-minute task. That, and how quickly the app had come together, led the company to negotiate an API-only ShipStation/ShipEngine (the carrier API AnchorFlow would buy labels through) plan at about $9k a year, and around 1 February to ask whether I could build the real system. I said yes [1].
+By my account the alpha's priority wall, a warehouse screen listing the clothing units production (the department that made the clothes in-house) had to rush for orders already waiting, was what convinced management: priority had been someone's full-time job and became a five-minute task. That, and how quickly the app had come together, led the company to negotiate an API-only plan, about $9k a year, with ShipStation/ShipEngine, the carrier API AnchorFlow would buy labels through, and around 1 February to ask whether I could build the real system [1].
 
-I had already started. AnchorFlow's first commit restates the alpha's bugs as requirements: "Sync lag (labels print before orders appear in system)", "Ghost orders stuck in 'ready' status", "Labels must print BEFORE picking (causes verification issues)" [10]. By my account the plan was mine alone, and it was not a migration: the Go alpha "was left in the dust", and for weeks I mapped the new backend by myself against the ShipStation API's specs [1]. The alpha kept running beside it. Its last commit is dated 25 March, the 831st since the rewrite began [9].
+I had already started. AnchorFlow's first commit, on 27 January, restates the alpha's bugs as requirements: "Sync lag (labels print before orders appear in system)", "Ghost orders stuck in 'ready' status", "Labels must print BEFORE picking (causes verification issues)" [10]. By my account the plan was mine alone, and it was not a migration: the new backend left the Go alpha "in the dust", and for weeks I mapped it by myself against the ShipStation API's specs [1]. The alpha itself kept running beside it; its last commit was on 25 March, the 831st since the rewrite began [9].
 
-## From sandbox to production
+## From sandbox to go-live
 
-The first plan ran five phases over ten weeks, ending with "Parallel run with ShippingEasy" and "Full cutover" [10]. In February I moved the label client to ShipStation's v2 API on the 9th, reverted it the next morning, and landed it for good on the 20th [12]. The steps to production, the live system the floor shipped on, were these.
+The first plan ran five phases over ten weeks, ending with "Parallel run with ShippingEasy" and "Full cutover" [10]. In February I moved the label client to ShipStation's v2 API on the 9th, reverted it the next morning, and landed it for good on the 20th [12]. The steps to the live system the floor shipped on were these.
 
 1. **13 March.** A planning doc set the target: "start with 1-2 pilot stores running in parallel with ShippingEasy" [15]. That evening shadow mode shipped, a flag on each store that let its orders arrive and show while refusing to buy labels [14].
 2. **16 March.** A go-live hardening plan: "Fix all 11 audit findings (5 must-fix, 6 should-fix)", with "No new features" [16]. I made 123 commits that day [17].
-3. **18 March.** Go-live. The first order shipped through AnchorFlow at 21:35:25 UTC [19].
-4. **Store by store.** Counting each store's first AnchorFlow label, the first came over on 18 March, six by 31 March and eight by 21 April [20].
+3. **17 March.** One commit of 33 audit fixes reached the live system at 08:18 and was reverted at 08:32 [18]; [chapter 16](../how-i-built-it/) tells that story in full.
+4. **18 March.** Go-live. The first order shipped through AnchorFlow at 21:35:25 UTC [19].
 5. **26–27 March.** Orders shipped through ShippingEasy had no label, tracking or cost in AnchorFlow, so I filtered them out of every report query; the next day the shadow-mode warnings came off the stores page [21].
+6. **Store by store.** Counting each store's first AnchorFlow label, the first came over on 18 March, six by 31 March and eight by 21 April [20].
 
 ::figure
 
 In March, 2,293 orders were labelled in AnchorFlow and 7,029 elsewhere. In April it was 54,933 against 16,660. From May to August the monthly count labelled elsewhere was 55, 49, 87 and 12, against 68,981, 60,364, 61,364 and 48,786 in AnchorFlow [22].
 
-On 17 March, the day before go-live, one commit of 33 audit fixes reached production at 08:18 and was reverted at 08:32 [18], a story [chapter 16](../how-i-built-it/) tells in full.
-
 ## The data model
 
-The final database held 149 logical tables: 145 plain tables and 4 partitioned parents, whose 69 monthly partitions make 218 [23]. They carried 21,202,667 rows and 1,447 indexes in 12,298,016,447 bytes [23]. The schema lived in numbered migrations: 467 files, with production at version 478 at handoff, the notes I left on 9 September for whoever ran AnchorFlow next [26]. All SQL was hand-written through pgx, with no ORM [13]. Rows were scoped by store, with `store_id → org_id` as the join [27].
+The final database held 149 logical tables: 145 plain tables and 4 partitioned parents, whose 69 monthly partitions make 218 [23]. They carried 21,202,667 rows and 1,447 indexes in 12,298,016,447 bytes [23]. The schema lived in numbered migrations: 467 files, with the production database at version 478 at handoff, the notes I left on 9 September for whoever ran AnchorFlow next [26]. All SQL was hand-written through pgx, with no ORM [13]. Rows were scoped by store, with `store_id → org_id` as the join [27].
 
 A week before go-live I partitioned `orders` by month on `created_at`, then `order_items`, `audit_log` and `stock_movements` [24]. The migration wrote down its two costs: the Shopify-order unique index lost its uniqueness, because a partitioned table's unique index must include the partition key, and foreign keys into `orders` were "intentionally NOT re-added" [25]. The first cost came due in June, when a claims table had to restore database-enforced dedup [28]; [chapter 8](../twelve-stores/) tells that story.
 
@@ -84,7 +83,7 @@ On 13 March I also wrote a ten-phase roadmap [31]. I shipped on the narrower 16 
 
 ## What broke: the Postgres 18 move
 
-Production ran Postgres 17 by May [32]. On 31 August I moved it to 18, and the first path failed. At 17:49 my notes said Railway now did in-place major upgrades; at 18:57 I found the control was not on our account, so the move became a dump and restore into a new service: "Documented capability is not available capability" [33].
+The production database ran Postgres 17 by May [32]. On 31 August I moved it to 18, and the first path failed. At 17:49 my notes said Railway now did in-place major upgrades; at 18:57 I found the control was not on our account, so the move became a dump and restore into a new service: "Documented capability is not available capability" [33].
 
 The risk was settings, not data. A before-and-after check captured every non-default setting, role, extension and partition count in 102 lines, and the 18 `ALTER SYSTEM` statements became a runnable file [34]. That file caught its own bug: reading `pending_restart` in the same session as `pg_reload_conf()` returned "ZERO ROWS" for a cluster that owed three restart-tier settings [34]. The nightly offsite dump pinned a Postgres 17 client that would have refused an 18 server, so its fix landed before the cutover [35]. The rehearsal measured nine minutes of data movement, 450 s of dump and 81 s of restore, not the 45–90 I had projected [36].
 

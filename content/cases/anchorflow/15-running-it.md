@@ -1,7 +1,7 @@
 ---
 title: Running it: deploys, backups and the handoff
 part: Running it, and how I built it
-summary: Production was the only floor. The net I built to rescue skipped deploys caused two incidents of its own, and two backup tiers were found broken before I trusted them.
+summary: There was no staging environment. The net I built to rescue skipped deploys caused two incidents of its own, and two of the three backup tiers were found broken.
 figure-tables: The database's size on disk by table, partitions of one table added together: three tables held most of it.
 figure: The one path a commit took to production, the nets added around it and what two of them broke, and the three backup tiers in the order I would restore from them.
 ---
@@ -12,9 +12,9 @@ figure: The one path a commit took to production, the nets added around it and w
 - **Key decision.** One way to deploy: I removed CI's deploy job and kept Railway's [10]. The cost was that Railway's skip logic became the failure surface; on 31 July four merges landed and none deployed [11].
 - **Result.** The nets caused two incidents of their own: production served nothing for 3 minutes on 1 September [26], and served a 25 August build of the warehouse UI for 14 minutes on 4 September [29].
 
-AnchorFlow ran on Railway with no staging environment. Every commit to main that passed CI went straight to the system the floor was working in, and in August 2026 there were 693 pushes to main [1]. Hosting usually cost about $50–70 a month, by my account [2].
+On 1 September production served nothing for three minutes. The audit log, which normally took 23–49 rows a minute, had none at all for 14:45, 14:46 and 14:47 UTC [26]. The cause was a net I had built myself, to rescue deploys that Railway had skipped.
 
-The net I built to rescue skipped deploys caused two incidents of its own, and two of the three backup tiers failed once before I trusted them. This chapter covers those nets, the move to Postgres 18, the backups, the audit I ran before leaving, and the handoff.
+AnchorFlow ran on Railway with no staging environment. Every commit to main that passed CI went straight to the system the floor was working in, and in August 2026 there were 693 pushes to main [1]. Hosting usually cost about $50–70 a month, by my account [2]. The nets caused one more incident three days later, and two of the three backup tiers were found broken; none was ever restore-drilled on a schedule. This chapter covers those nets, the move to Postgres 18, the backups, the audit I ran before leaving, and the handoff.
 
 ## Milestones
 
@@ -47,7 +47,7 @@ The figure shows where it ended: one path to production, the nets around it and 
 
 ## Decisions
 
-### No staging floor
+### Gates instead of a staging environment
 
 On 29 January CI gained a staging deploy job with "Placeholder deployment commands" [7]. No staging environment ever existed: "There is no staging floor — production is the only floor." [8] Production sat behind gates instead: green CI, Railway's "Wait for CI", and a `BEGIN … ROLLBACK` dry run before any data fix [9]. The cost showed in August: 693 pushes to main, each a CI fan-out of about 24 jobs, $237 in Actions minutes [1]. [Chapter 16](../how-i-built-it/) tells how the rules for commits changed in response.
 
@@ -71,7 +71,8 @@ What I missed: the new service had no volume-backup schedule. The schedule did n
 
 ## Backups: three tiers, two of them found broken
 
-- **Offsite dump.** The nightly job was added on 8 May [5], but its first real run was 25 August: it uploaded 2.9 GB, then crashed computing the retention cutoff [17]. From 29 August backups were dead. The bucket was versioned, so deletes freed nothing: the script counted 7,080,774,311 bytes while the bucket held 10,010,045,364 against a 10 GB cap [18]. On 31 August I found that every dump restored a database that couldn't be used: 705 GRANTs and 4 default-privilege rules dropped, and none of the 6 database-level settings carried [19]. On 2 September a verified dump of 1,813,513,107 bytes died uploading a 2.8 KB file, leaving 40 hours with no verified offsite copy, "found by looking rather than by reading the alert" [20]. The next day the real cause surfaced: the storage cap refusal arrives as a closed connection, which "reads as a network blip, and was fixed as one" [21].
+- **Offsite dump.** The nightly job was added on 8 May [5], but its first real run was 25 August: it uploaded 2.9 GB, then crashed computing the retention cutoff [17]. From 29 August backups were dead. The bucket was versioned, so deletes freed nothing: the script counted about 7.08 GB while the bucket held 10.01 GB against a 10 GB cap [18].
+- **Offsite dump, on restore.** On 31 August I found that every dump restored a database that couldn't be used: 705 GRANTs and 4 default-privilege rules dropped, and none of the 6 database-level settings carried [19]. On 2 September a verified dump of 1,813,513,107 bytes died uploading a 2.8 KB file, leaving 40 hours with no verified offsite copy, "found by looking rather than by reading the alert" [20]. The next day the real cause surfaced: the storage cap refusal arrives as a closed connection, which "reads as a network blip, and was fixed as one" [21].
 - **Point-in-time recovery.** Enabled on 25 August. Until 31 August the runbooks said there was no such tier [22].
 - **Volume backups.** Lost at the cutover; daily (6-day) and weekly (27-day) schedules recreated on 9 September [9].
 
@@ -85,13 +86,13 @@ What the backups had to carry was mostly history. At the final dump, on 8 Octobe
 
 The first net, on 22 May, had CI post its own success statuses to break a Railway cancel-loop that had buried main deploys for 16 hours [24]. The second was a deploy reconciler on 3 August, after production sat on a stale commit for three days "with every PR showing merged and every check green" [25].
 
-**The three-minute outage, 1 September.** Symptom: the audit log had zero rows for 14:45, 14:46 and 14:47 UTC, against a baseline of 23–49 rows a minute, "the only mid-workday hole in twelve weekdays" [26]. Diagnosis: a branch I added on 30 August to break a CI-gate deadlock force-deployed over a deploy already in flight, so Railway built a byte-identical image and cut over twice. Fix: the reconciler stood down on anything waiting, and the stale-deploy check moved to a verifier on a 10-minute schedule that refused to deploy over anything in flight [26]. It shipped observe-only [27], and went live after eight scheduled runs each stood down for the right reason [28].
+**The three-minute outage, 1 September.** Symptom: the audit log had zero rows for 14:45, 14:46 and 14:47 UTC, against a baseline of 23–49 rows a minute, "the only mid-workday hole in twelve weekdays" [26]. Diagnosis: a code path I added to the reconciler on 30 August to break a CI-gate deadlock force-deployed over a deploy already in flight, so Railway built a byte-identical image and cut over twice. Fix: the reconciler stood down on anything waiting, and the stale-deploy check moved to a verifier on a 10-minute schedule that refused to deploy over anything in flight [26]. It shipped observe-only [27], and went live after eight scheduled runs each stood down for the right reason [28].
 
-**The watchdog that moved production backwards, 4 September.** Symptom: the warehouse UI served a 25 August build for 14 minutes [29]. Diagnosis: the verifier took the first row of a GitHub run listing as the newest green commit, and the listing has no promised order; five consecutive calls returned the newest run four times and a run from 25 August once. Five backend redeploys of the old commit failed only because the pre-deploy migration refused an older schema, "luck, not a designed guard"; six frontend redeploys of it were made, and one served the warehouse UI from the 25 August build for 14 minutes. Fix: sort the list, and refuse any target that is an ancestor of what is live. Replaying the incident's inputs, the same listing then selected the newer commit [29].
+**The watchdog that moved production backwards, 4 September.** Symptom: the warehouse UI served a 25 August build for 14 minutes [29]. Diagnosis: the verifier took the first row of a GitHub run listing as the newest green commit, and the listing has no promised order; five consecutive calls returned the newest run four times and a run from 25 August once. Five backend redeploys of the old commit failed only because the pre-deploy migration refused an older schema, "luck, not a designed guard"; six frontend redeploys of it were made, and one of them went live. Fix: sort the list, and refuse any target that is an ancestor of what is live. Replaying the incident's inputs, the same listing then selected the newer commit [29].
 
 ## The audit and the handoff
 
-On 1 September I ran a read-only audit of the operational surface: findings first, then each accepted fix as its own commit. The fixes went live on 2 September as 25 commits [30]. Its first finding was that Sentry, the service that collected the app's errors, had received nothing since 20 August, and no alert had said so [30]; [chapter 11](../what-ran-without-a-human/) tells why nothing noticed, and how panics in 33 loops were made to recover per tick. Boot was fatal without Redis, the in-memory store that held the job queues and locks, and the backend's restart policy gave up after three tries; from then on it restarted always [31].
+On 1 September I ran a read-only audit of the operational surface: findings first, then each accepted fix as its own commit. The fixes went live on 2 September as 25 commits [30]. Its first finding was that Sentry, the service that collected the app's errors, had gone dark on 20 August with no alert saying so [30]; [chapter 11](../what-ran-without-a-human/) tells that story. Boot was fatal without Redis, the in-memory store that held the job queues and locks, and the backend's restart policy gave up after three tries; from then on it restarted always [31].
 
 On 9 September I filed every open gap as an issue, deleted twelve dead Actions secrets, and wrote down one deadline: on 1 December Railway would stop honouring the config file that carries the backup schedule, and "a silently unscheduled backup is the worst failure this system has" [9]. The CI runbook's on-call section still reads "Currently: nobody. Solo dev." [32]
 

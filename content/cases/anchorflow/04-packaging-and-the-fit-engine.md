@@ -11,9 +11,9 @@ figure: An order walks down the ladder and stops at the first rung that is sure;
 - **Key decision.** Silence over a guess: a rung spoke only when sure, because "A suggestion that's right half the time trains packers to ignore it" [7]. It gave up coverage: mixed orders, 9.9% of volume, first got nothing [7].
 - **Result.** Apparel-only orders went live at 84.9% over 698 shipments [4]. At handoff (my notes of 9 September for whoever ran AnchorFlow next), live fit agreement was 82.9% on a replay of past shipments [5].
 
-The box a parcel ships in sets what its label costs, and for most of 2026 AnchorFlow did not know the box. Until 7 May, rate requests carried a weight and no dimensions; at one store, weight-only rating bought 1,394 Priority Mail labels in five days at an average of $17.91, against $7.94 for Ground Advantage [1], a leak told in [chapter 5](../the-rate-engine-and-costs/). The fix that day declared every parcel as one of two hardcoded sizes, which was wrong in both directions: a 24x18x6 carton went out declared as a 9x7x5 [2]. And on 15 July, none of the 5,534 products in the catalogue had dimensions recorded [3].
+The box a parcel ships in sets what its label costs, and for most of 2026 AnchorFlow did not know the box. Until 7 May, rate requests carried a weight and no dimensions, a leak told in [chapter 5](../the-rate-engine-and-costs/) [1]. The fix that day declared every parcel as one of two hardcoded sizes, which was wrong in both directions: a 24x18x6 carton went out declared as a 9x7x5 [2]. And on 15 July, none of the 5,534 products in the catalogue had dimensions recorded [3].
 
-From that day I built a ladder that suggested a box at the pack station: rules I dictated off the floor, then a 3D fit engine wherever no rule applied, then the floor's own shipping history; as first built, an order none of them answered got no suggestion. Until 27 August the fit engine went live one kind of order at a time, only after a shadow grade, run without showing packers anything, against the boxes packers actually chose cleared a 70% bar. Apparel-only orders cleared it at 84.9% over 698 shipments [4]. At handoff, live fit agreement was 82.9%, measured on a replay [5].
+From that day I built a ladder that suggested a box at the pack station: rules I dictated off the floor, then a 3D fit engine wherever no rule applied, then the floor's own shipping history; as first built, an order none of them answered got no suggestion. Until 27 August the fit engine went live one kind of order at a time. Each kind first ran in shadow, graded against the boxes packers chose without showing them anything, and went live only above 70% [9][4].
 
 ## Milestones
 
@@ -68,11 +68,11 @@ A packer who saw "9x7x5 Suggested" and picked a 10x10x10 overrode the rule; one 
 
 ### Change the packer only on a replay
 
-The first engine packed in shelves, a heuristic that "abandons every cubic inch still free in a layer the moment that layer closes" [20]. On 25 July I added an extreme-point packer behind a seam, with production unchanged, and graded both on the same baskets (an order's set of items): 64.1% to 66.8% over 4,198 silent shipments [20]. It went to production on 12 August after a 30-day replay: on the 6,228 baskets where rules were silent, agreement rose from 60.7% to 67.1%, and where the two packers disagreed the new one was right 472 times to 79 [21].
+The first engine packed in shelves, a heuristic that "abandons every cubic inch still free in a layer the moment that layer closes" [20]. On 25 July I added an extreme-point packer behind a seam, with production unchanged, and graded both on the same baskets (an order's set of items): 64.1% to 66.8% over 4,198 silent shipments [20]. It went live on 12 August after a 30-day replay: on the 6,228 baskets where rules were silent, agreement rose from 60.7% to 67.1%, and where the two packers disagreed the new one was right 472 times to 79 [21].
 
 ### Shape history: cut the catch-all, then add fallbacks under their own names
 
-By late August the fit engine's silence had causes no geometry could touch. Over 30 days, 1,557 shipments had an unmeasured SKU, 1,116 an unclassed one, and 959 were mixed apparel:Yet the floor was consistent on those baskets, 93.7% on unmeasured ones and 96.9% on unclassed [22]. On 27 August I added shape history: what the floor last shipped for this basket, a mode over a ladder of basket keys, rebuilt nightly [23]. On an offline replay over 25,021 shipments, train and test disjoint in time, the same items in the same quantities scored 98.6%, the same classes and quantities 89.1%, and the same set of classes 67.0%; that third tier stayed out of the trusted rungs [22]. A catch-all, the house default for any basket, scored 0.5%: "It existed to guarantee a 100% suggestion rate and it guaranteed a 100% suggestion rate — of noise." I cut it, and the ladder was allowed to decline [22].
+By late August the fit engine's silence had causes no geometry could touch. Over 30 days, 1,557 shipments had an unmeasured SKU, 1,116 an unclassed one, and 959 were mixed apparel. Yet the floor was consistent on those baskets, 93.7% on unmeasured ones and 96.9% on unclassed [22]. On 27 August I added shape history: what the floor last shipped for this basket, a mode over a ladder of basket keys, rebuilt nightly [23]. On an offline replay over 25,021 shipments, train and test disjoint in time, the same items in the same quantities scored 98.6%, the same classes and quantities 89.1%, and the same set of classes 67.0%; that third tier stayed out of the trusted rungs [22]. A catch-all, the house default for any basket, scored 0.5%: "It existed to guarantee a 100% suggestion rate and it guaranteed a 100% suggestion rate — of noise." I cut it, and the ladder was allowed to decline [22].
 
 The same afternoon, at 15:56, I reversed half of that. I wanted every package to get an answer ("the whole goal is 100% suggest/enforced rate"), and I added fallback rungs below the trusted ones: the fit engine outside its live slices at 56.2%, then classes, unit-count band and the house default at 63.1%, 10.5% and 0.2%. What separated them from the cut tier was the stamp: each rung wrote its own source on the shipment, so its accuracy was graded apart from the trusted numbers [19]. From 28 August to 15 September, shape history answered 1,471 shipments and was taken on 1,056; the open fit rung answered 1,904 and was taken on 1,355 [16]. On 8 September a replay settled the order of the top rungs: on fit baskets the floor's own history agreed 86.6% and the engine 87.9%, so "The shape rung does not belong ahead of fit." [24]
 
@@ -104,7 +104,7 @@ At handoff the ladder was one function: each rung returned nothing when it was n
 
 ### The pilot that recorded nothing
 
-The selector first went to admins only [6], and by evening there was nothing to grade: 0 suggestion-and-pick pairs across 220,328 shipments, because admins don't pack [25]. At 21:56 I flipped the single gate so every packer saw the selector [25]. The first frozen suggestion was recorded at 07:15 the next morning [16].
+The selector first went to admins only [6], and by evening there was nothing to grade: across 220,328 shipments the admin pilot recorded not one suggestion beside a pick, because admins don't pack [25]. At 21:56 I flipped the single gate so every packer saw the selector [25]. The first frozen suggestion was recorded at 07:15 the next morning [16].
 
 ### The cooler was a brick
 
@@ -125,7 +125,7 @@ Cooler orders were dark. All four cooler SKUs failed classification, so the engi
 ## What I'd change
 
 - Measure products on the way in. The fit engine waited on a tape measure or a convention, and 1,557 shipments were still silent for want of a dimension over 30 days measured in late August [22].
-- Settle the coverage question first. I wrote that the ladder may decline and asked for a 100% suggestion rate on the same day; the stamps kept the numbers honest, but the control group was the price [19].
+- Settle the coverage question first. I wrote that the ladder may decline and asked for a 100% suggestion rate on the same day; the stamps kept the numbers honest, but switching off the 3% control group was the price [19].
 
 The box the packer picked then went into the rate request, which is [chapter 5](../the-rate-engine-and-costs/).
 

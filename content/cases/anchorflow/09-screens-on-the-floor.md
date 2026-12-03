@@ -6,14 +6,14 @@ figure: The wall's design rounds from 7 August to 9 September, read left to righ
 ---
 ::brief
 
-- **Problem.** By my account, ShippingEasy, the shipping software the company ran on before AnchorFlow, could not track users, so nobody on the floor, the warehouse team that picked, packed and shipped orders, could see their own work [1].
+- **Problem.** ShippingEasy, the shipping software the company ran on before AnchorFlow, could not track users, so nobody on the floor (the warehouse team) could see their own work, by my account [1].
 - **What I built.** AnchorFlow's own wall, a TV on the warehouse wall showing the floor's live numbers, which went up on 7 August 2026 [3], and a home dashboard rebuilt across 112 commits [8].
 - **Key decision.** A person compares only to their own history [26]. The wall ranked on units [25], never drew the leader bigger [26], and showed today only, accepting a board that "is empty most evenings and every weekend" [23].
 - **Result.** Fourteen design rounds on main by 24 August, and a fifteenth paused on a branch [4][5]. By my account the pickers and packers loved seeing their own data [1]; no table here measures that.
 
-From January a TV on the floor showed a podium leaderboard sized for all 11 workers, run by the alpha, the small app I built on ShippingEasy's API before AnchorFlow [2]. ShippingEasy itself could not track users, by my account, so until then nobody on the floor could see their own work [1].
+On the morning of 21 August I looked at the wall, the TV on the warehouse wall that showed the floor's live numbers, and wrote: "it just looks like every other dashboard. the goal was 1 of 1" [13]. It had gone up on 7 August [3]. The floor, the warehouse team that picked, packed and shipped the orders, had first seen its own work in January, on a podium leaderboard sized for all 11 workers, run by the alpha, the small app I built on ShippingEasy's API before AnchorFlow [2]. ShippingEasy itself could not track users, by my account [1].
 
-AnchorFlow's own wall went up on 7 August 2026 [3]. By 24 August it had been through fourteen design rounds on main, and a fifteenth, a rebuild on a branch, was paused at the handoff (the notes I left on 9 September for whoever ran AnchorFlow next) [4][5]. By my account, the pickers and packers loved seeing their own data [1]. No table in this chapter can measure that.
+By 24 August the wall had been through fourteen design rounds on main, and a fifteenth, a rebuild on a branch, was paused at the handoff (the notes I left on 9 September for whoever ran AnchorFlow next) [4][5]. By my account, the pickers and packers loved seeing their own data [1]. No table in this chapter can measure that.
 
 ## Milestones
 
@@ -42,7 +42,7 @@ The home dashboard was the first screen everyone saw, and I kept rebuilding it: 
 - **June.** Tiles you could drag and pin, and the one-day wallboard mode. On 30 June I removed the drag-and-drop for a static KPI (key figure) grid [7].
 - **4 August.** The command centre that lasted, built from one open-orders pass "so no two bands can disagree". It ran for admins for a day, then went to everyone, because "Two live dashboards would mean two sets of numbers to keep honest" [10].
 
-From 4 August [10] the dashboard kept names off, and by the handoff the page was two objects, a table of stores and a shipped trend, under a header that still carries the rule: "No named people anywhere — per-person output lives on the Team tab only." [11] Three days later the names went somewhere else: the wall.
+From 4 August the dashboard kept names off [10]. Three days later, on 7 August, the names went somewhere else: the wall [3]. By the handoff the dashboard was two objects, a table of stores and a shipped trend, under a header that still carries the rule: "No named people anywhere — per-person output lives on the Team tab only." [11]
 
 ## The wall, round by round
 
@@ -51,10 +51,10 @@ The repo records the room as "facts about the room and the hardware, not design 
 ::figure
 
 - **7 August.** A dark ranked table that drew its own liveness lamp, "because a wall display that silently freezes is worse than one that is obviously broken" [3].
-- **9 August.** One scorecard per packer, because the table put five numbers on every row and "a passer-by had to parse all of them to find the one they came for" [14]. That evening I asked for a light board. Claude Code's commit retracted its own earlier comment, "a light board on a wall TV is glare", as "my inference about a room I have never seen, from someone who has" [15]. It is the plainest case of a rule I kept: inference is not measurement.
+- **9 August.** One scorecard per packer, because the table put five numbers on every row and "a passer-by had to parse all of them to find the one they came for" [14]. That evening I asked for a light board. The commit from Claude Code, the AI coding tool I built with, retracted its own earlier comment, "a light board on a wall TV is glare", as "my inference about a room I have never seen, from someone who has" [15]. It is the plainest case of a rule I kept: inference is not measurement.
 - **17 to 20 August.** Six looks and five colourways went in as auditions. "Console was on the wall when the call came", and the rest came out, 1,118 lines from one file [16].
 - **20 August.** A generative wall: cards rotating through five slots, each on its own clock, in a look called Pit Wall [17]. The racing metaphor went too far, and that night I asked: "what is a LAP? it's an order. we have never used the word lap." Every racing word came off the glass [18].
-- **21 August.** My verdict that morning was "it just looks like every other dashboard. the goal was 1 of 1". The brief that followed set the method: "MOCK THE REAL OUTPUT first" [13]. I picked a dark umber ground called Asphalt, and the wall's design document was rewritten from the built wall [19].
+- **21 August.** After that morning's "1 of 1" verdict, the brief that followed set the method: "MOCK THE REAL OUTPUT first" [13]. I picked a dark umber ground called Asphalt, and the wall's design document was rewritten from the built wall [19].
 - **24 August.** A census found 20 of the wall's 26 cards were only a word and a number, so the first cards got graphical forms. The same day a card titled "AGAINST THE BOOK", "our own codename leaked onto the glass", became "TODAY · LAST 90 DAYS" [20].
 - **2 September.** A rebuild called Main TV, one composed picture instead of a grid of cards, started on a branch. I paused it; the handoff records it as "Paused by the owner, not abandoned" [5].
 
@@ -64,7 +64,7 @@ Taste set the look; measurement set the content. A carrier-mix card died because
 
 ### Show today, even when it leaves the wall blank
 
-On 9 August I widened the board to 30 days and measured what that cost. A 30-day window moves 2-4% a day, and a live pack is "invisible against a total of 6,729". Today-only had its own problem: over 14 days not one pack landed on a Saturday or Sunday, and 90% of a weekday fell between 07:00 and 16:00 [22]. A board that switched modes on output came next, the same evening [22]. On 10 August I chose today only, with its cost written down: "the board is empty most evenings and every weekend… That is the honest state of the day it names." [23] On 21 August I reversed a later rule, that an idle band shows nothing, for the live band alone: "an empty band is a defect" [24].
+On 10 August I chose today only, with its cost written down: "the board is empty most evenings and every weekend… That is the honest state of the day it names." [23] The day before, I had tried the alternatives. A 30-day board moved 2-4% a day, so a live pack was "invisible against a total of 6,729"; a board that switched modes on output followed the same evening [22]. Today-only's cost was measured too: over 14 days not one pack landed on a Saturday or Sunday, and 90% of a weekday fell between 07:00 and 16:00 [22]. On 21 August I reversed a later rule, that an idle band shows nothing, for the live band alone: "an empty band is a defect" [24].
 
 ### Rank on units, and compare a person only to their own history
 

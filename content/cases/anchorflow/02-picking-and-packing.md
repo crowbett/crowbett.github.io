@@ -7,22 +7,12 @@ figure: Every label AnchorFlow bought, by weekday and hour in Chicago time; the 
 ---
 ::brief
 
-- **Problem.** By my account, the warehouse on ShippingEasy (the company's shipping software before AnchorFlow) wasn't organised: I assigned batches by hand, labels, the postage bought per order, printed up front, and nothing could say who picked or packed what [1].
+- **Problem.** By my account, the warehouse on ShippingEasy (the company's shipping software before AnchorFlow) wasn't organised: I assigned batches by hand, labels (each one an order's postage) printed up front, and nothing could say who picked or packed what [1].
 - **What I built.** Wave picking by QR scan, a batch of orders on one cart of totes (one container per order), oldest first; and Serial Pack Mode, which bought each label only when the packer pressed Enter [1][2][3].
 - **Key decision.** Oldest order first, not the shortest walk: I replaced a "smart wave" that cut visits to bins (shelf locations) but left old orders behind with strict date order, giving up the shorter walk [21][22].
 - **Result.** 2,417 of 2,432 pick sessions, each one cart's run, were waves [4]. On 21 August serial packing ran a median 40.0 seconds order to order over 1,249 orders [5].
 
-Every morning the floor (the warehouse team) pulled the night's orders off the shelves, packed them and labelled them. In AnchorFlow the floor picked in waves. A picker scanned QR codes on a phone or an iPad and walked a cart of totes through the bins, oldest order first. A packer at a PC bought the label only once the order reached the pack station, where it was boxed [1][2]. From 10 June, in Serial Pack Mode, the label did not exist until the packer pressed Enter with the order in hand [3].
-
-Both halves became the floor's routine. 2,417 of the 2,432 pick sessions over the system's life were waves [4], and on 21 August serial packing ran a median of 40.0 seconds order to order over 1,249 orders [5].
-
-::figure
-
-The figure is the floor's working clock: 319,584 labels, and the busiest cell, Tuesday at 08:00, holds 11,221 [6]. The 08:00 hour was the peak (53,619 labels over the life), 12:00 was lunch (15,121), Monday was the heaviest day (76,162 against 52,560 on Friday), and no label was ever bought on a Sunday [6].
-
-::figure weekday
-
-Summed by weekday, the week ran downhill from Monday: 76,162 labels on Mondays, 70,548 on Tuesdays, 57,857 on Wednesdays, 57,732 on Thursdays, 52,560 on Fridays and 4,725 on Saturdays [6].
+Every morning the floor (the warehouse team) pulled the night's orders off the shelves, packed them and labelled them. A picker scanned QR codes on a phone or an iPad and walked a cart of totes through the bins, oldest order first: that walk was the floor's wave. The cart went to the pack station, where the order was boxed, and only there did a packer at a PC buy its label [1][2]. From 10 June, in Serial Pack Mode, the label did not exist until the packer pressed Enter with the order in hand [3].
 
 ## Milestones
 
@@ -51,7 +41,15 @@ I built the first picking engine on 19 February: wave picking with an iPad scree
 
 On 16 March, two days before go-live (the first day the floor shipped with AnchorFlow), I rebuilt picking around cart sessions [11][12]. A session put a wave on a cart of 25 slots, 1 to 5 open-topped for orders that fill a whole tote or more and 6 to 25 covered [10], and walked the picker through the bins in order. This is what the floor called a wave, and the code kept the word: the glossary defines a wave as "a picker-assigned batch of orders" and says to write "wave", never "pick list" [13]. Pickers' sessions showed on a wave board [14].
 
-The session engine ran 2,432 sessions (15 of them Quick Pick, a one-order-at-a-time mode) on 14 carts, 2,239 of them completed, with a median completed session of 9.9 minutes net of pauses and 168,903 picked-item rows [4]. Over the 20 working days before 24 August, the floor's usual day was 16.2 carts [15]. Of the 382,207 orders shipped by the final dump (2026-10-08), including those labelled outside AnchorFlow, 54,902 (14.4%) carry a picker's name [16]; much of the stock lived at the pack stations, which my first pack-station design put at about 70% of volume (doc-claimed) [8].
+The session engine ran 2,432 sessions (15 of them Quick Pick, a one-order-at-a-time mode) on 14 carts, 2,239 of them completed, with a median completed session of 9.9 minutes net of pauses and 168,903 picked-item rows [4]. Over the 20 working days before 24 August, the floor's usual day was 16.2 carts [15]. Of the 382,207 orders shipped by the final dump (2026-10-08), including those labelled outside AnchorFlow, 54,902 (14.4%) carry a picker's name [16]. Many orders never rode a cart: much of the stock lived at the pack stations, which my first pack-station design put at about 70% of volume (doc-claimed) [8].
+
+::figure
+
+The figure is the floor's working clock: 319,584 labels, and the busiest cell, Tuesday at 08:00, holds 11,221 [6]. The 08:00 hour was the peak (53,619 labels over the life), 12:00 was lunch (15,121), Monday was the heaviest day (76,162 against 52,560 on Friday), and no label was ever bought on a Sunday [6].
+
+::figure weekday
+
+Summed by weekday, the week ran downhill from Monday: 76,162 labels on Mondays, 70,548 on Tuesdays, 57,857 on Wednesdays, 57,732 on Thursdays, 52,560 on Fridays and 4,725 on Saturdays [6].
 
 ## Serial Pack Mode: the label born on the packer's Enter
 
@@ -59,7 +57,7 @@ By 11 April labels were created at the pack station and nowhere else: "Labels ar
 
 Serial Pack Mode was one page with one big order card. The queue was a live query, not a stored batch; in the plan I said "I don't want to walk into 70 pre-batched supplement batches", because a new product could drop or something could run out [3]. The only stored state was a 90-second lease on the order in front of the packer, claimed oldest-first with `FOR UPDATE SKIP LOCKED` so two stations never saw the same order. The existing batch-job table was rejected as the reservation because "any queued row WILL be driven (auto-purchased)" [3]. It ran alongside the cart flow rather than replacing it [3].
 
-The first print on production took 6.5 seconds from Enter to paper. I cut a batch-API detour and sent the paper before the fulfilment was written back to Shopify, for an expected 2 to 2.5 seconds (projected) [17]. Within two weeks floor feedback changed it: "the packer controls the pace", so Enter stopped auto-advancing [18]. On 21 August serial packing measured 40.0 seconds order to order over 1,249 orders, against 46.0 over 654 from carts [5]. Over the system's life, 42,684 orders timed in serial mode had a median of 44 seconds, and 23,204 timed from carts 54 [19]. Both clocks measure a cycle, the pack plus the walk to the printer and the turn to the next box, not time spent packing [5].
+The first print on the live system took 6.5 seconds from Enter to paper. I cut a batch-API detour and sent the paper before the fulfilment was written back to Shopify, for an expected 2 to 2.5 seconds (projected) [17]. Within two weeks floor feedback changed it: "the packer controls the pace", so Enter stopped auto-advancing [18]. On 21 August serial packing measured 40.0 seconds order to order over 1,249 orders, against 46.0 over 654 from carts [5]. Over the system's life, 42,684 orders timed in serial mode had a median of 44 seconds, and 23,204 timed from carts 54 [19]. Both clocks measure a cycle, the pack plus the walk to the printer and the turn to the next box, not time spent packing [5].
 
 ## Decisions
 
@@ -76,7 +74,7 @@ On 13 July I added a QC lane: scan a cart, tap through each tote against its ord
 
 By August the codebase had grown three picking engines [1]; the floor's wave ran on one of them, the session engine. The second was Quick Pick, a one-order-at-a-time mode with its own service code, which ran 15 sessions [4]; its screen came out on 20 April, along with an old wave page [29]. The third was the engine I had built first, in February, literally named waves: its own tables, 12 routes, a 1,476-line service and a 753-line repository [30]. The cart sessions had replaced it before go-live, and I never deleted it.
 
-It was not inert. It had an alert check for stuck waves and its own permission keys, the pack station carried four branches guarded on it, and on 22 July I was still fixing its stop order alongside the live engine's [30][24]. On 13 August I measured it on production. Every pick had gone through the session path; the waves engine held "0 waves, 0 wave_orders, ever", and 0 of 14 carts referenced a wave [30]. Shortly after noon, Quick Pick's routes went out among 36 that nothing called [31]. That afternoon I removed the waves engine end to end, and migration 374 dropped its four tables; the commit deleted 11,180 lines across 46 files [30].
+It was not inert. It had an alert check for stuck waves and its own permission keys, the pack station carried four branches guarded on it, and on 22 July I was still fixing its stop order alongside the live engine's [30][24]. On 13 August I measured it on the live system. Every pick had gone through the session path; the waves engine held "0 waves, 0 wave_orders, ever", and 0 of 14 carts referenced a wave [30]. Shortly after noon, Quick Pick's routes went out among 36 that nothing called [31]. That afternoon I removed the waves engine end to end, and migration 374 dropped its four tables; the commit deleted 11,180 lines across 46 files [30].
 
 The deletion nearly broke something live. Serial pack's eligibility fence still held a subquery against the active-waves table, always empty but still there. The testcontainer integration suite caught it, failing on the dropped table [30]. After the deletion there was one engine, and "wave" meant what the floor meant by it.
 

@@ -7,14 +7,14 @@ figure: Priority Mail as a share of each month's labels, March to August 2026: t
 ---
 ::brief
 
-- **Problem.** For months, rate requests for each label (a shipping label bought from a carrier, which pays the postage) carried a weight but no box size, so USPS quoted full-price Priority Mail, its faster and far dearer service.
+- **Problem.** Until 7 May, rate requests for each label (the postage bought from a carrier) carried a weight but no box size, so USPS quoted full-price Priority Mail, its faster and far dearer service [20].
 - **What I built.** A rate engine, the code that priced every label across the carriers: one `POST /v2/rates` to every carrier, drop rates for packaging the parcel doesn't use, recommend the cheapest [9].
 - **Key decision.** On 7 May I sent dimensions before I had box data: a guessed 4×4×6 box, or 9×7×5 above 32 oz or 5 items [20]. That traded a real box for a guess, and the guess bought Priority labels again in August [22].
 - **Result.** Priority Mail went from 4,927 labels, 9.0% of April's, to 123, 0.2% of July's [1]: about $49k a month, an estimate, not a measurement [2].
 
-Every label the floor, the warehouse team that picked, packed and shipped the orders, bought was a choice between carriers, services and prices. I built a rate engine to make it: ask every carrier at once, keep the rates that fit the parcel, buy the cheapest that keeps the delivery promise. For its first months, rate requests carried a weight but no box size, so USPS quoted full-price Priority Mail where a cheaper service would have done.
+On 7 May I found that one store had bought 1,394 Priority Mail labels in five days, at an average of $17.91 against $7.94 for Ground Advantage [20]. Every label the floor (the warehouse team) bought was a choice between carriers, services and prices, and I had built a rate engine to make it: ask every carrier at once, keep the rates that fit the parcel, buy the cheapest that keeps the delivery promise. But its rate requests carried a weight and no box size, so USPS quoted full-price Priority Mail where a cheaper service would have done.
 
-Priority Mail went from 4,927 labels, 9.0% of April's, to 123, 0.2% of July's [1]. At April's prices that is about $49k a month, an estimate whose assumption I state below [2]. The UPS work produced a projection of $18,421 a month, and it stayed one [3].
+This chapter is how that leak closed, and how it came back twice. The saving in the brief is an estimate whose assumption I state below [2]; the UPS work produced a projection of $18,421 a month, and it stayed one [3].
 
 ## Milestones
 
@@ -35,7 +35,7 @@ Priority Mail went from 4,927 labels, 9.0% of April's, to 123, 0.2% of July's [1
 
 By my account, ShippingEasy's reports (ShippingEasy was the shipping software the company ran on before AnchorFlow) were poor and CSV-only, so cost questions went to Excel [4]. The repo doesn't record how ShippingEasy chose rates.
 
-Early on, spend figures came from Stamps.com's reports. On 1 April I excluded the `usps_first_class_mail` service code from rate shopping at 02:02 and reverted it at 02:17, because "Stamps.com reports confirm 85% of spending is Ground Advantage" and ShipEngine (the carrier API AnchorFlow bought labels through) sends Ground Advantage, the cheaper USPS service, under that old code [5]. On 8 April the shipping tab began showing postage against what the customer paid [6].
+Early on, spend figures came from Stamps.com's reports. On 1 April I excluded the `usps_first_class_mail` service code from rate shopping at 02:02, then reverted it at 02:17: ShipEngine (the carrier API AnchorFlow bought labels through) sends Ground Advantage, the cheaper USPS service, under that old code, and "Stamps.com reports confirm 85% of spending is Ground Advantage" [5]. On 8 April the shipping tab began showing postage against what the customer paid [6].
 
 ## The engine: one request, every carrier, cheapest wins
 

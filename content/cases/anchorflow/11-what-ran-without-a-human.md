@@ -11,9 +11,9 @@ figure: How work that ran on its own reached a person: one process holds the clo
 - **Key decision.** A lock in one process, not a job platform: I removed a hosted one that carried exactly one job in production [23]. The cost was deploy overlap, two processes side by side at every deploy [8].
 - **Result.** The three loudest alerts fired 9,159 times on 8 distinct subjects [2]. When Sentry, the service that collected the app's errors, stopped receiving events, no alert noticed; an audit on 1 September did [3].
 
-Some work had to happen when nobody was at a desk. Most orders arrived just after midnight, and production needed to know by morning what apparel to make. Managers wanted to start the day knowing what had shipped and what could. Webhooks, the messages a store sends the moment something happens, such as a new order, went missing and stock counters drifted. By my last day all of that ran inside one Go process on a clock, and the people who needed the result found it in Slack.
+At 02:10 UTC on 20 August, Sentry, the service that collected the app's errors, received its last event. Nothing said so. The alert checker kept posting to Discord, and the error tracker stayed dark until an audit on 1 September found it [3].
 
-The alert checker grew to 27 checks [1]. Its three loudest alerts fired 9,159 times on 8 distinct subjects [2]: a few stuck conditions repeating for weeks. And when Sentry stopped receiving events, no alert noticed. An audit did [3].
+That checker was one of many things that ran with nobody at a desk. Most orders arrived just after midnight, and production needed to know by morning what apparel to make. Managers wanted to start the day knowing what had shipped and what could. Webhooks, the messages a store sends the moment something happens, such as a new order, went missing and stock counters drifted. By my last day all of that ran inside one Go process on a clock, and the people who needed the result found it in Slack. The alert checker grew to 27 checks [1], and its three loudest alerts fired 9,159 times on 8 distinct subjects [2]: a few stuck conditions repeating for weeks.
 
 ## Milestones
 
@@ -42,9 +42,11 @@ The first background worker was a label queue, added on 3 February in a commit c
 
 From May the timed work multiplied. Railway, the platform the service was hosted on, "runs two processes side by side at every deploy" [8], so anything on a timer could run twice: two wallet top-ups, two copies of every alert. On 10 May I added a leader lock in Redis, the in-memory store that also held the job queues, so that a second replica could not run the timers twice. One process held it and kept refreshing it, and only the holder ran the timed loops. Queue consumers were left ungated on purpose, because taking a job off a Redis list is already exclusive [9].
 
-By the handoff, the notes I left on 9 September for whoever ran AnchorFlow next, `internal/workers` held 44 Go files, a few of them helpers rather than workers [10], and the server started a few more loops of its own for the screens on the floor [11]. Some fired at a fixed hour: the midnight roster for production, every order line from the day before, at 00:05 [12], the Daily, a Slack report on yesterday and what could ship today, at 06:00 [13], a wrap digest at 17:05 [14]. The rest swept, reconciled and checked every few minutes.
+By the handoff, the notes I left on 9 September for whoever ran AnchorFlow next, `internal/workers` held 44 Go files, a few of them helpers rather than workers [10], and the server started a few more loops of its own for the screens on the floor [11]. Some fired at a fixed hour: the midnight roster for production, every order line from the day before, at 00:05 [12], the Daily, a Slack report on yesterday and what could ship today, at 06:00 [13], an end-of-day wrap digest at 17:05 [14]. The rest swept, reconciled and checked every few minutes.
 
-The lock only worked if every loop asked for it, and every loop carried its own hand-written copy of the same twelve lines: a ticker, a select, the leader check, the call [15]. On 1 September I found that a loop rebuilding a queue cache every 2 minutes, reading all 667,631 order items each pass, had shipped without the check [16]. That night I replaced 23 copies with one `leaderTickLoop` [15], 35 lines long [17], and the codebase came out 261 lines shorter [15]. The same night, panics: a panic in a tick used to end its loop for the life of the process, with the health check still green. I moved the recover inside the tick in 33 loops across 30 files, then in the last two [18]. The alert checker and the carrier funder (the loop that topped up the carrier wallet), which had never been gated, were gated just after midnight; the funder read a balance and then inserted a funding, and 23 funding events had gone through with no duplicate pair yet [8].
+The lock only worked if every loop asked for it, and every loop carried its own hand-written copy of the same twelve lines: a ticker, a select, the leader check, the call [15]. On 1 September I found that a loop rebuilding a queue cache every 2 minutes, reading all 667,631 order items each pass, had shipped without the check [16]. That night I replaced 23 copies with one `leaderTickLoop` [15], 35 lines long [17], and the codebase came out 261 lines shorter [15].
+
+The same night I fixed panics. A panic in a tick used to end its loop for the life of the process while the health check stayed green; I moved the recover inside the tick in 33 loops across 30 files, then in the last two [18]. Just after midnight I gated the two loops that never had been: the alert checker, and the carrier funder, which topped up the carrier wallet by reading a balance and then inserting a funding. It had made 23 funding events with no duplicate pair yet [8].
 
 By the handoff every timed worker shared this loop: a ticker, the leader check that let only one copy run, and the call [33].
 
@@ -71,19 +73,19 @@ func leaderTickLoop(ctx context.Context, name string, interval time.Duration, ti
 
 ## The Daily and the digests
 
+The first scheduled reports were smaller. From 5 June a digest at 17:05 on weekdays [14] posted the day's shipped orders and units and what was left in the queue [21]. An 08:00 report listed USPS labels with no first scan, and its first cut was mostly noise: 424 of 460 rows were orders the tracking engine had never checked [22]. Two weeks later it split what was left by whether the label rode a SCAN form (the carrier's end-of-day manifest), which separated a carrier handoff failure from a floor miss: 0 of the first, 7 of the second [22].
+
 On 15 July I shipped the Daily. At 06:00 Chicago time on weekdays it sent each recipient a Slack message, a short brief in the thread and a Letter-size PDF of the whole report; Monday's edition covered Friday to Sunday [13]. It answered what happened yesterday and what could ship today, what could not and why, in buckets that summed to the whole queue. Measured on production that day, 896 of 6,580 queued orders could ship, and 4,709 were blocked by 14 out-of-stock SKUs, 98.4% of every held order [13].
 
-Go computed every number. The Slack agent wrote only two short paragraphs, and every number in them had to appear verbatim in the data it was handed [19]. Floor timing (how long the warehouse team, the floor, took over each order) was left out because pack clocks then covered 21.9% of orders [13]. Five days later I read the first weekend edition against production and found three numbers it had wrong, among them two queue tables that disagreed. After the fix they agreed at 6,861 orders and 19,346 units [20].
+Go computed every number. The model that narrated it wrote only two short paragraphs, and every number in them had to appear verbatim in the data it was handed [19]. Floor timing (how long the warehouse team, the floor, took over each order) was left out because pack clocks then covered 21.9% of orders [13]. Five days later I read the first weekend edition against production and found three numbers it had wrong, among them two queue tables that disagreed. After the fix they agreed at 6,861 orders and 19,346 units [20].
 
 By my account the managers read it, and seeing yesterday and today "was huge for them" [4].
-
-Smaller reports came first. From 5 June a digest at 17:05 on weekdays [14] posted the day's shipped orders and units and what was left in the queue [21]. An 08:00 report listed USPS labels with no first scan, and its first cut was mostly noise: 424 of 460 rows were orders the tracking engine had never checked [22]. Two weeks later it split what was left by whether the label rode a SCAN form (the carrier's end-of-day manifest), which separated a carrier handoff failure from a floor miss: 0 of the first, 7 of the second [22].
 
 ## Decisions
 
 ### A lock in one process, not a job platform
 
-On 20 May I tried Inngest, a hosted job platform, as a proof of concept [23]. On 13 August I removed it: "Inngest carried exactly one job in prod … while the other 10 workers ran in-process", and it had cost a public endpoint, signing keys and a routing layer on every worker [23]. What stayed was the leader lock, and its one real cost, deploy overlap, was paid down on 1 and 2 September [15][8].
+On 20 May I tried Inngest, a hosted job platform, as a proof of concept [23]. On 13 August I removed it: "Inngest carried exactly one job in prod … while the other 10 workers ran in-process", and it had cost a public endpoint, signing keys and a routing layer on every worker [23]. What stayed was the leader lock, and its one real cost, deploy overlap, was paid down on 1 and 2 September, when the loops that had never asked for the lock were made to [15][8].
 
 ### Alerts speak when something changes
 
@@ -91,7 +93,7 @@ The first checker deduplicated each alert for 30 minutes [6]. That worked when t
 
 ### Name the fact, not the attempt
 
-The writeback dead-letter queue (Shopify fulfilments that kept failing) was keyed on a fresh ID per attempt, so every retry of the same parcel added an entry. On 27 August it held 2,794 entries while the shipments actually missing a fulfilment numbered four, and its alarm had fired 1,300 times in 30 days [25]. The commit rejected the tempting alternative: "Raising the threshold would have been the wrong fix twice over." The key became the order and its tracking number, and a drain removed entries the database proved settled, in dry-run first [25].
+The writeback (marking orders fulfilled in Shopify) had a dead-letter queue for fulfilments that kept failing. It was keyed on a fresh ID per attempt, so every retry of the same parcel added an entry. On 27 August it held 2,794 entries while the shipments actually missing a fulfilment numbered four, and its alarm had fired 1,300 times in 30 days [25]. The commit rejected the tempting alternative: "Raising the threshold would have been the wrong fix twice over." The key became the order and its tracking number, and a drain removed entries the database proved settled, in dry-run first [25].
 
 ### Send, then record
 
@@ -115,7 +117,7 @@ In the 30 days to 27 August, `webhook_dlq_depth` fired 1,300 times, `stranded_pr
 
 The first finding of the read-only audit I ran on 1 September ([chapter 15](../running-it/)) was that Sentry had received nothing since 2026-08-20 02:10 UTC, and that 6,213 of its 6,220 events in the previous 14 days came from one loop [3]: a print dispatcher capturing a message on every retry for a printer with no binding, which [chapter 3](../labels-printers-and-the-end-of-the-day/) follows [30]. Sentry stayed blind through a production outage and the move to Postgres 18. The Discord checks kept running, 54 printer-offline fires in that stretch, but every error capture went nowhere [3].
 
-The fix throttled that capture to once per hour per printer [30]. The quota had not reset by the handoff on 9 September [31]. The 1 September outage showed the other blind spot. A 3-minute outage at Railway's edge "produced zero Sentry events and zero alerts", because requests never reached the process. The new `serving_quiet` check measured the largest gap in the audit log over 30 minutes, "because the tick is 5m and the outage was 3m" [32].
+The fix throttled that capture to once per hour per printer [30]. By the handoff on 9 September, the organisation's Sentry error quota was still exhausted and had not reset [31]. The 1 September outage showed the other blind spot. A 3-minute outage at Railway's edge "produced zero Sentry events and zero alerts", because requests never reached the process. The new `serving_quiet` check measured the largest gap in the audit log over 30 minutes, "because the tick is 5m and the outage was 3m" [32].
 
 ## What it measured
 
