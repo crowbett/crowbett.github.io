@@ -28,6 +28,7 @@ type Chapter struct {
 	Summary string
 	Body    template.HTML
 	Sources template.HTML
+	TOC     []Section
 	src, md string
 	figure  *diagram
 }
@@ -115,8 +116,11 @@ func parseChapter(fsys fs.FS, hub, slug string, n int, src []byte) (Chapter, err
 	if ch.figure, err = loadFigure(fsys, hub, slug, caption); err != nil {
 		return ch, err
 	}
-	ch.Body, ch.Sources, err = renderLong(ch.md, ch.figure)
-	return ch, err
+	if ch.Body, ch.Sources, err = renderLong(ch.md, ch.figure); err != nil {
+		return ch, err
+	}
+	ch.Body, ch.TOC = outline(ch.Body)
+	return ch, nil
 }
 
 // renderLong renders a hub or chapter body: citations linked, the figure in

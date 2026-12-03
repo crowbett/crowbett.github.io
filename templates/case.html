@@ -22,10 +22,22 @@
         <ol class="ch-list">{{range .Chapters}}
           <li><a class="ch-card" href="{{.URL}}"><span class="ch-n">{{printf "%02d" .N}}</span><span class="ch-t">{{.Title}}</span><span class="ch-s">{{.Summary}}</span></a></li>{{end}}
         </ol>{{.BodyRest}}{{end}}</div>
-      <section class="case-sources" aria-labelledby="sources">{{.Sources}}</section>
+      <section class="case-sources" aria-labelledby="sources">{{.Sources}}</section>{{if .Hub}}
+      <aside class="case-rail" aria-label="Contents">
+        <p class="rail-k">On this page</p>
+        <ol class="rail-toc">{{range .TOC}}
+          <li><a href="#{{.ID}}">{{.Title}}</a></li>{{end}}
+          <li><a href="#sources">Sources</a></li>
+        </ol>
+        <p class="rail-k">{{len .Chapters}} chapters</p>
+        <ol class="rail-ch">{{range .Chapters}}
+          <li><a href="{{.URL}}"><span>{{printf "%02d" .N}}</span> {{.Title}}</a></li>{{end}}
+        </ol>
+      </aside>{{end}}
     </div>
   </div>
-</article>
+</article>{{if .Hub}}
+<script type="module" src="/assets/case.js"></script>{{end}}
 {{end}}
 {{template "foot" .}}{{end}}
 
@@ -62,9 +74,21 @@
       <div class="case-body">{{.Chapter.Body}}</div>
       <nav class="pager ch-pager" aria-label="Chapters">{{with .ChPrev}}{{template "chpg" .}}{{end}}{{with .ChNext}}{{template "chpg" .}}{{end}}</nav>
       <section class="case-sources" aria-labelledby="sources">{{.Chapter.Sources}}</section>
+      <aside class="case-rail" aria-label="Contents">
+        <p class="rail-k">Chapter {{.Chapter.N}} of {{len .Case.Chapters}}</p>
+        <ol class="rail-toc">{{range .Chapter.TOC}}
+          <li><a href="#{{.ID}}">{{.Title}}</a></li>{{end}}
+          <li><a href="#sources">Sources</a></li>
+        </ol>
+        <p class="rail-k"><a href="/cases/{{.Case.Slug}}/">All chapters</a></p>
+        <ol class="rail-ch">{{range .Case.Chapters}}
+          <li><a href="{{.URL}}"{{if eq .N $.Chapter.N}} aria-current="page"{{end}}><span>{{printf "%02d" .N}}</span> {{.Title}}</a></li>{{end}}
+        </ol>
+      </aside>
     </div>
   </div>
 </article>
+<script type="module" src="/assets/case.js"></script>
 {{template "foot" .}}{{end}}
 
 {{define "chpg"}}<a href="{{.URL}}" rel="{{.Rel}}"><span class="pg-k">{{.Label}}</span> <span class="pg-t">{{.Title}}</span></a>{{end}}

@@ -38,6 +38,7 @@ type Case struct {
 	Body     template.HTML // everything before Sources, citations linked
 	BodyRest template.HTML // a case with chapters: the body after its index
 	Sources  template.HTML // the Sources section, items anchored #src-n
+	TOC      []Section     // a case with chapters: its H2s, for the side column
 	Chapters []Chapter     // content/cases/<slug>/NN-*.md, in order
 	src      string        // the whole file
 	md       string        // the Markdown after the front matter
@@ -188,6 +189,7 @@ func (c *Case) renderHub(fsys fs.FS) error {
 	if err != nil {
 		return err
 	}
+	body, c.TOC = outline(body)
 	before, after, _ := strings.Cut(string(body), chaptersMark)
 	c.Body, c.BodyRest, c.Sources = template.HTML(before), template.HTML(after), sources //nolint:gosec // rendered from our own content
 	return nil

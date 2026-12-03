@@ -19,7 +19,7 @@ I had already started. The first commit of AnchorFlow is dated 27 January 2026, 
 
 This is the story of that system: built around how one company actually worked, until every department ran on it.
 
-## Before: one tool, six departments
+## Before: one tool, every department
 
 Each line below is my account of how the department worked on ShippingEasy, paired with what replaced it. [1]
 
@@ -29,7 +29,6 @@ Each line below is my account of how the department worked on ShippingEasy, pair
 - **Customer service**. CS created manual orders in ShippingEasy, and once a manual label was printed that unit became a priority. In AnchorFlow they used its own manual-order form, which pushed the order to the store [9].
 - **Inventory**. "How many of this are in the queue?" meant exporting a CSV, pasting it into Excel and building a pivot table for one product, about five minutes each time, by my count [1]. An unshipped-units-by-SKU report answered it for every product at once [10].
 - **Management** relied on me to pull ShippingEasy reports. Exports longer than about two weeks could take around 30 minutes, by my account [1]. The year-to-date shipped-products report in AnchorFlow went from 5,292 ms to 87 ms once it was precomputed, measured on production [11]. Managers also got the Daily, a 06:00 report on what had happened yesterday and what could ship today [12], and a Slack agent they could ask: 328 questions from people in July and 273 in August [13].
-- **Marketing** never used ShippingEasy. What reached them later was the sheer volume of data AnchorFlow collected.
 
 ## By the numbers
 
