@@ -1,12 +1,20 @@
 ---
 title: Production, the midnight roster and priority
+part: Orders, postage and production
 summary: Every night a 00:05 report, the midnight roster, told the apparel department exactly what to make. A netting rule I added in June withheld units; after I removed it, units never sent fell from 8.2% to 1.1%.
 figure-clock: Each hour's share of all orders that arrived and of all labels bought, Chicago time: the orders came at midnight and the labels in the working day.
 figure: Order arrivals by weekday and hour, Chicago time; the dark column on the left is the midnight hour, when supplement subscriptions renewed.
 ---
+::brief
+
+- **Problem.** By my account, the two people in production, the department that made the company's clothes in-house, worked out every morning, by hand, what had come in overnight and which shirts it needed [1].
+- **What I built.** The midnight roster, a job at 00:05 Chicago that sent production every unshipped order line from the day before [3], and five designs for priority: the units production had to rush for orders already waiting.
+- **Key decision.** On 3 July I deleted the automatic reconciler, which pushed deficits (units still needed) to production itself, and made priority operator-driven: a person decided what to rush [24]. That gave up automatic pushes after the deficit number had oscillated for weeks [22].
+- **Result.** After I removed the netter, a June rule that held back units, the share of units never sent to production fell from 8.2% to 1.1% [30]. July was also a slow month, so the fall is not the fix alone [1].
+
 Production was the department that made the company's clothes, in-house and after the order arrived. Most of the company's orders, though, were supplement subscriptions that renewed in the midnight hour: 213,739 of the 395,650 orders that arrived between 18 March and 8 October 2026 came in between 00:00 and 00:59 Chicago time [2]. By my account, the two people in production worked out every morning, by hand, what had come in overnight and which shirts it needed [1].
 
-From late May a job at 00:05 did that work instead. Every night AnchorFlow pushed the midnight roster to the production system: every unshipped line from the day before, for production to make [3]. From 22 May it recorded exactly what it had asked for [6]. Its worst stretch was my own doing: from 10 June to 3 July, a rule I added to the roster held back units that should have gone to production [29][24].
+From late May a job at 00:05 did that work instead. Every night AnchorFlow pushed the midnight roster to the production system, the separate software production worked from: every unshipped line from the day before, for production to make [3]. From 22 May it recorded exactly what it had asked for [6]. Its worst stretch was my own doing: from 10 June to 3 July, a rule I added to the roster held back units that should have gone to production [29][24].
 
 ::figure
 
@@ -14,11 +22,26 @@ Each row is a weekday and each column an hour. The busiest cell is Thursday's mi
 
 ::figure clock
 
-Side by side, the two clocks barely overlap. 54.0% of orders arrived in the midnight hour [2], while the floor bought 299,762 of its 319,584 labels between 07:00 and 15:59, and the busiest hour for labels was 08:00, with 16.8% of them [33].
+Side by side, the two clocks barely overlap. 54.0% of orders arrived in the midnight hour [2], while the floor, the warehouse team that picked, packed and shipped the orders, bought 299,762 of its 319,584 labels (shipping labels bought from a carrier, which pay the postage) between 07:00 and 15:59, and the busiest hour for labels was 08:00, with 16.8% of them [33].
+
+## Milestones
+
+::timeline
+
+| Date | Milestone |
+|---|---|
+| 2026-02-24 | "production" status removed; every imported order set straight to ready [4] |
+| 2026-04-13 | The alpha's priority wall ported into AnchorFlow [9] |
+| 2026-05-21 | Midnight roster firing nightly; a double fire mirrors 2,744 lines twice [7] |
+| 2026-06-10 | On-hand netting added to the roster [29] |
+| 2026-06-28 | One HTTP 500 strands the night's 1,695 orders [21] |
+| 2026-07-03 | Netter and automatic reconciler deleted; priority becomes operator-driven [24] |
+| 2026-07-21 | The Bridge: a read-only needs compute over production's state [17] |
+| 2026-09-01 | Roster deals mystery tees across real colour SKUs [26] |
 
 ## Before: a morning report, a spreadsheet and sticky notes
 
-The morning count started from ShippingEasy's unshipped-products report, parsed in Excel [1]. Priority was worse. An order missing a unit got a sticky note with the SKU written on it by hand, a Google Sheet listed the priority units, and the production manager checked the sheet and made them. It was "a nightmare" [1].
+The morning count started from the unshipped-products report of ShippingEasy, the shipping software the company ran on before AnchorFlow, parsed in Excel [1]. Priority was worse. An order missing a unit got a sticky note with the SKU written on it by hand, a Google Sheet listed the priority units, and the production manager checked the sheet and made them. It was "a nightmare" [1].
 
 The make-list reached production as a 15-column CSV that an operator uploaded into the production manager's app [3], which ran on a Raspberry Pi [11]. AnchorFlow did not help at first. On 24 February I removed the "production" status entirely and set every imported order straight to ready [4], so until April the system had no idea that a shirt might not exist yet.
 
@@ -34,7 +57,7 @@ By August the system was asking production for 107,363 units a month, against 10
 
 Priority was the workflow for missing apparel units: orders already waiting on a shirt that had not been made, asked for ahead of the normal run. Between April and August it went through five designs.
 
-1. **A wall** (13 April). I ported the alpha's priority wall, the screen that had convinced management ([chapter 1](../from-a-dashboard-to-a-system/)) [9]. On 24 April I deleted it, because production's job list now showed the whole pipeline: "The priority wall existed only because we lacked that visibility" [10].
+1. **A wall** (13 April). I ported the priority wall of the alpha, the small app I built on ShippingEasy's API in December 2025, the screen that had convinced management ([chapter 1](../from-a-dashboard-to-a-system/)) [9]. On 24 April I deleted it, because production's job list now showed the whole pipeline: "The priority wall existed only because we lacked that visibility" [10].
 2. **An export and a button** (24 and 28 April). AnchorFlow computed the deficit, demand minus inventory minus what was already in the pipeline, and showed it on screen [10]. A Push to Production button replaced the CSV download [11].
 3. **A machine reconciler** (11 May). A worker computed deficits and pushed them into production's priority queue itself [12]: every 60 seconds as first built, then that same night once a day at midnight, as production was used to, then every 60 seconds again from 19 May [12][13]. Its mirror table logged 4,057 pushes, and 3,310 of them ended cancelled [14].
 4. **A production-blind manual pusher** (3 July). An admin reviewed open apparel demand and pushed it, and a ledger keyed on the order line meant a daily re-run never pushed the same line twice [15]. It carried 418 units in July and 47 in August [16].

@@ -19,9 +19,11 @@
   <div class="sheet">
     <div class="sheet-in">
       <div class="case-body">{{.Body}}{{if .Hub}}
+{{range .Parts}}{{if .Name}}
+        <h3 class="ch-part"><span>Part {{.N}}</span> {{.Name}}</h3>{{end}}
         <ol class="ch-list">{{range .Chapters}}
           <li><a class="ch-card" href="{{.URL}}"><span class="ch-n">{{printf "%02d" .N}}</span><span class="ch-t">{{.Title}}</span><span class="ch-s">{{.Summary}}</span></a></li>{{end}}
-        </ol>{{.BodyRest}}{{end}}</div>
+        </ol>{{end}}{{.BodyRest}}{{end}}</div>
       <section class="case-sources" aria-labelledby="sources">{{.Sources}}</section>{{if .Hub}}
       <aside class="case-rail" aria-label="Contents">
         <p class="rail-k">On this page</p>
@@ -30,9 +32,11 @@
           <li><a href="#sources">Sources</a></li>
         </ol>
         <p class="rail-k">{{len .Chapters}} chapters</p>
+{{range .Parts}}{{if .Name}}
+        <p class="rail-part">Part {{.N}} · {{.Name}}</p>{{end}}
         <ol class="rail-ch">{{range .Chapters}}
           <li><a href="{{.URL}}"><span>{{printf "%02d" .N}}</span> {{.Title}}</a></li>{{end}}
-        </ol>
+        </ol>{{end}}
       </aside>{{end}}
     </div>
   </div>
@@ -67,7 +71,7 @@
 <article class="case chapter">
   <header class="case-head">
     <div class="case-in">
-      <p class="crumb"><a href="/cases/">Case studies</a> <span aria-hidden="true">/</span> <a href="/cases/{{.Case.Slug}}/">{{.Case.Slug}}</a> <span aria-hidden="true">/</span> chapter {{.Chapter.N}} of {{len .Case.Chapters}}</p>
+      <p class="crumb"><a href="/cases/">Case studies</a> <span aria-hidden="true">/</span> <a href="/cases/{{.Case.Slug}}/">{{.Case.Slug}}</a> <span aria-hidden="true">/</span> chapter {{.Chapter.N}} of {{len .Case.Chapters}}{{with .Chapter.Part}} <span aria-hidden="true">/</span> {{.}}{{end}}</p>
       <h1>{{.Chapter.Title}}</h1>
       <p class="lede">{{.Chapter.Summary}}</p>
     </div>
@@ -84,9 +88,11 @@
           <li><a href="#sources">Sources</a></li>
         </ol>
         <p class="rail-k"><a href="/cases/{{.Case.Slug}}/">All chapters</a></p>
-        <ol class="rail-ch">{{range .Case.Chapters}}
+{{range .Case.Parts}}{{if .Name}}
+        <p class="rail-part">Part {{.N}} · {{.Name}}</p>{{end}}
+        <ol class="rail-ch">{{range .Chapters}}
           <li><a href="{{.URL}}"{{if eq .N $.Chapter.N}} aria-current="page"{{end}}><span>{{printf "%02d" .N}}</span> {{.Title}}</a></li>{{end}}
-        </ol>
+        </ol>{{end}}
       </aside>
     </div>
   </div>

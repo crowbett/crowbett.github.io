@@ -28,6 +28,7 @@ type Chapter struct {
 	N       int
 	Title   string
 	Summary string
+	Part    string // front matter part: the group the hub's index lists it under
 	Body    template.HTML
 	Sources template.HTML
 	TOC     []Section
@@ -119,6 +120,10 @@ const (
 // becomes the table's class.
 var tableMark = regexp.MustCompile(`<p>::(stats|timeline)</p>\n<table>`)
 
+// briefMark is a ::brief line directly above a list: the page's at-a-glance
+// card.
+var briefMark = regexp.MustCompile(`<p>::brief</p>\n<ul>`)
+
 var chapterFile = regexp.MustCompile(`^(\d\d)-([a-z0-9]+(?:-[a-z0-9]+)*)\.md$`)
 
 // loadChapters reads content/cases/<slug>/*.md; a case with none is a
@@ -170,6 +175,8 @@ func parseChapter(fsys fs.FS, hub, slug string, n int, src []byte) (Chapter, err
 			ch.Title = v
 		case "summary":
 			ch.Summary = v
+		case "part":
+			ch.Part = v
 		default:
 			if !figureCaption(captions, k, v) {
 				return ch, fmt.Errorf("unknown front matter key %q", k)
@@ -209,6 +216,8 @@ func renderLong(md string, figs []*diagram) (body, sources template.HTML, err er
 		html = strings.Replace(html, mark, fig.html(), 1)
 	}
 	html = tableMark.ReplaceAllString(html, `<table class="$1">`)
+	html = briefMark.ReplaceAllString(html, `<ul class="brief" aria-label="At a glance">`)
+	html = briefLabels(html)
 	html = highlightCode(html)
 	body = template.HTML(html) //nolint:gosec // our own content files; figures pass checkSVG
 	if src != "" {
@@ -378,6 +387,9 @@ func checkLong(md, src string, figs []*diagram) []string {
 			bad = append(bad, "a "+m+" line must sit directly above a table, with one blank line between")
 		}
 	}
+	if strings.Count(md, "::brief\n") != strings.Count(md, "::brief\n\n- ") {
+		bad = append(bad, "a ::brief line must sit directly above a list, with one blank line between")
+	}
 	if u := Unpublishable(src); u != "" {
 		bad = append(bad, u)
 	}
@@ -408,4 +420,18 @@ func checkChapters(c Case) []string {
 		}
 	}
 	return bad
+}
+
+// briefLabel is the bold label that opens an at-a-glance item; its closing
+// full stop reads as a heading, so the card drops it.
+var briefLabel = regexp.MustCompile(`<li><strong>([^<]+?).</strong>`)
+
+// briefLabels drops the full stop from each label inside the at-a-glance card.
+func briefLabels(h string) string {
+	start := strings.Index(h, `<ul class="brief"`)
+	if start < 0 {
+		return h
+	}
+	end := start + strings.Index(h[start:], "</ul>")
+	return h[:start] + briefLabel.ReplaceAllString(h[start:end], "<li><strong>$1</strong>") + h[end:]
 }

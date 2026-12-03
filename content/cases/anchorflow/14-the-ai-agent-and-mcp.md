@@ -1,25 +1,48 @@
 ---
 title: The AI agent and MCP
+part: Running it, and how I built it
 summary: 61 MCP tools, each tied to the permission the app already enforced, and a Slack agent whose every figure of 100 or more was checked against what its tools returned.
 figure: Two doors into the same MCP tools, a manager's own Claude signed in over OAuth or the Slack agent on its own read-only account, with the answer's figures coming back from the tool calls.
 ---
+::brief
+
+- **Problem.** By my account, every number a manager wanted went through me and an export from ShippingEasy, the shipping software the company ran on before AnchorFlow [1].
+- **What I built.** A Slack agent, an AI assistant in Slack that answered managers' questions from the database [8], and an MCP server, which let a manager's own Claude read the data, whose 61 tools each carried the permission the app already enforced [2].
+- **Key decision.** A number has to come from a tool: from 28 July every figure of 100 or more was checked against the bytes the model read [19]. The price: a failing answer got one corrective round, then shipped stamped for review [19].
+- **Result.** People asked the Slack agent 328 questions in July and 273 in August [3]. At handoff (9 September, the notes I left for whoever ran AnchorFlow next), all 61 tools carried a permission key [2].
+
 By the end, a manager could ask a Slack agent in plain English, or connect their own Claude to AnchorFlow, which reached 61 MCP tools (Model Context Protocol, the standard way to hand a model a set of tools), each tied to the permission the app already enforced for that data [2]. The Slack agent used a fixed set of the same tools [11]. People asked the Slack agent 328 questions in July and 273 in August [3].
 
 By my account the managers loved the MCP and the Slack bot: they "stared and questioned and used the data for hours" [1]. What made that safe was one rule, easy to state and hard to hold: a number in an answer has to come from a tool call.
 
 ::figure
 
+## Milestones
+
+::timeline
+
+| Date | Milestone |
+|---|---|
+| 2025-12-13 | An MCP server with five tools added to the Python alpha [4] |
+| 2026-02-19 | AnchorFlow's own MCP server arrives with 18 tools [5] |
+| 2026-07-08 | Slack agent built; six live write tools switched off by default [7][6] |
+| 2026-07-10 | Eval judge moved to an Opus model; final run passes 60 of 60 [21] |
+| 2026-07-28 | Every figure of 100 or more checked against what tools returned [19] |
+| 2026-08-25 | My own OAuth 2.1 authorization server goes live [26][27] |
+| 2026-08-28 | Every tool names the app permission its route already checked [17] |
+| 2026-08-31 | Per-person ceilings on Claude; the durable tool-call log begins [18][32] |
+
 ## Before: every question went through me
 
 By my account, every number a manager wanted went through me and a ShippingEasy export [1]; [chapter 12](../reporting-and-people/) tells what that cost.
 
-Letting a model read the floor's data is older than AnchorFlow. On 13 December 2025 I gave the Python alpha an MCP server for Claude Code with five tools, among them a tracking-number lookup and a picking-queue summary [4]. AnchorFlow's own MCP server arrived on 19 February 2026 with 18 tools, signed in through Clerk and scoped to the organisation [5]. On 8 July I found six write tools, shipping an order among them, "LIVE on the endpoint with no kill switch". I switched them off by default and wired in the reads the network entrypoint had never been given, taking the tools a client could reach from 22 to 35 [6].
+Letting a model read the floor's data (the floor being the warehouse team that picked, packed and shipped the orders) is older than AnchorFlow. On 13 December 2025 I gave the Python alpha, the small app I built on ShippingEasy's API before AnchorFlow existed, an MCP server for Claude Code with five tools, among them a tracking-number lookup and a picking-queue summary [4]. AnchorFlow's own MCP server arrived on 19 February 2026 with 18 tools, signed in through Clerk, the hosted sign-in service I later replaced, and scoped to the organisation [5]. On 8 July I found six write tools, shipping an order among them, "LIVE on the endpoint with no kill switch". I switched them off by default and wired in the reads the network entrypoint (the MCP server that remote clients reached) had never been given, taking the tools a client could reach from 22 to 35 [6].
 
 ## The Slack agent
 
 I built the agent on 8 July. The first commit gave Slack a way in, with a fast path that answered a bare order number without any model and a pilot allowlist that admitted nobody when it is empty [7]. The second commit was the agent: a bounded tool-use loop on a Claude model, `claude-sonnet-5`, over the read-only MCP tools, called in-process through the same checks as HTTP. Every question and its tool calls went into an audit table [8].
 
-That evening I widened its tools from 10 to 25 and ran an effort sweep. Low effort held the eval at 5.31 s, high took 9.59 s, and medium failed it, 28 of 29. Low shipped, passing 33 of 33 at 5.7 s on average [9]. The next day I fixed five correctness bugs before ten people got access. One was a low-stock tool that flagged full shelves as low; the fix cut its result from 5,292 rows to 1,239 [10].
+That evening I widened its tools from 10 to 25 and ran an effort sweep. Low effort held the eval (a set of test questions whose answers were already known) at 5.31 s, high took 9.59 s, and medium failed it, 28 of 29. Low shipped, passing 33 of 33 at 5.7 s on average [9]. The next day I fixed five correctness bugs before ten people got access. One was a low-stock tool that flagged full shelves as low; the fix cut its result from 5,292 rows to 1,239 [10].
 
 People asked 328 questions in July and 273 in August. Fewer came in August, and each took more work: the agent dispatched 382 tool calls for people's questions in July and 860 in August. The busiest weeks were the week of 6 July, with 131 questions, and the week of 17 August, with 133 [3].
 
@@ -30,7 +53,7 @@ The agent did not call tools as the person asking. It ran on its own read-only a
 The other door was a manager connecting Claude directly. Tying what that connection could do to the person took six steps.
 
 1. **11 August.** A read-only profile at its own URL, serving 48 read tools with the 8 that write withheld [12].
-2. **19 August.** A read-only credential for a dashboard, scoped to 16 tools, so the scope rode the credential rather than the URL [13]. The same day `/mcp` became an OAuth protected resource with Clerk as the authorization server, because Claude Desktop's custom connectors are OAuth-only [14].
+2. **19 August.** A read-only credential for a dashboard, scoped to 16 tools, so the scope rode the credential rather than the URL [13]. The same day `/mcp` became an OAuth protected resource (OAuth is the standard that lets an app act for a signed-in person) with Clerk as the authorization server, because Claude Desktop's custom connectors are OAuth-only [14].
 3. **25 August.** My own OAuth 2.1 authorization server took over [26][27].
 4. **26 August.** A non-admin who connected got the read surface only. Until then everyone who connected reached the write tools [16].
 5. **28 August.** Every tool was made to name the app permission its REST route already checked. Before this, "a packer's credential read the whole order book, every audit row and the financial dashboard" [17]. At handoff all 61 tools carried a permission key, 8 of them tools that write; a tool without a key failed the build and was refused at runtime [2].
@@ -107,7 +130,7 @@ With Clerk as the authorization server, I chose opaque tokens over JWTs, because
 | MCP tool calls logged, week starting 31 August | 2,990 [30] |
 | tools called 31 August–3 September, of 61 registered | 38 [31] |
 
-The durable tool-call log began on 31 August [32]; its first week, eval runs included, is the only full week of it before my last day [30].
+The durable tool-call log began on 31 August [32]; its first week, eval runs included, is the only full week of it before my last day at the company (8 September) [30].
 
 ## What I'd change
 

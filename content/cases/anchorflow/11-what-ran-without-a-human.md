@@ -1,11 +1,34 @@
 ---
 title: What ran without a human
+part: Seeing and trusting the work
 summary: One process ran the timed work. Its three loudest alerts fired 9,159 times on 8 subjects, and an audit, not an alert, found that Sentry had gone dark.
 figure: How work that ran on its own reached a person: one process holds the clock, the checker posts to Discord, the reports go to Slack.
 ---
-Some work had to happen when nobody was at a desk. Most orders arrived just after midnight, and production needed to know by morning what apparel to make. Managers wanted to start the day knowing what had shipped and what could. Webhooks went missing and stock counters drifted. By my last day all of that ran inside one Go process on a clock, and the people who needed the result found it in Slack.
+::brief
+
+- **Problem.** Work had to happen when nobody was at a desk. By my account production, the department that made the company's clothes, worked out each morning by hand what to make, and management relied on me for every report [4].
+- **What I built.** By my last day at the company (8 September), one Go process ran the timed work, with a leader lock so only one copy ran it [9]. Its alert checker, posting to Discord [6], grew to 27 checks [1].
+- **Key decision.** A lock in one process, not a job platform: I removed a hosted one that carried exactly one job in production [23]. The cost was deploy overlap, two processes side by side at every deploy [8].
+- **Result.** The three loudest alerts fired 9,159 times on 8 distinct subjects [2]. When Sentry, the service that collected the app's errors, stopped receiving events, no alert noticed; an audit on 1 September did [3].
+
+Some work had to happen when nobody was at a desk. Most orders arrived just after midnight, and production needed to know by morning what apparel to make. Managers wanted to start the day knowing what had shipped and what could. Webhooks, the messages a store sends the moment something happens, such as a new order, went missing and stock counters drifted. By my last day all of that ran inside one Go process on a clock, and the people who needed the result found it in Slack.
 
 The alert checker grew to 27 checks [1]. Its three loudest alerts fired 9,159 times on 8 distinct subjects [2]: a few stuck conditions repeating for weeks. And when Sentry stopped receiving events, no alert noticed. An audit did [3].
+
+## Milestones
+
+::timeline
+
+| Date | Milestone |
+|---|---|
+| 2026-02-03 | Errors start going to Sentry [5] |
+| 2026-05-10 | Leader lock in Redis: timed loops run on one process [9] |
+| 2026-05-22 | First five threshold checks, every 5 minutes, posted to Discord [6] |
+| 2026-07-15 | The Daily ships: 06:00 weekday report in Slack [13] |
+| 2026-08-13 | Hosted job platform removed; the leader lock stays [23] |
+| 2026-08-20 | Sentry stops receiving events, and nothing says so [3] |
+| 2026-08-27 | Eighteen checks move to onset, doubling and recovery [24] |
+| 2026-09-01 | Audit finds Sentry dark; 23 loops become one `leaderTickLoop` [3][15] |
 
 ## Before: a person was the scheduler
 
@@ -17,11 +40,11 @@ From 3 February errors went to Sentry [5]. Nothing watched for work that had qui
 
 The first background worker was a label queue, added on 3 February in a commit called "scale for 7k+ labels/day". By 27 March label creation lived elsewhere, the worker's job handler did nothing, and I deleted it [7].
 
-From May the timed work multiplied. Railway "runs two processes side by side at every deploy" [8], so anything on a timer could run twice: two wallet top-ups, two copies of every alert. On 10 May I added a leader lock in Redis so that a second replica could not run the timers twice. One process held it and kept refreshing it, and only the holder ran the timed loops. Queue consumers were left ungated on purpose, because taking a job off a Redis list is already exclusive [9].
+From May the timed work multiplied. Railway, the platform the service was hosted on, "runs two processes side by side at every deploy" [8], so anything on a timer could run twice: two wallet top-ups, two copies of every alert. On 10 May I added a leader lock in Redis, the in-memory store that also held the job queues, so that a second replica could not run the timers twice. One process held it and kept refreshing it, and only the holder ran the timed loops. Queue consumers were left ungated on purpose, because taking a job off a Redis list is already exclusive [9].
 
-By the handoff, `internal/workers` held 44 Go files, a few of them helpers rather than workers [10], and the server started more loops of its own, such as the wall board's canary and the kiosk projector [11]. Some fired at a fixed hour: the midnight roster for production at 00:05 [12], the Daily at 06:00 [13], a wrap digest at 17:05 [14]. The rest swept, reconciled and checked every few minutes.
+By the handoff, the notes I left on 9 September for whoever ran AnchorFlow next, `internal/workers` held 44 Go files, a few of them helpers rather than workers [10], and the server started a few more loops of its own for the screens on the floor [11]. Some fired at a fixed hour: the midnight roster for production, every order line from the day before, at 00:05 [12], the Daily, a Slack report on yesterday and what could ship today, at 06:00 [13], a wrap digest at 17:05 [14]. The rest swept, reconciled and checked every few minutes.
 
-The lock only worked if every loop asked for it, and every loop carried its own hand-written copy of the same twelve lines: a ticker, a select, the leader check, the call [15]. On 1 September I found that a loop rebuilding a queue cache every 2 minutes, reading all 667,631 order items each pass, had shipped without the check [16]. That night I replaced 23 copies with one `leaderTickLoop` [15], 35 lines long [17], and the codebase came out 261 lines shorter [15]. The same night, panics: a panic in a tick used to end its loop for the life of the process, with the health check still green. I moved the recover inside the tick in 33 loops across 30 files, then in the last two [18]. The alert checker and the carrier funder, which had never been gated, were gated just after midnight; the funder read a balance and then inserted a funding, and 23 funding events had gone through with no duplicate pair yet [8].
+The lock only worked if every loop asked for it, and every loop carried its own hand-written copy of the same twelve lines: a ticker, a select, the leader check, the call [15]. On 1 September I found that a loop rebuilding a queue cache every 2 minutes, reading all 667,631 order items each pass, had shipped without the check [16]. That night I replaced 23 copies with one `leaderTickLoop` [15], 35 lines long [17], and the codebase came out 261 lines shorter [15]. The same night, panics: a panic in a tick used to end its loop for the life of the process, with the health check still green. I moved the recover inside the tick in 33 loops across 30 files, then in the last two [18]. The alert checker and the carrier funder (the loop that topped up the carrier wallet), which had never been gated, were gated just after midnight; the funder read a balance and then inserted a funding, and 23 funding events had gone through with no duplicate pair yet [8].
 
 By the handoff every timed worker shared this loop: a ticker, the leader check that let only one copy run, and the call [33].
 
@@ -50,7 +73,7 @@ func leaderTickLoop(ctx context.Context, name string, interval time.Duration, ti
 
 On 15 July I shipped the Daily. At 06:00 Chicago time on weekdays it sent each recipient a Slack message, a short brief in the thread and a Letter-size PDF of the whole report; Monday's edition covered Friday to Sunday [13]. It answered what happened yesterday and what could ship today, what could not and why, in buckets that summed to the whole queue. Measured on production that day, 896 of 6,580 queued orders could ship, and 4,709 were blocked by 14 out-of-stock SKUs, 98.4% of every held order [13].
 
-Go computed every number. The Slack agent wrote only two short paragraphs, and every number in them had to appear verbatim in the data it was handed [19]. Floor timing was left out because pack clocks then covered 21.9% of orders [13]. Five days later I read the first weekend edition against production and found three numbers it had wrong, among them two queue tables that disagreed. After the fix they agreed at 6,861 orders and 19,346 units [20].
+Go computed every number. The Slack agent wrote only two short paragraphs, and every number in them had to appear verbatim in the data it was handed [19]. Floor timing (how long the warehouse team, the floor, took over each order) was left out because pack clocks then covered 21.9% of orders [13]. Five days later I read the first weekend edition against production and found three numbers it had wrong, among them two queue tables that disagreed. After the fix they agreed at 6,861 orders and 19,346 units [20].
 
 By my account the managers read it, and seeing yesterday and today "was huge for them" [4].
 

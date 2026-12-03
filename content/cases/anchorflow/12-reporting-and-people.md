@@ -1,11 +1,34 @@
 ---
 title: Reporting and people
+part: Seeing and trusting the work
 summary: The year-to-date shipped-products report fell from 5,292 ms to 87 ms once precomputed, and packed orders finally carried the name of who packed them.
 figure: Orders labelled per day, 23 March to 15 September 2026, with the days the people metrics and the precomputed report arrived.
 ---
+::brief
+
+- **Problem.** By my account, on ShippingEasy, the shipping software the company ran on before AnchorFlow, every report was a CSV I built by hand in Excel, and nothing recorded who had packed an order [1].
+- **What I built.** Insights, three tabs of prebuilt reports under ShippingEasy's names [7][1], hourly rollup tables written with the work they counted [14], and a Team tab with one card per station [16].
+- **Key decision.** Precompute the shipped-products report instead of re-deriving it on every load, after measuring cheaper fixes and rejecting each [2]. Past days came from a rollup and today from live tables, so a dead worker made it slow, never wrong [2].
+- **Result.** The year-to-date report fell from 5,292 ms to 87 ms on production [2], and AnchorFlow named the packer on 319,997 of 382,207 shipped orders in the final database [3].
+
 On ShippingEasy a report was something I ran for other people. Upper management was not at home in Excel, so when they wanted to know what had shipped, they asked me, and I exported a CSV, waited, and built the answer by hand [1]. In AnchorFlow the year-to-date shipped-products report answered in 87 ms once I precomputed it, down from 5,292 ms, measured on production [2].
 
-The other half of this chapter is people. ShippingEasy could not say who had packed an order [1]. By the end, AnchorFlow named the packer on 319,997 of the 382,207 shipped orders in the final database, a total that includes orders labelled outside it [3], and the people being measured could see their own numbers.
+The other half of this chapter is people. ShippingEasy could not say who had packed an order [1]. By the end, AnchorFlow named the packer on 319,997 of the 382,207 shipped orders in the final database, a total that includes orders labelled (given a carrier shipping label, which pays the postage) outside it [3], and the people being measured could see their own numbers.
+
+## Milestones
+
+::timeline
+
+| Date | Milestone |
+|---|---|
+| 2026-02-25 | First plan: a build-your-own-report system [4] |
+| 2026-02-26 | `printed_by` column records who packed each order [12] |
+| 2026-03-07 | Analytics pages rebuilt as Insights, prebuilt reports [5] |
+| 2026-04-21 | Unshipped-products report rebuilt; Custom Reports tab removed [9][19] |
+| 2026-05-13 | Migration 211 adds hourly rollup tables [14] |
+| 2026-07-28 | Team tab rebuilt, one card per station [16] |
+| 2026-08-25 | Drill-downs show what each person's number was made of [17] |
+| 2026-09-15 | Packing rollup ends: 543,906 units credited to 23 packers [15] |
 
 ## Before: every report went through Excel
 
@@ -15,11 +38,11 @@ By my account [1], ShippingEasy had four kinds of report: unshipped products, sh
 
 My first plan, on 25 February, was the opposite of what shipped. It called for a "flexible, build-your-own-report system. No pre-built dashboards" [4]. On 7 March I rebuilt the analytics pages as Insights, a grid of prebuilt reports [5]. A month later I cut 14 sidebar reports down to five tabs and deleted six unused ones [6]. By the handoff, Insights had three tabs, Orders, Products and Team, and its reports kept ShippingEasy's names: unshipped products, shipped products, shipped orders [7][1]. The vocabulary carried over; the data behind it was replaced. Orders shipped through ShippingEasy had no label, tracking or cost in AnchorFlow, so I filtered them out of every Insights query instead of letting them pollute the numbers [8].
 
-Inventory's pivot became one table. The unshipped-products report, rebuilt on 21 April, aggregated units pending, order count and the oldest order's age per SKU, with search, a store filter and CSV export kept as an option rather than the only output [9]. In July it gained a per-store split and a breakdown of each SKU's backlog into held, short, both or neither. It also stopped printing an on-hand figure for SKUs that did not track inventory: 10 of the 12 biggest backlog SKUs were untracked, and their stored 0 meant "not counted", not "none in the building" [10].
+Inventory's pivot became one table. The unshipped-products report, rebuilt on 21 April, aggregated units pending, order count and the oldest order's age per SKU (stock-keeping unit), with search, a store filter and CSV export kept as an option rather than the only output [9]. In July it gained a per-store split and a breakdown of each SKU's backlog into held, short, both or neither. It also stopped printing an on-hand figure for SKUs that did not track inventory: 10 of the 12 biggest backlog SKUs were untracked, and their stored 0 meant "not counted", not "none in the building" [10].
 
 ::figure
 
-Every one of these reports reads the same stream of labels. Over the label era the floor bought 319,584, at most 5,615 in a day, on 4 May [11]. The figure marks the two reporting changes this chapter turns on: the hourly people metrics and the precomputed shipped report.
+Every one of these reports reads the same stream of labels. Over the label era (23 March to 15 September) the floor, the warehouse team that picked, packed and shipped orders, bought 319,584, at most 5,615 in a day, on 4 May [11]. The figure marks the two reporting changes this chapter turns on: the hourly people metrics and the precomputed shipped report.
 
 ## What I built: who did what
 
@@ -43,7 +66,7 @@ What mattered was the shape, not the multiple. The rollup grew by about 370 rows
 
 ### Counts for people, not rates
 
-I held surfaces that measure named people to a higher bar than surfaces that measure work, and wrote down that "a confident zero is worse than an em dash" [22]. That ruled out pace numbers. The hourly packing table's `seconds_active` was 0 on all 3,702 rows in 90 days, so there was no clocked time to divide by. A picker with 182 items inside a 0.6-hour span would have shown 311 items an hour beside a full-timer's 158 [16]. The Daily, the 06:00 report, made the same call: pack clocks covered 21.9% of orders, and 677 units in 28 minutes would have read as 1,455 units an hour beside a full shift's 343 [23]. So the Team tab showed counts and shares, and on the wall a person "compares only to their own history", with no deficit columns [24].
+I held surfaces that measure named people to a higher bar than surfaces that measure work, and wrote down that "a confident zero is worse than an em dash" [22]. That ruled out pace numbers. The hourly packing table's `seconds_active` was 0 on all 3,702 rows in 90 days, so there was no clocked time to divide by. A picker with 182 items inside a 0.6-hour span would have shown 311 items an hour beside a full-timer's 158 [16]. The Daily, the 06:00 report, made the same call: pack clocks covered 21.9% of orders, and 677 units in 28 minutes would have read as 1,455 units an hour beside a full shift's 343 [23]. So the Team tab showed counts and shares, and on the wall, a TV on the warehouse wall showing the floor's live numbers, a person "compares only to their own history", with no column ranking one person against another [24].
 
 ## What broke
 
@@ -57,7 +80,7 @@ The out-of-stock report's Blocked Orders tile summed each SKU's order count in t
 
 ## What it measured
 
-Because every order carried its placement time and its label time, the database could say how long an order waited. Orders that needed no production were labelled in a median of 9.4 to 10.6 hours, month by month for orders placed 20 May to 10 September, and 99.4% to 99.6% were labelled within a day from July on [27]. Orders that needed apparel made took a median of 46.7 to 96.3 hours [27].
+Because every order carried its placement time and its label time, the database could say how long an order waited. Orders that needed no production (no clothing made in-house by the production department) were labelled in a median of 9.4 to 10.6 hours, month by month for orders placed 20 May to 10 September, and 99.4% to 99.6% were labelled within a day from July on [27]. Orders that needed apparel made took a median of 46.7 to 96.3 hours [27].
 
 July looks like the best month on every measure: a median of 25.1 hours from order to label, and 41.4% labelled the same day [28]. It was also a quieter month, with 56,076 labelled orders placed against 66,247 in May [28]. By my account the floor simply caught up [1]. I don't count July as an engineering result.
 

@@ -1,15 +1,38 @@
 ---
 title: Security and permissions
+part: Running it, and how I built it
 summary: I replaced Clerk overnight on 24–25 August, and rebuilt a permission system that had denied nothing in 253,647 audited writes; it ended at 3 admins.
 figure: The path every request takes: first who the person is, then a ladder of permission rungs where the first rung with an answer decides.
 ---
-Every action in AnchorFlow, from buying a label to voiding one, ran as a named person. Until August that identity came from Clerk, a hosted sign-in service. On 19 August the audit log showed 253,647 mutating requests recorded in August and not one permission denial; 18 people were in-app admins [15].
+::brief
 
-Both changed within weeks. My own authentication went live overnight on 24–25 August and Clerk was deleted from the code that afternoon, 25 August [6][10]. By 28 August production had exactly three admins [23], and the catalogue had stopped granting permissions to people nobody had granted them to [22].
+- **Problem.** People signed in through Clerk, a hosted sign-in service, and the permission system refused nothing: 0 denials in 253,647 audited writes in August, with 18 in-app admins [15].
+- **What I built.** My own authentication, live overnight on 24–25 August, with Clerk deleted from the code that afternoon [6][10]; then seven roles that only grant, and one function that answers every permission check [15][12].
+- **Key decision.** Building my own sign-in rather than staying on a cheaper Clerk, which needed the same decoupling work [5]. It ended a vendor dependency, at the cost of a 124-file, 18,889-line build [6].
+- **Result.** By 28 August production had exactly three admins [23], and 38 action keys had lost their default without changing what anyone working that day could do [22].
+
+Every action in AnchorFlow, from buying a label (the shipping label bought from USPS or UPS; buying it pays the postage) to voiding one, ran as a named person. Until August that identity came from Clerk, a hosted sign-in service. On 19 August the audit log showed 253,647 mutating requests recorded in August and not one permission denial; 18 people were in-app admins [15].
+
+Both changed within weeks. My own authentication went live overnight on 24–25 August and Clerk was deleted from the code that afternoon, 25 August [6][10]. By 28 August production had exactly three admins [23], and the catalogue (the list of permission keys and their defaults) had stopped granting permissions to people nobody had granted them to [22].
+
+## Milestones
+
+::timeline
+
+| Date | Milestone |
+|---|---|
+| 2026-02-02 | Clerk sign-in added to AnchorFlow [2] |
+| 2026-03-11 | Permissions arrive as 9 boolean columns, all defaulting to true [4] |
+| 2026-05-19 | The catalogue replaces the columns with 61 keys [13] |
+| 2026-08-19 | 0 denials measured in 253,647 August writes; seven roles added [15] |
+| 2026-08-24 | My own authentication merged dark behind a flag [6] |
+| 2026-08-25 | Cutover overnight; Clerk ripped out of backend and frontend [8][10] |
+| 2026-08-28 | 38 action keys lose their default; exactly three admins [22][23] |
+| 2026-09-01 | Security audit closes the setup-link takeover chain [26] |
 
 ## Before: nobody was anybody
 
-On ShippingEasy, by my account, the company couldn't track users [1]. AnchorFlow had the opposite problem: early on, the web app shipped a catch-all route that gave any signed-in user direct database reads and writes. I deleted it on 9 February, before go-live; the commit records that "any authenticated user could access all resources across all tenants" [3]. Clerk had handled sign-in since 2 February [2].
+On ShippingEasy, the shipping software the company ran on before AnchorFlow, by my account, the company couldn't track users [1]. AnchorFlow had the opposite problem: early on, the web app shipped a catch-all route that gave any signed-in user direct database reads and writes. I deleted it on 9 February, before go-live (18 March 2026, the first day the warehouse shipped with AnchorFlow); the commit records that "any authenticated user could access all resources across all tenants" [3]. Clerk had handled sign-in since 2 February [2].
 
 Permissions arrived on 11 March as 9 boolean columns, all defaulting to true. New users switched to deny-by-default on 27 March, but only after every existing user had been backfilled with true [4].
 
@@ -25,11 +48,11 @@ The history has the timeline:
 - **07:01 to 10:03.** 16 new passwords were set through the migration path as the shift started [9].
 - **13:45 and 13:46.** Clerk ripped out of the backend and the frontend, 6,565 and 2,848 lines deleted; the Clerk key had already been removed from production [10].
 
-Sessions became opaque tokens, stored hashed [6] and checked in the database on every request [27]. Under Clerk a revoked person kept working until their token expired: on 19 August I worked out that window as 20 minutes ("fire someone at 9:00 and their pack station still buys labels until 9:20") and cut it to 3 [11]. On the afternoon of 25 August I mounted an OAuth 2.1 authorization server so the MCP clients could sign in as a person [30]; [chapter 14](../the-ai-agent-and-mcp/) tells that part.
+Sessions became opaque tokens, stored hashed [6] and checked in the database on every request [27]. Under Clerk a revoked person kept working until their token expired: on 19 August I worked out that window as 20 minutes ("fire someone at 9:00 and their pack station still buys labels until 9:20") and cut it to 3 [11]. On the afternoon of 25 August I mounted an OAuth 2.1 authorization server (OAuth is the standard that lets an app act for a signed-in person) so the MCP clients (MCP is Model Context Protocol, a standard way to give an AI model tools) could sign in as a person [30]; [chapter 14](../the-ai-agent-and-mcp/) tells that part.
 
 ::figure
 
-The figure is the order in the code at handoff [12]. Identity comes first; then one function answers for one key: an owner-only key is decided by the person's stored flag alone; an admin is allowed; an explicit per-person flag decides either way; then any role they hold can grant; then the catalogue default; then the old columns; otherwise 403. The route gate and the permissions panel answer through the same function, so the screen and the 403 cannot disagree [12].
+The figure is the order in the code at handoff (9 September, when I left notes and open issues for whoever ran AnchorFlow next) [12]. Identity comes first; then one function answers for one key: an owner-only key is decided by the person's stored flag alone; an admin is allowed; an explicit per-person flag decides either way; then any role they hold can grant; then the catalogue default; then the old columns; otherwise 403. The route gate and the permissions panel answer through the same function, so the screen and the 403 cannot disagree [12].
 
 The top of that function shows the order: an owner-only key is settled before the admin check, and a person's own flag decides in either direction before any role is consulted [31].
 
@@ -65,7 +88,7 @@ The catalogue replaced the boolean columns on 19 May with 61 keys, and later tha
 
 On 19 August I measured it: 18 live in-app admins against 5 Clerk organisation admins, and "0 denials in 253,647 audited mutating requests in August" [15]. To be exact about that figure: the audit log stopped storing reads on 8 June, so the count covers mutating requests (writes) only [16], from 1 August to the day of the commit. It does not cover sign-in, reads, or the months before. It says that in August, up to that day, no permission gate refused a write, because almost everyone was an admin or held the key by default.
 
-That night I added roles: seven of them, from owner to receiver, held additively, so a person who picks and packs holds both and gets the union [15]. Roles only grant. A role storing false is silence, never a denial, because otherwise "which role wins" depends on row order [15]. On 26 August came owner-only keys that no admin bypass reaches, after a canary meant for one packer would have routed UPS for the entire floor [21].
+That night I added roles: seven of them, from owner to receiver, held additively, so a person who picks and packs holds both and gets the union [15]. Roles only grant. A role storing false is silence, never a denial, because otherwise "which role wins" depends on row order [15]. On 26 August came owner-only keys that no admin bypass reaches, after a trial setting meant for one packer would have routed UPS for the entire floor, the warehouse team that picked, packed and shipped the orders [21].
 
 ## Decisions
 
@@ -83,7 +106,7 @@ On 28 August, 38 action keys lost their default and only 6 default-on views stay
 
 ## What broke
 
-**Label buying, taken off the floor.** On 19 August at 17:36 I moved six money and destruction keys to default-deny, including buying labels, and granted them explicitly to the 4 accounts the audit log showed using them [17]. The query left out pack-station paths, so it missed the floor: 13 active packing accounts resolved denied, the busiest with 57,943 print-queue events [18]. Label buying went back to default-on at 23:31, with a test pinning that a packer with no permission row can still buy one [18]. The repo doesn't record whether anyone was stopped in those hours.
+**Label buying, taken off the floor.** On 19 August at 17:36 I moved six money and destruction keys to default-deny, including buying labels, and granted them explicitly to the 4 accounts the audit log showed using them [17]. The query left out pack-station paths (a pack station is where a packer boxed an order and AnchorFlow bought its label), so it missed the floor: 13 active packing accounts resolved denied, the busiest with 57,943 print-queue events, the jobs sent to a pack-station printer [18]. Label buying went back to default-on at 23:31, with a test pinning that a packer with no permission row can still buy one [18]. The repo doesn't record whether anyone was stopped in those hours.
 
 **Roles that did nothing, then roles that denied.** Assigning a role in the UI had failed on 100% of calls since it shipped, with a Postgres type-inference error; the first 30 assignments had gone in as hand-written SQL, so nobody had used the code path [19]. Once that was fixed, roles showed in the UI but the API never saw them: the routes used a second repository instance that was never wired to roles. Customer service lost the order-activity view, with 1,149 denials across five people on 20 August alone [20]. The fix was one missing call, and the test asserts that call [20].
 

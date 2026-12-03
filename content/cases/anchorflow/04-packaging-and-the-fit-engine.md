@@ -1,11 +1,33 @@
 ---
 title: Packaging and the fit engine
+part: Taking over the floor
 summary: In July none of 5,534 products had dimensions. Rules came first; a 3D fit engine and shape history were each graded against packers' own picks before they spoke.
 figure: An order walks down the ladder and stops at the first rung that is sure; a silent rung hands it down, and every answer is graded against the box the packer picked.
 ---
+::brief
+
+- **Problem.** Until 7 May, rate requests (the asks to the carrier for a price) carried a weight and no box size, so one store bought 1,394 Priority Mail labels in five days at an average of $17.91, against $7.94 for USPS Ground Advantage, the slower, cheaper service [1].
+- **What I built.** A ladder suggesting a box at the pack station, where orders were boxed: my rules, then a 3D fit engine, then the shipping history of the floor (the warehouse team) [27]; each graded against the box the packer picked [8].
+- **Key decision.** Silence over a guess: a rung spoke only when sure, because "A suggestion that's right half the time trains packers to ignore it" [7]. It gave up coverage: mixed orders, 9.9% of volume, first got nothing [7].
+- **Result.** Apparel-only orders went live at 84.9% over 698 shipments [4]. At handoff (my notes of 9 September for whoever ran AnchorFlow next), live fit agreement was 82.9% on a replay of past shipments [5].
+
 The box a parcel ships in sets what its label costs, and for most of 2026 AnchorFlow did not know the box. Until 7 May, rate requests carried a weight and no dimensions; at one store, weight-only rating bought 1,394 Priority Mail labels in five days at an average of $17.91, against $7.94 for Ground Advantage [1], a leak told in [chapter 5](../the-rate-engine-and-costs/). The fix that day declared every parcel as one of two hardcoded sizes, which was wrong in both directions: a 24x18x6 carton went out declared as a 9x7x5 [2]. And on 15 July, none of the 5,534 products in the catalogue had dimensions recorded [3].
 
-From that day I built a ladder that suggested a box at the pack station: rules I dictated off the floor, then a 3D fit engine wherever no rule applied, then the floor's own shipping history; as first built, an order none of them answered got no suggestion. Until 27 August the fit engine went live one kind of order at a time, only after a shadow grade against the boxes packers actually chose cleared a 70% bar. Apparel-only orders cleared it at 84.9% over 698 shipments [4]. At handoff, live fit agreement was 82.9%, measured on a replay [5].
+From that day I built a ladder that suggested a box at the pack station: rules I dictated off the floor, then a 3D fit engine wherever no rule applied, then the floor's own shipping history; as first built, an order none of them answered got no suggestion. Until 27 August the fit engine went live one kind of order at a time, only after a shadow grade, run without showing packers anything, against the boxes packers actually chose cleared a 70% bar. Apparel-only orders cleared it at 84.9% over 698 shipments [4]. At handoff, live fit agreement was 82.9%, measured on a replay [5].
+
+## Milestones
+
+::timeline
+
+| Date | Milestone |
+|---|---|
+| 2026-05-07 | Every parcel declared as one of two hardcoded sizes [2] |
+| 2026-07-15 | Rules rung live; the packer's box recorded for the first time [6][7] |
+| 2026-07-17 | Fit engine runs in shadow, then live on hard-good mixes [10][11] |
+| 2026-07-21 | Apparel-only goes live at 84.9% over 698 [4] |
+| 2026-08-12 | Extreme-point packer reaches production; cooler cavity model added [21][26] |
+| 2026-08-27 | Shape history added, then fallback rungs for every order [19][23] |
+| 2026-09-08 | Replay keeps the fit engine ahead of shape history [24] |
 
 ## Before: the box lived in the packer's head
 
@@ -13,7 +35,7 @@ Before 15 July nothing in software chose a box. The packer chose it, and nothing
 
 ## 15 July: rules first, then capture
 
-The first rung went in that afternoon. A rule was data: a SKU or a product tag, an inclusive quantity window, and a package. I dictated them from the floor, and with no pick history at all they covered about 54% of ship volume [7]. The resolver spoke only when it was certain. The order had to be one family, a rule had to cover its exact unit count, and mixed orders, 9.9% of volume, got no suggestion at all [7]. The commit says why: "A suggestion that's right half the time trains packers to ignore it, so silence is the feature." [7]
+The first rung went in that afternoon. A rule was data: a SKU (one product's stock code) or a product tag, an inclusive quantity window, and a package. I dictated them from the floor, and with no pick history at all they covered about 54% of ship volume [7]. The resolver spoke only when it was certain. The order had to be one family, a rule had to cover its exact unit count, and mixed orders, 9.9% of volume, got no suggestion at all [7]. The commit says why: "A suggestion that's right half the time trains packers to ignore it, so silence is the feature." [7]
 
 Mixed orders came back the same evening. I answered 23 real combinations by hand, and my answers turned out to be an algorithm rather than a lookup table: "pick the smallest package everything fits in; some items force a rigid box" [3]. That is a packing problem, and packing needs sizes, so I encoded the outcomes as rules over the set of item classes in an order, with a note that "When dims exist, these rules become the training labels rather than wasted work." [3]
 
@@ -23,7 +45,7 @@ Two more pieces landed before midnight. Each shipment froze the suggestion that 
 
 ## The fit engine, one slice at a time
 
-On 17 July the agreement report went in, grading each rule by how often packers took its box, with my bar written into the code: at least 70% consensus before a shape may show "Suggested" [9]. That evening the fit engine's first version ran in shadow, only where every rule was silent [10]. Tests pinned it to the live rules first: four tinctures fit the Tincture Box, five do not. Its physics was conservative on purpose, because "A wrong-big miss costs cents; a wrong-small miss is a repack." [10]
+On 17 July the agreement report went in, grading each rule by how often packers took its box, with my bar written into the code: at least 70% consensus before a shape may show "Suggested" [9]. That evening the fit engine's first version ran in shadow, only where every rule was silent [10]. Tests pinned it to the live rules first: four tinctures fit the Tincture Box, a box with a four-pocket divider, five do not. Its physics was conservative on purpose, because "A wrong-big miss costs cents; a wrong-small miss is a repack." [10]
 
 It went live slice by slice, each a shadow grade against frozen packer picks:
 
@@ -42,11 +64,11 @@ On the first day, my 15 SKU rules for supplements followed family patterns exact
 
 ### Freeze the suggestion, and keep a control group
 
-A packer who saw "9x7x5 Suggested" and picked a 10x10x10 overrode the rule; one who saw nothing and picked the same box was just data. "The override IS the experiment, and it's invisible unless the suggestion is frozen at commit time." [8] On 20 July I added a control group: a fixed 3% of orders, chosen by a hash of the order ID, never saw a suggestion, because an enforced rule "reports ~100% forever whether it is right or has quietly drifted" [17]. Then it went unread. On 12 August I found 1,125 held-out rows that nothing graded, counted as ordinary silence [18]. I switched it off on 27 August, with a comment that it "MUST BE REVIVED WHEN ENFORCEMENT SHIPS" [19].
+A packer who saw "9x7x5 Suggested" and picked a 10x10x10 overrode the rule; one who saw nothing and picked the same box was just data. "The override IS the experiment, and it's invisible unless the suggestion is frozen at commit time." [8] On 20 July I added a control group: a fixed 3% of orders, chosen by a hash of the order ID, never saw a suggestion, because an enforced rule (one the packer had to follow) "reports ~100% forever whether it is right or has quietly drifted" [17]. Then it went unread. On 12 August I found 1,125 held-out rows that nothing graded, counted as ordinary silence [18]. I switched it off on 27 August, with a comment that it "MUST BE REVIVED WHEN ENFORCEMENT SHIPS" [19].
 
 ### Change the packer only on a replay
 
-The first engine packed in shelves, a heuristic that "abandons every cubic inch still free in a layer the moment that layer closes" [20]. On 25 July I added an extreme-point packer behind a seam, with production unchanged, and graded both on the same baskets: 64.1% to 66.8% over 4,198 silent shipments [20]. It went to production on 12 August after a 30-day replay: on the 6,228 baskets where rules were silent, agreement rose from 60.7% to 67.1%, and where the two packers disagreed the new one was right 472 times to 79 [21].
+The first engine packed in shelves, a heuristic that "abandons every cubic inch still free in a layer the moment that layer closes" [20]. On 25 July I added an extreme-point packer behind a seam, with production unchanged, and graded both on the same baskets (an order's set of items): 64.1% to 66.8% over 4,198 silent shipments [20]. It went to production on 12 August after a 30-day replay: on the 6,228 baskets where rules were silent, agreement rose from 60.7% to 67.1%, and where the two packers disagreed the new one was right 472 times to 79 [21].
 
 ### Shape history: cut the catch-all, then add fallbacks under their own names
 

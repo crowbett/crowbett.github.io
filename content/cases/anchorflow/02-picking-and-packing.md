@@ -1,10 +1,18 @@
 ---
 title: Picking and packing
+part: Taking over the floor
 summary: The floor picked in waves by QR scan, oldest order first, and serial packing ran 40.0 s order to order.
 figure-weekday: The same labels summed by weekday; no label was ever bought on a Sunday.
 figure: Every label AnchorFlow bought, by weekday and hour in Chicago time; the dense block is the floor's working week.
 ---
-Every morning the floor pulled the night's orders off the shelves, packed them and labelled them. In AnchorFlow the floor picked in waves. A picker scanned QR codes on a phone or an iPad and walked a cart of totes through the bins, oldest order first. A packer at a PC bought the label only once the order reached the pack station [1][2]. From 10 June, in Serial Pack Mode, the label did not exist until the packer pressed Enter with the order in hand [3].
+::brief
+
+- **Problem.** By my account, the warehouse on ShippingEasy (the company's shipping software before AnchorFlow) wasn't organised: I assigned batches by hand, labels, the postage bought per order, printed up front, and nothing could say who picked or packed what [1].
+- **What I built.** Wave picking by QR scan, a batch of orders on one cart of totes (one container per order), oldest first; and Serial Pack Mode, which bought each label only when the packer pressed Enter [1][2][3].
+- **Key decision.** Oldest order first, not the shortest walk: I replaced a "smart wave" that cut visits to bins (shelf locations) but left old orders behind with strict date order, giving up the shorter walk [21][22].
+- **Result.** 2,417 of 2,432 pick sessions, each one cart's run, were waves [4]. On 21 August serial packing ran a median 40.0 seconds order to order over 1,249 orders [5].
+
+Every morning the floor (the warehouse team) pulled the night's orders off the shelves, packed them and labelled them. In AnchorFlow the floor picked in waves. A picker scanned QR codes on a phone or an iPad and walked a cart of totes through the bins, oldest order first. A packer at a PC bought the label only once the order reached the pack station, where it was boxed [1][2]. From 10 June, in Serial Pack Mode, the label did not exist until the packer pressed Enter with the order in hand [3].
 
 Both halves became the floor's routine. 2,417 of the 2,432 pick sessions over the system's life were waves [4], and on 21 August serial packing ran a median of 40.0 seconds order to order over 1,249 orders [5].
 
@@ -16,6 +24,21 @@ The figure is the floor's working clock: 319,584 labels, and the busiest cell, T
 
 Summed by weekday, the week ran downhill from Monday: 76,162 labels on Mondays, 70,548 on Tuesdays, 57,857 on Wednesdays, 57,732 on Thursdays, 52,560 on Fridays and 4,725 on Saturdays [6].
 
+## Milestones
+
+::timeline
+
+| Date | Milestone |
+|---|---|
+| 2026-02-19 | First picking engine: waves on an iPad, with a pack station [8] |
+| 2026-02-24 | Picking split from packing; labels bought per tote at packing [9] |
+| 2026-03-16 | Picking rebuilt on cart sessions, the floor's wave [11] |
+| 2026-04-07 | "Smart wave" ships, choosing orders to minimise bin visits [21] |
+| 2026-04-11 | Labels created only at the pack station [2] |
+| 2026-06-10 | Serial Pack Mode: label bought on the packer's Enter [3] |
+| 2026-08-13 | Unused waves engine deleted, 11,180 lines [30] |
+| 2026-08-21 | Serial packing measured at 40.0 s order to order [5] |
+
 ## Before: batches by hand, labels first
 
 By my account, when I started, the floor on ShippingEasy wasn't organised at all. I worked out how to assign batches by hand and put bin locations on the packing slips "so we kind of had a chance". Labels and slips printed together, up front, and the system couldn't say who had picked or packed what [1].
@@ -24,11 +47,11 @@ The project notes I wrote on 13 March blamed the labels printed up front, as [ch
 
 ## The wave: carts, totes and a phone
 
-I built the first picking engine on 19 February: wave picking with an iPad screen, orders grouped by bin and SKU, and a pack station beside it [8]. Five days later I split picking from packing. "Pickers no longer create shipping labels on wave complete": the cart went to the pack station, and packers labelled one tote at a time [9]. It became a written rule: "Labels never print before the pack station" [10].
+I built the first picking engine on 19 February: wave picking with an iPad screen, orders grouped by bin and SKU (one product's stock code), and a pack station beside it [8]. Five days later I split picking from packing. "Pickers no longer create shipping labels on wave complete": the cart went to the pack station, and packers labelled one tote at a time [9]. It became a written rule: "Labels never print before the pack station" [10].
 
-On 16 March, two days before go-live, I rebuilt picking around cart sessions [11][12]. A session put a wave on a cart of 25 slots, 1 to 5 open-topped for orders that fill a whole tote or more and 6 to 25 covered [10], and walked the picker through the bins in order. This is what the floor called a wave, and the code kept the word: the glossary defines a wave as "a picker-assigned batch of orders" and says to write "wave", never "pick list" [13]. Pickers' sessions showed on a wave board [14].
+On 16 March, two days before go-live (the first day the floor shipped with AnchorFlow), I rebuilt picking around cart sessions [11][12]. A session put a wave on a cart of 25 slots, 1 to 5 open-topped for orders that fill a whole tote or more and 6 to 25 covered [10], and walked the picker through the bins in order. This is what the floor called a wave, and the code kept the word: the glossary defines a wave as "a picker-assigned batch of orders" and says to write "wave", never "pick list" [13]. Pickers' sessions showed on a wave board [14].
 
-The session engine ran 2,432 sessions (15 of them Quick Pick) on 14 carts, 2,239 of them completed, with a median completed session of 9.9 minutes net of pauses and 168,903 picked-item rows [4]. Over the 20 working days before 24 August, the floor's usual day was 16.2 carts [15]. Of the 382,207 orders shipped by the final dump (2026-10-08), including those labelled outside AnchorFlow, 54,902 (14.4%) carry a picker's name [16]; much of the stock lived at the pack stations, which my first pack-station design put at about 70% of volume (doc-claimed) [8].
+The session engine ran 2,432 sessions (15 of them Quick Pick, a one-order-at-a-time mode) on 14 carts, 2,239 of them completed, with a median completed session of 9.9 minutes net of pauses and 168,903 picked-item rows [4]. Over the 20 working days before 24 August, the floor's usual day was 16.2 carts [15]. Of the 382,207 orders shipped by the final dump (2026-10-08), including those labelled outside AnchorFlow, 54,902 (14.4%) carry a picker's name [16]; much of the stock lived at the pack stations, which my first pack-station design put at about 70% of volume (doc-claimed) [8].
 
 ## Serial Pack Mode: the label born on the packer's Enter
 
@@ -36,7 +59,7 @@ By 11 April labels were created at the pack station and nowhere else: "Labels ar
 
 Serial Pack Mode was one page with one big order card. The queue was a live query, not a stored batch; in the plan I said "I don't want to walk into 70 pre-batched supplement batches", because a new product could drop or something could run out [3]. The only stored state was a 90-second lease on the order in front of the packer, claimed oldest-first with `FOR UPDATE SKIP LOCKED` so two stations never saw the same order. The existing batch-job table was rejected as the reservation because "any queued row WILL be driven (auto-purchased)" [3]. It ran alongside the cart flow rather than replacing it [3].
 
-The first print on production took 6.5 seconds from Enter to paper. I cut a batch-API detour and sent the paper before the Shopify writeback, for an expected 2 to 2.5 seconds (projected) [17]. Within two weeks floor feedback changed it: "the packer controls the pace", so Enter stopped auto-advancing [18]. On 21 August serial packing measured 40.0 seconds order to order over 1,249 orders, against 46.0 over 654 from carts [5]. Over the system's life, 42,684 orders timed in serial mode had a median of 44 seconds, and 23,204 timed from carts 54 [19]. Both clocks measure a cycle, the pack plus the walk to the printer and the turn to the next box, not time spent packing [5].
+The first print on production took 6.5 seconds from Enter to paper. I cut a batch-API detour and sent the paper before the fulfilment was written back to Shopify, for an expected 2 to 2.5 seconds (projected) [17]. Within two weeks floor feedback changed it: "the packer controls the pace", so Enter stopped auto-advancing [18]. On 21 August serial packing measured 40.0 seconds order to order over 1,249 orders, against 46.0 over 654 from carts [5]. Over the system's life, 42,684 orders timed in serial mode had a median of 44 seconds, and 23,204 timed from carts 54 [19]. Both clocks measure a cycle, the pack plus the walk to the printer and the turn to the next box, not time spent packing [5].
 
 ## Decisions
 
