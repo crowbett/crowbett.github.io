@@ -3,7 +3,7 @@ title: Labels, printers and the end of the day
 summary: I moved the label purchase from order import to the packer's Enter until none was bought before the pack station, and closed each day's USPS mail in one run.
 figure: The five places AnchorFlow bought a label, from earliest in an order's life to latest; the three before the pack station were all retired by April.
 ---
-On ShippingEasy the label came first. It printed with the packing slip before anyone knew whether the items were on the shelf. In AnchorFlow I moved the purchase later, a step at a time, until the product doc could state the rule plainly: "Labels never print before the pack station" [2]. A small Go agent on each pack station's PC put the label on paper, and at the end of the day one person closed out the USPS mail. From 30 June to 14 September the USPS closes filed 765 SCAN forms (the carrier's end-of-day manifest) covering 119,180 labels [3].
+On ShippingEasy the label came first. It printed with the packing slip before anyone knew whether the items were on the shelf. In AnchorFlow I moved the purchase later, a step at a time, until the product doc could state the rule: "Labels never print before the pack station" [2]. A small Go agent on each pack station's PC put the label on paper, and at the end of the day one person closed out the USPS mail. From 30 June to 14 September the USPS closes filed 765 SCAN forms (the carrier's end-of-day manifest) covering 119,180 labels [3].
 
 ## Before: print first, find out later
 
@@ -28,7 +28,7 @@ The product doc gives the reason: "Label creation is a money-spending, hard-to-r
 
 It was not fast at first. The first serial print in production measured 6.5 s from Enter to paper; the fix the next day expected 2 to 2.5 s, a projection [17]. By September a ground label on the one-call path took a median 1.65 s from commit to stored label, measured on production [18].
 
-Bulk printing never went away: an admin could still stage a run and print it at once [19]. The rule the code enforces is "never before the pack station". "Only on Enter" holds for serial packing alone.
+Bulk printing never went away: an admin could still stage a run and print it at once [19]. The rule the code enforced was "never before the pack station". "Only on Enter" held for serial packing alone.
 
 ## Closing the day
 
@@ -42,31 +42,31 @@ On 23 July I cut over to "Close day & print SCAN forms": one person, one print r
 
 ### A Go agent on every station, not a Java plug-in
 
-The first printing path was QZ Tray, a per-user Java install that turned HTML into ZPL through headless Chrome [8]. On 18 February I replaced it with a Go binary that dials out to the server over a WebSocket and sends raw ZPL to the Zebra printer [26]. The commit pitched "a single binary per warehouse"; in practice it became one per pack-station PC, 11 agents by May [26][27]. The server never talks to a printer: if an agent is offline, its jobs wait in `print_queue` [28]. From 25 February the agent updated itself, verifying a SHA-256 checksum before swapping the binary [29]. The same day I found ZPL going to "Microsoft Print to PDF", "which accepted it silently"; setup now filters out virtual printers [30].
+The first printing path was QZ Tray, a per-user Java install that turned HTML into ZPL through headless Chrome [8]. On 18 February I replaced it with a Go binary that dials out to the server over a WebSocket and sends raw ZPL to the Zebra printer [26]. The commit pitched "a single binary per warehouse"; in practice it became one per pack-station PC, 11 agents by May [26][27]. The server never talked to a printer: if an agent was offline, its jobs waited in `print_queue` [28]. From 25 February the agent updated itself, verifying a SHA-256 checksum before swapping the binary [29]. The same day I found ZPL going to "Microsoft Print to PDF", "which accepted it silently"; from then setup filtered out virtual printers [30].
 
 ### Printer ownership is a table
 
-On 22 June, 3 of ~1,200 jobs printed at the wrong station, across 2 operators. The server had matched a job's printer name against every connected agent's self-reported printer list and round-robined between them, so a PC that briefly saw a neighbour's network printer could win [31]. I routed each job only to the printer's owner of record, and the next day made ownership its own table, `printer_bindings` [31][32]. A stray print then traced to a cold cache ~7 minutes after a deploy. Now a cold cache fails closed, because "a DB that can't serve bindings can't serve label content either, so there's nothing to misprint, only to defer" [33]. From 1 July the server compared the agent that acknowledged each print with the owner it had routed to, and alarmed on a mismatch [34].
+On 22 June, 3 of ~1,200 jobs printed at the wrong station, across 2 operators. The server had matched a job's printer name against every connected agent's self-reported printer list and round-robined between them, so a PC that briefly saw a neighbour's network printer could win [31]. I routed each job only to the printer's owner of record, and the next day made ownership its own table, `printer_bindings` [31][32]. A stray print then traced to a cold cache ~7 minutes after a deploy. From then a cold cache failed closed, because "a DB that can't serve bindings can't serve label content either, so there's nothing to misprint, only to defer" [33]. From 1 July the server compared the agent that acknowledged each print with the owner it had routed to, and alarmed on a mismatch [34].
 
 ### PDF from the carrier, ZPL to the printer
 
-The label format flipped three times: the default went from ZPL to PDF on 27 February, the pack station went back to ZPL on 10 March, and the default went to PDF for good on 14 April, when I found that "When requesting ZPL, ShipStation only generates a tracking strip" [35][36][37]. That stub, ~300-800 bytes with no address block, had printed blank [38]. The server asks the carrier for a PDF and rasterises it into ZPL for the Zebra. The same converter crops the USPS SCAN form onto a thermal label, so the day's forms print at a station's Zebra [39][22].
+The label format flipped three times: the default went from ZPL to PDF on 27 February, the pack station went back to ZPL on 10 March, and the default went to PDF for good on 14 April, when I found that "When requesting ZPL, ShipStation only generates a tracking strip" [35][36][37]. That stub, ~300-800 bytes with no address block, had printed blank [38]. From then the server asked the carrier for a PDF and rasterised it into ZPL for the Zebra. The same converter cropped the USPS SCAN form onto a thermal label, so the day's forms printed at a station's Zebra [39][22].
 
 ### Tomorrow's labels wait for tomorrow
 
-A single close was only safe with next-day stamping. Once the day's first close has run, a label bought afterwards carries the next business day's ship date and cannot join today's forms [24][22]. In August, 48,242 of 48,314 USPS labels rode a real SCAN form, against 48,278 of 60,576 in July [40]. The plan projected ~4–7 forms a day [22]; from the cutover to the last form on 14 September the close filed 388 forms over 37 days, 10.5 a day [41].
+A single close was only safe with next-day stamping. Once the day's first close had run, a label bought afterwards carried the next business day's ship date and could not join that day's forms [24][22]. In August, 48,242 of 48,314 USPS labels rode a real SCAN form, against 48,278 of 60,576 in July [40]. The plan projected ~4–7 forms a day [22]; from the cutover to the last form on 14 September the close filed 388 forms over 37 days, 10.5 a day [41].
 
 ## What broke
 
 ### An update that never came back
 
-Version 1.8.0 of the agent updated itself and stopped. "ApplyUpdate called os.Exit(0) which Windows SCM treats as clean stop", so Windows never restarted the service, and "agents that auto-updated never came back online" [42]. On 16 April, version 1.8.1 exited with os.Exit(1) so Windows restarts it, sets restart-on-failure at install, and repairs that setting on every start. Stations already dark got a manual PowerShell upgrade script [42].
+Version 1.8.0 of the agent updated itself and stopped. "ApplyUpdate called os.Exit(0) which Windows SCM treats as clean stop", so Windows never restarted the service, and "agents that auto-updated never came back online" [42]. On 16 April, version 1.8.1 exited with os.Exit(1) so Windows restarted it, set restart-on-failure at install, and repaired that setting on every start. Stations already dark got a manual PowerShell upgrade script [42].
 
-The updater had a quieter failure too. On 4 August I found that "v1.9.0 and v1.10.0 were published and never reached a single agent" [43]. The installer job ran on Linux and had failed on every tag since at least v1.10.0, so tagging a release published nothing; v1.7.0 to v1.10.0 had been uploaded by hand [44]. No server screen showed a station's version; agents now report it when they connect [43].
+The updater had a quieter failure too. On 4 August I found that "v1.9.0 and v1.10.0 were published and never reached a single agent" [43]. The installer job ran on Linux and had failed on every tag since at least v1.10.0, so tagging a release published nothing; v1.7.0 to v1.10.0 had been uploaded by hand [44]. No server screen showed a station's version; from then agents reported it when they connected [43].
 
 ### The printer loop that blinded Sentry
 
-On 12 August a station was deleted and re-enrolled under a new name. Its printer binding went with it, but four users' default printer still carried the old name. One job inherited it on 19 August, and the 5s retry sweep "logged an error plus a Sentry event ~17k times a day" [45]. On 20 August I typed the case as unroutable, so the job fails where an operator can see it [45]. By then the quota was gone: "6,213 identical events in a day", and "Sentry has been dark since 2026-08-20T02:10Z" [46]. The 1 September audit found 6,213 of 6,220 events in 14 days came from that one loop [47]. Capture is now throttled to once an hour per printer [46].
+On 12 August a station was deleted and re-enrolled under a new name. Its printer binding went with it, but four users' default printer still carried the old name. One job inherited it on 19 August, and the 5s retry sweep "logged an error plus a Sentry event ~17k times a day" [45]. On 20 August I typed the case as unroutable, so the job failed where an operator could see it [45]. By then the quota was gone: "6,213 identical events in a day", and "Sentry has been dark since 2026-08-20T02:10Z" [46]. The 1 September audit found 6,213 of 6,220 events in 14 days came from that one loop [47]. On 1 September I throttled the capture to once an hour per printer [46].
 
 ## What it measured
 
@@ -85,8 +85,10 @@ On 12 August a station was deleted and re-enrolled under a new name. Its printer
 ## What I'd change
 
 - **Make the fleet visible on day one.** The agent updated itself from February, but the server could not see a station's version until August [29][43].
-- **Sign the binary and roll back a bad start.** The agent checks a checksum the server sends, and restores the old binary only if the new one cannot be moved into place [29][48]. A version that installs and then crashes stays installed.
-- **Record failed reprints.** A reprint goes straight to the agent and writes no `print_queue` row, so one that reaches no printer leaves no trace. I named the fix on 3 September and left it as an open decision [49].
+- **Sign the binary and roll back a bad start.** The agent checked a checksum the server sent, and restored the old binary only if the new one could not be moved into place [29][48]. A version that installed and then crashed stayed installed.
+- **Record failed reprints.** A reprint went straight to the agent and wrote no `print_queue` row, so one that reached no printer left no trace. I named the fix on 3 September and left it as an open decision [49].
+
+What a label cost depended on the box it was bought for, which is [chapter 4](../packaging-and-the-fit-engine/).
 
 ## Sources
 

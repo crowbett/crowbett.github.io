@@ -1,11 +1,11 @@
 ---
 title: Picking and packing
-summary: The floor picked in waves by QR scan, oldest order first; from 10 June the label was bought on the packer's Enter, and serial packing ran 40.0 s order to order.
+summary: The floor picked in waves by QR scan, oldest order first, and serial packing ran 40.0 s order to order.
 figure: Every label AnchorFlow bought, by weekday and hour in Chicago time; the dense block is the floor's working week.
 ---
-Every morning the floor pulled the night's orders off the shelves, packed them and labelled them. On ShippingEasy the label came first, before anyone knew whether the items were on a shelf. In AnchorFlow the floor picked in waves. A picker scanned QR codes on a phone or an iPad and walked a cart of totes through the bins, oldest order first, and a packer at a PC bought the label only once the order reached the pack station [1][2]. From 10 June, in Serial Pack Mode, the label did not exist until the packer pressed Enter with the order in hand [3].
+Every morning the floor pulled the night's orders off the shelves, packed them and labelled them. In AnchorFlow the floor picked in waves. A picker scanned QR codes on a phone or an iPad and walked a cart of totes through the bins, oldest order first. A packer at a PC bought the label only once the order reached the pack station [1][2]. From 10 June, in Serial Pack Mode, the label did not exist until the packer pressed Enter with the order in hand [3].
 
-The result I care about most is that both halves became the floor's routine. 2,417 of the 2,432 pick sessions over the system's life were waves [4], and on 21 August serial packing ran a median of 40.0 seconds order to order over 1,249 orders [5].
+Both halves became the floor's routine. 2,417 of the 2,432 pick sessions over the system's life were waves [4], and on 21 August serial packing ran a median of 40.0 seconds order to order over 1,249 orders [5].
 
 ::figure
 
@@ -15,7 +15,7 @@ The figure is the floor's working clock: 319,584 labels, and the busiest cell, T
 
 By my account, when I started, the floor on ShippingEasy wasn't organised at all. I worked out how to assign batches by hand and put bin locations on the packing slips "so we kind of had a chance". Labels and slips printed together, up front, and the system couldn't say who had picked or packed what [1].
 
-The project notes I wrote on 13 March say the same: the "old workflow printed labels with packing slips upfront, causing missing labels and overflow when items weren't ready", because apparel was made in-house and orders "frequently arrive before items are ready" [7]. Their answer was an "inventory-aware picking system" that only surfaced orders the shelf could fill [7].
+The project notes I wrote on 13 March blamed the labels printed up front, as [chapter 3](../labels-printers-and-the-end-of-the-day/) tells. Their answer was an "inventory-aware picking system" that only surfaced orders the shelf could fill [7].
 
 ## The wave: carts, totes and a phone
 
@@ -39,7 +39,7 @@ The first print on production took 6.5 seconds from Enter to paper. I cut a batc
 The situation on 3 March: "Workers use phones as primary scanners. Phone cameras are unreliable with 1D barcodes" [20]. The design doc recorded an overlay migration: QR alongside the old barcodes, legacy strings still parsed until a final cutover phase. Every code carried its type, `cart:`, `tote:`, `bin:` or `station:`, so a scan in the wrong place was refused by name ("Expected bin QR code, got tote"), and a phone paired with a pack station's screen by scanning it [20]. Products were not scanned individually by design: "Bin location scanning identifies what's being picked" [20].
 
 ### Oldest order first, not the shortest walk
-On 7 April I shipped a "smart wave": a greedy optimizer that chose up to 25 orders to minimise unique bin visits [21]. Within two weeks it was leaving old orders behind: "Bin optimization was skipping old orders in favor of bin locality, leaving stale orders behind", and a cluster-first re-sort meant the oldest single orders "never appeared in the first wave" [22]. I replaced it with strict date order, "Oldest ships first, no exceptions" [22]. The optimizer's file opens with the rule: "Oldest-order-wins is a hard rule" [23]. Walk order inside a wave stayed, as a separate concern: one comparator sorts stops by bin, puts unbinned stops last, and orders the packing-slip lines the same way [24]. When serial packing grew a same-product-runs option, it met the same rule, and I turned it off by default [25].
+On 7 April I shipped a "smart wave": a greedy optimiser that chose up to 25 orders to minimise unique bin visits [21]. Within two weeks it was leaving old orders behind: "Bin optimization was skipping old orders in favor of bin locality, leaving stale orders behind", and a cluster-first re-sort meant the oldest single orders "never appeared in the first wave" [22]. I replaced it with strict date order, "Oldest ships first, no exceptions" [22]. The optimiser's file opens with the rule: "Oldest-order-wins is a hard rule" [23]. Walk order inside a wave stayed, as a separate concern: one comparator sorts stops by bin, puts unbinned stops last, and orders the packing-slip lines the same way [24]. When serial packing grew a same-product-runs option, it met the same rule, and I turned it off by default [25].
 
 ### QC as a ledger, not a gate
 On 13 July I added a QC lane: scan a cart, tap through each tote against its order, and log wrong, missing or extra items. It was "logging-only by design". Each problem went to a warehouse error ledger, attributed to whoever picked or packed the order, and nothing was stopped [26]. Within a day I dropped the per-item verify mode, and the next morning cut four reasons to "exactly the floor vocabulary — wrong_item, missing_item, extra_item" and removed the scan gate [26]. Over its life the lane ran 839 checks covering 21,023 totes and 57,811 items; 126 checks failed, and the ledger holds 88 wrong items, 85 missing, 33 extra and 40 packing errors [27]. The ledger is trusted only from 14 July, so any error rate before then is zero only because nothing was logged [28].
@@ -50,7 +50,7 @@ By August the codebase had grown three picking engines [1]; the floor's wave ran
 
 It was not inert. It had an alert check for stuck waves and its own permission keys, the pack station carried four branches guarded on it, and on 22 July I was still fixing its stop order alongside the live engine's [30][24]. On 13 August I measured it on production. Every pick had gone through the session path; the waves engine held "0 waves, 0 wave_orders, ever", and 0 of 14 carts referenced a wave [30]. Shortly after noon, Quick Pick's routes went out among 36 that nothing called [31]. That afternoon I removed the waves engine end to end, and migration 374 dropped its four tables; the commit deleted 11,180 lines across 46 files [30].
 
-The deletion nearly broke something live. Serial pack's eligibility fence still held a subquery against the active-waves table, always empty but still there. The integration suite, run against a real Postgres, caught it failing on the dropped table. CI never ran that suite [30]. After the deletion there was one engine, and "wave" meant what the floor meant by it.
+The deletion nearly broke something live. Serial pack's eligibility fence still held a subquery against the active-waves table, always empty but still there. The testcontainer integration suite caught it, failing on the dropped table [30]. After the deletion there was one engine, and "wave" meant what the floor meant by it.
 
 ## What it measured
 
@@ -67,8 +67,9 @@ The deletion nearly broke something live. Serial pack's eligibility fence still 
 ## What I'd change
 
 - Delete a replaced engine the week it is replaced. The waves engine outlived the 16 March rebuild by five months and still took fixes in July [24].
-- Run the integration suite in CI. It caught the fence on the dropped table; CI would not have [30].
 - Time every pack path. On 21 August, 352 of 2,238 packed orders carried no timing source, so the medians cover timed orders only [5].
+
+Where the label was bought, and how it reached paper, is [chapter 3](../labels-printers-and-the-end-of-the-day/).
 
 ## Sources
 
@@ -101,7 +102,7 @@ The deletion nearly broke something live. Serial pack's eligibility fence still 
 27. `anchorflow` final production database, aggregate query — 839 QC checks covering 21,023 totes and 57,811 items, 126 failed; ledger: 88 wrong_item, 85 missing_item, 33 extra_item, 40 packing, 2026-07-13 to 2026-09-14, measured 2026-12-02
 28. `anchorflow` internal/coverage/registry.go:192 @4460c5f9e — "Pick/pack mistakes are recorded only since 2026-07-14"
 29. `anchorflow` 196d415a0 — Quick Pick screen and the legacy wave page removed, 2026-04-20
-30. `anchorflow` b720c5d4c — waves engine removed, measured on production: 0 waves, 0 wave_orders, 0 of 14 carts; 12 routes, WaveService 1,476 lines, WaveRepo 753, a stuck-wave alert check, four wave-guarded pack-station branches; migration 374 drops four tables; caught by the integration suite "CI never runs"; 46 files, 11,180 lines deleted by `git show --stat`, 2026-08-13
+30. `anchorflow` b720c5d4c — waves engine removed, measured on production: 0 waves, 0 wave_orders, 0 of 14 carts; 12 routes, WaveService 1,476 lines, WaveRepo 753, a stuck-wave alert check, four wave-guarded pack-station branches; migration 374 drops four tables; the dropped table caught by the testcontainer integration suite; 46 files, 11,180 lines deleted by `git show --stat`, 2026-08-13
 31. `anchorflow` 9ee528ed1 — 36 caller-less routes removed, including Quick Pick ("whole feature coded, zero UI"), 2026-08-13
 
 Source is private; available on request.

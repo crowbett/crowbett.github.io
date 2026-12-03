@@ -3,13 +3,13 @@ title: From a dashboard to a system
 summary: Seven weeks from first commit to go-live on 18 March 2026, run beside ShippingEasy store by store, until May left 55 orders labelled anywhere else.
 figure: Orders labelled in AnchorFlow and elsewhere each month: ShippingEasy still carried most of March and part of April, then almost nothing.
 ---
-The company shipped for 12 online stores out of one warehouse, and every label came out of ShippingEasy [10]. I co-managed fulfillment. By my account it was slow, its reports took around 30 minutes or failed, it could not say who had done what, and labels were printed before anyone knew whether the items were on the shelf [1]. This chapter is how a small app on ShippingEasy's API turned into the system the company ran on, and how it went live without stopping the floor.
-
 I made the first commit of AnchorFlow on 27 January 2026, and the warehouse went live on it on 18 March, seven weeks later [10][19]. It ran beside ShippingEasy while the stores came over one at a time. In April, 16,660 shipped orders were still labelled elsewhere; in May, 55 were [22].
+
+Until then the company shipped for 12 online stores out of one warehouse, and every label came out of ShippingEasy [10]. I co-managed fulfilment. By my account it was slow, its reports took around 30 minutes or failed, it could not say who had done what, and labels were printed before anyone knew whether the items were on the shelf [1]. This chapter is how a small app on ShippingEasy's API turned into the system the company ran on, and how it went live without stopping the floor.
 
 ## Before: an app on someone else's API
 
-In December 2025 I plugged ShippingEasy's API key into a Python app on Railway. Its first commit is dated 11 December [2], and on 23 December I reset its pick and pack stats "for launch" on the floor [3]. Packers scanned the label ShippingEasy had already printed, and the app recorded who picked and packed what. ShippingEasy's API identified no person, so every per-worker number was the app's own [40]. By my account it was not perfect, but it was "more than we ever thought we had" [1].
+In December 2025 I plugged ShippingEasy's API key into a Python app on Railway. Its first commit is dated 11 December [2], and on 23 December I reset its pick and pack stats "for launch" on the floor [3]. Packers scanned the label ShippingEasy had already printed, and the app recorded who picked and packed what. ShippingEasy's API identified no person, so every per-worker number was the app's own [29]. By my account it was not perfect, but it was "more than we ever thought we had" [1].
 
 The API set the ceiling. It allowed 120 requests a minute, and the 12 stores had to be synced separately [10]. It silently ignored sort parameters, so the alpha had been "relying on non-existent sorting". Orders printed while a sync ran were missed too; the fix started each window at the previous sync's start minus two minutes, because "Missing orders is NOT acceptable" [6]. Status filters it did not recognise were ignored, and different filters all returned the same 16,907 orders [7].
 
@@ -19,7 +19,7 @@ The key was not purely read-only. In January the alpha pushed customer service's
 
 By my account, a developer friend told me Python wasn't ideal for this backend and to use Go, and I soon found out why [1]. The Python app's last weeks raised the Gunicorn timeout to 300 seconds and fell back to polling because "Railway doesn't support WebSocket upgrade" [4]. On 5 January I began the Go rewrite against the same database; its first commit claims 104 API routes ported [5], and by my account it took about two days [1]. Its README, doc-claimed, put one kiosk endpoint at about 4 ms against 45 ms in Python, and memory at about 30 MB against 200 MB [5].
 
-By my account the priority wall is what convinced management: priority had been someone's full-time job and became a five-minute task. That, and how quickly the app had come together, led the company to negotiate an API-only ShipStation plan at about $9k a year, and around 1 February to ask whether I could build the real system. I said yes [1].
+By my account the priority wall is what convinced management: priority had been someone's full-time job and became a five-minute task. That, and how quickly the app had come together, led the company to negotiate an API-only ShipStation/ShipEngine plan at about $9k a year, and around 1 February to ask whether I could build the real system. I said yes [1].
 
 I had already started. AnchorFlow's first commit restates the alpha's bugs as requirements: "Sync lag (labels print before orders appear in system)", "Ghost orders stuck in 'ready' status", "Labels must print BEFORE picking (causes verification issues)" [10]. By my account the plan was mine alone, and it was not a migration: the Go alpha "was left in the dust", and for weeks I mapped the new backend by myself against the ShipStation API's specs [1]. The alpha kept running beside it. Its last commit, a kiosk fix, is dated 25 March, the 831st since the rewrite began [9].
 
@@ -37,13 +37,13 @@ The first plan ran five phases over ten weeks, ending with "Parallel run with Sh
 
 In March, 2,293 orders were labelled in AnchorFlow and 7,029 elsewhere. In April it was 54,933 against 16,660. From May to August the monthly count labelled elsewhere was 55, 49, 87 and 12, against 68,981, 60,364, 61,364 and 48,786 in AnchorFlow [22].
 
-By my account the start was rough: I was building in production with constant pushes while people worked, and it settled once I learned to roll changes out mid-shift [1]. Even before go-live, changes went out fast: at 08:18 on 17 March, the day before go-live, I pushed one commit of 33 audit fixes across 75 files, reverted it at 08:32 and reapplied it at 08:40 [18].
+Changes went out fast even then: on 17 March, the day before go-live, one commit of 33 audit fixes went out at 08:18 and was reverted at 08:32 [18], a story [chapter 16](../how-i-built-it/) tells in full.
 
 ## The data model
 
 The final database held 149 logical tables: 145 plain tables and 4 partitioned parents, whose 69 monthly partitions make 218 [23]. They carried 21,202,667 rows and 1,447 indexes in 12,298,016,447 bytes [23]. The schema lived in numbered migrations: 467 files, with production at version 478 at handoff [26]. All SQL was hand-written through pgx, with no ORM [13]. Rows were scoped by store, with `store_id → org_id` as the join [27].
 
-A week before go-live I partitioned `orders` by month on `created_at`, then `order_items`, `audit_log` and `stock_movements` [24]. The migration wrote down its two costs: the Shopify-order unique index lost its uniqueness, because a partitioned table's unique index must include the partition key, and foreign keys into `orders` were "intentionally NOT re-added" [25]. The first cost came due. On 9 June I added a small unpartitioned claims table to restore database-enforced dedup, after production had collected 16 duplicate orders [28]. Empty partitions cost planning time as well: on 11 May, dropping 16 empty future partitions, with fresh planner statistics, took one analytics query from 2,079 ms to 1,189 ms [29].
+A week before go-live I partitioned `orders` by month on `created_at`, then `order_items`, `audit_log` and `stock_movements` [24]. The migration wrote down its two costs: the Shopify-order unique index lost its uniqueness, because a partitioned table's unique index must include the partition key, and foreign keys into `orders` were "intentionally NOT re-added" [25]. The first cost came due in June, when a claims table had to restore database-enforced dedup [28]; [chapter 8](../twelve-stores/) tells that story.
 
 ## Decisions
 
@@ -83,12 +83,13 @@ The live cutover took a write freeze of about 33 minutes [37]. Two settings had 
 ## What I'd change
 
 - Record each store's go-live when its shadow flag flips. I didn't, and the dates in this chapter were reconstructed from the final database [20].
-- Keep database-enforced dedup through the partitioning. App-level checks alone let 16 duplicate orders in [28].
 - Test a platform feature on the real account before writing a plan around it, as the Postgres 18 notes ended up saying [33].
+
+The floor's first work on the new system was picking and packing, which [chapter 2](../picking-and-packing/) covers.
 
 ## Sources
 
-1. My own account, recorded 2026-12-02 — not a measurement. ShippingEasy's report times and failings, the friend's advice, the two-day rewrite, the manual-order demo, the priority wall's effect, the ~$9k/year API plan, being asked around 1 February, the plan being mine, and building in production.
+1. My own account, recorded 2026-12-02 — not a measurement. ShippingEasy's report times and failings, the friend's advice, the two-day rewrite, the manual-order demo, the priority wall's effect, the ~$9k/year API plan, being asked around 1 February, and the plan being mine.
 2. `worker-dashboard` (the Python alpha) history — first commit 2025-12-11, measured 2026-12-02 by `git log`
 3. `worker-dashboard` 08fac2e, 9e7c954 — pick and pack stats reset "for launch" on the floor, 2025-12-23
 4. `worker-dashboard` b18b111, 998ffc8, 72185b9 — Gunicorn timeout raised to 300 s; "Switch to polling-only Socket.IO (Railway doesn't support WebSocket upgrade)", 2025-12 to 2026-01-03
@@ -116,7 +117,7 @@ The live cutover took a write freeze of about 33 minutes [37]. Two settings had 
 26. `anchorflow` docs/HANDOFF.md:71 @4460c5f9e — 467 migration files, prod at version 478
 27. `anchorflow` PRODUCT.md:31 @4460c5f9e — the stores "consolidated into a single warehouse pipeline", with `store_id → org_id` as the scoping join
 28. `anchorflow` 31b4626ef, internal/database/migrations/256_order_external_claims.up.sql:3-10 — unique index lost at partitioning; prod "carries 16 duplicate orders"; claim table restores database-enforced dedup, 2026-06-09
-29. `anchorflow` 5e4799321 — 16 empty future partitions dropped and ANALYZE refreshed; 2079ms to 1189ms (2,079 ms to 1,189 ms), 2026-05-11
+29. `worker-dashboard` d481388 — per-worker picks, packs and units from the app's own activity log; workers scanned the tracking number on the label ShippingEasy had printed, and ShippingEasy's API identified no person, 2025-12-15 (repo not on hand; checked against the precursor-alpha dossier)
 30. `anchorflow` 9889ef9f8 .planning/REQUIREMENTS.md:49 — "CUT-01: Shadow/observer mode per org", 2026-03-13
 31. `anchorflow` cf1a8d4d1, d510da11a — roadmap of 10 phases, 2026-03-13; deleted 2026-04-10, "Roadmap was created 2026-03-14 but never executed"
 32. `anchorflow` f433540b1 — CI bumped to Postgres 17 "to match prod", 2026-05-11
@@ -127,6 +128,5 @@ The live cutover took a write freeze of about 33 minutes [37]. Two settings had 
 37. `anchorflow` docs/stack-roadmap-2026-08-28.md:66-67 @4460c5f9e — dump/restore into the new service, 18.6, "~33 min write freeze", 2026-08-31
 38. `anchorflow` 6c950884d — two settings dropped in transcription, applied to the live 18 cluster that night, 2026-08-31
 39. `anchorflow` 4ac6e554f — PG18's min_dynamic_shared_memory retires the /dev/shm constraint that pinned parallel workers to 0; measured on prod 18.6: GetTopProducts 2,803ms serial vs 886ms with 2 workers (2,803 ms to 886 ms), 2026-08-31
-40. `worker-dashboard` d481388 — per-worker picks, packs and units from the app's own activity log; workers scanned the tracking number on the label ShippingEasy had printed, and ShippingEasy's API identified no person, 2025-12-15 (repo not on hand; checked against the precursor-alpha dossier)
 
 Source is private; available on request.

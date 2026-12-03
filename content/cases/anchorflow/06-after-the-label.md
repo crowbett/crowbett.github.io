@@ -5,11 +5,11 @@ figure: Carrier scans per day on AnchorFlow's parcels, by the day each scan happ
 ---
 A label is where an order leaves the floor and customer service's work starts: where is it, send another, take it back. By my account about 10 people in customer service used AnchorFlow for exactly that: investigating orders, creating manual orders and reading tracking data [1].
 
-The hard part was knowing where a parcel was without spending the carrier API budget the floor needed to buy labels. I replaced a polling loop with an engine that asks the carrier only when something has changed and sends every write through one judgment function. The design doc projected the change at ~144k carrier calls a day down to ~2–3k [2]. That is a projection, checked against production on the day I built it, not a measured result. What is measured: by 1 September the table of carrier scans held 5.19M rows, 2.5 GB, and grew by about 45k rows a day [3].
+The hard part was knowing where a parcel was without spending the carrier API budget the floor needed to buy labels. I replaced a polling loop with an engine that asked the carrier only when something had changed and sent every write through one judgment function. The design doc projected that the change would cut carrier calls from ~144k a day to ~2–3k [2]. That is a projection, checked against production on the day I built it, not a measured result. What is measured: by 1 September the table of carrier scans held 5.19M rows, 2.5 GB, and grew by about 45k rows a day [3].
 
 ## Before: a printed label and a status code
 
-On ShippingEasy, customer service created manual orders, and when the CS manager printed one of those labels, that unit became a priority for production. In my words, it was "absolutely horrible" [1].
+On ShippingEasy, customer service created manual orders, and when the CS manager printed one of those labels, that unit became a priority for production. I called it "absolutely horrible" [1].
 
 AnchorFlow's own first tracking was thin. Until 12 July each order kept only its latest two-character carrier code, and every scan behind it "has always flowed through the system and been discarded" [4]. That code was written by the carrier's webhook alone, so a dropped webhook froze an order mid-route for good: on 10 June ~31k orders shipped more than 30 days earlier still sat in non-terminal states [5]. The design doc puts the webhook's completion rate at ~25–40% of orders (doc-claimed) and counts 48k orders gone stale in 5 weeks [2].
 
@@ -19,13 +19,13 @@ Returns ran through ReturnGO, a Shopify app with its own customer portal [1][6].
 
 The first fix, on 10 June, was a reconciler that re-polled the 500 oldest stale orders every five minutes, in dry run by default [5][2]. Its first production dry run got the code "DE" back from all 500 polls and refused every one as unmapped, because the carrier API's spec documented the wrong alphabet for that field: zero bad writes [7]. The real problem was rate. The loop averaged ~100 calls a minute, 20% of the account's 500-a-minute budget, but it fired its calls back to back at ~300–400 a minute while it ran, and starved the floor's interactive calls on the shared limiter. I turned it off on 11 June [2].
 
-The engine that replaced it the same day has three layers, cheapest first [8]:
+The engine that replaced it the same day had three layers, cheapest first [8]:
 
 - **The webhook**: free, pushed by the carrier.
-- **An hourly sweep** of the label list, sorted by last-modified time. Tracking events bump that time, so everything that changed sits at the top, and the sweep stops after two pages with nothing new: ~3–6 calls a pass. A nightly full sweep of ~214 calls is the exact backstop [2]. I did not want to sweep 106,928 labels every time, and said so [8].
-- **One detail check per order**, only when the sweep flags it or it falls due: first at the ship date plus the carrier's promised days (default 5; the measured median from ship to delivery was ~5.6 days), then backing off 1, 2 and 4 days. A parcel with no scan after 3 checks is parked as never scanned [2].
+- **An hourly sweep** of the label list, sorted by last-modified time. Tracking events bumped that time, so everything that changed sat at the top, and the sweep stopped after two pages with nothing new: ~3–6 calls a pass. A nightly full sweep of ~214 calls was the exact backstop [2]. I did not want to sweep 106,928 labels every time, and said so [8].
+- **One detail check per order**, only when the sweep flagged it or it fell due: first at the ship date plus the carrier's promised days (default 5; the measured median from ship to delivery was ~5.6 days), then backing off 1, 2 and 4 days. A parcel with no scan after 3 checks was parked as never scanned [2].
 
-Every write, from the webhook, the engine or a backfill, goes through one judgment layer and one writer: `ReconcileDecision`, `NormalizeToStatusCode` and `OrderRepo.Update` [2]. The doc's call math is headed "validated against prod 2026-06-11", and it is still a projection: ~144k calls a day for the old loop, ~2–3k for the engine [2]. Even the projection moved within the same change; its first version said ~3–4k a day [8].
+Every write, from the webhook, the engine or a backfill, went through one judgment layer and one writer: `ReconcileDecision`, `NormalizeToStatusCode` and `OrderRepo.Update` [2]. The doc's call math is headed "validated against prod 2026-06-11", and it is still a projection: ~144k calls a day for the old loop, ~2–3k for the engine [2]. Even the projection moved within the same change; its first version said ~3–4k a day [8].
 
 On 12 July I started keeping every scan, not just the latest code. The carrier still served full histories back to the first label on 18 March, so the capture reached back over the whole label era [4][9].
 
@@ -43,9 +43,9 @@ The chart counts scans by when they happened, not when they were stored: 5,472,7
 
 ### Manual orders: priority by rule, not by printer
 
-Manual order creation came first, on 26 February: store, customer, address, lines and an optional push to Shopify [13]. On 28 April I made the old habit explicit. Orders numbered `MAN` sort first in every picker, packer and printer queue, while analytics, history and audit queries stay untouched; 49 of them were active that day [14]. The rule had a cost, measured three weeks later: the print-queue query had become the #3 slowest in the database, at a 282ms mean, because it sorted on a pattern match over a joined table. I split it into a manual half and a first-in, first-out half [15].
+Manual order creation came first, on 26 February: store, customer, address, lines and an optional push to Shopify [13]. On 28 April I made the old habit explicit. Orders numbered `MAN` sorted first in every picker, packer and printer queue, while analytics, history and audit queries stayed untouched; 49 of them were active that day [14]. The rule had a cost, measured three weeks later: the print-queue query had become the #3 slowest in the database, at a 282ms mean, because it sorted on a pattern match over a joined table. I split it into a manual half and a first-in, first-out half [15].
 
-Then the opposite guard: a CS order should not become production demand by accident. From 30 June, CS Hold blocks pick, pack and print and is left out of production demand, "so a held order is never auto-pushed to production" [16]. From 16 July a free replacement is created in CS Hold by default; before, it entered the queue as ready and "could ship before the rep finished editing it" [17]. A size, SKU or quantity edit to an order already on an earlier night's production roster waits for an admin's approval instead of pushing silently [18]. On ShippingEasy a unit became a priority because a label was printed. Each of these rules makes a person decide.
+Then the opposite guard: a CS order should not become production demand by accident. From 30 June, CS Hold blocked pick, pack and print and was left out of production demand, "so a held order is never auto-pushed to production" [16]. From 16 July a free replacement was created in CS Hold by default; before, it entered the queue as ready and "could ship before the rep finished editing it" [17]. A size, SKU or quantity edit to an order already on an earlier night's production roster waited for an admin's approval instead of pushing silently [18]. On ShippingEasy a unit became a priority because a label was printed. Each of these rules made a person decide.
 
 ### Wrap ReturnGO instead of replacing it
 
@@ -55,13 +55,13 @@ I only mirrored ReturnGO's data and never used AnchorFlow's own returns path; pe
 
 ### Refuse a delivery claim rather than trust it
 
-Consolidated international mail is handed from USPS to a US hub, where the USPS leg scans "Delivered". Delivered is terminal, so the order left polling and every queue; on 15 July, 214 live orders claimed delivery on a US-hub scan alone. Postal code was rejected as the test, because "Sweden, Germany and France also use 5 digits". The carrier fills the state field only for US addresses, so an international delivery backed only by a US scan now resolves to in transit until the destination post speaks [22].
+Consolidated international mail is handed from USPS to a US hub, where the USPS leg scans "Delivered". Delivered is terminal, so the order left polling and every queue; on 15 July, 214 live orders claimed delivery on a US-hub scan alone. Postal code was rejected as the test, because "Sweden, Germany and France also use 5 digits". The carrier fills the state field only for US addresses, so from then an international delivery backed only by a US scan resolved to in transit until the destination post spoke [22].
 
 ## What broke
 
 **The dry-run fence that orphaned orders.** About 30 minutes after I flipped the engine live on 11 June, the checked-but-not-rescheduled ratio was wrong: 354 checked, 1 backed off, 83 stuck. A fence kept dry run from re-seeding orders it had already verified as delivered, because dry run could not write their status. It ran unconditionally, so after the flip those 83 sat frozen in transit with no next check. The fix made the fence follow the dry-run flag. No data repair was needed: the next seed tick picked up all 83 [23].
 
-**The backfill that skipped the judgment.** On 24 August I found that the tracking backfill passed the carrier's raw status straight to the judgment function, skipping the international check the engine applied at the same point. Its header claimed "Same trap, same guards as the worker"; it had neither. 208 international orders carried exactly that false delivery, $27,090 of product, and the backfill was how more of them would have been made [24]. The repair selected 207 orders in 16 countries, excluding one cancelled order with the same signature, demoted them to in transit and handed them back to the engine [25]. None had shipped since 1 August, so the July guard held. The repair deliberately does not choose the corrected status: "Re-deriving the status here would be a second opinion on the same question, and those drift." [25]
+**The backfill that skipped the judgment.** On 24 August I found that the tracking backfill passed the carrier's raw status straight to the judgment function, skipping the international check the engine applied at the same point. Its header claimed "Same trap, same guards as the worker"; it had neither. 208 international orders carried exactly that false delivery, $27,090 of product, and the backfill was how more of them would have been made [24]. The repair selected 207 orders in 16 countries, excluding one cancelled order with the same signature, demoted them to in transit and handed them back to the engine [25]. None had shipped since 1 August, so the July guard held. The repair deliberately did not choose the corrected status: "Re-deriving the status here would be a second opinion on the same question, and those drift." [25]
 
 ## What it measured
 
@@ -80,6 +80,8 @@ Consolidated international mail is handed from USPS to a US hub, where the USPS 
 - Count the engine's real calls a day after the flip. The repository keeps the projection, so this chapter's headline number is still one.
 - Put the international check inside the judgment function, so no caller can skip it. The backfill could, and its own header said it couldn't.
 - Bring reusable returns into the system. The hand restock worked, but nothing in the stock ledger marks a unit as a return [21].
+
+CS Hold kept orders out of production demand; production itself is [chapter 7](../production-and-priority/).
 
 ## Sources
 

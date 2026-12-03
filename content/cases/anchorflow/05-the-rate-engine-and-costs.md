@@ -9,7 +9,7 @@ Priority Mail went from 4,927 labels, 9.0% of April's, to 123, 0.2% of July's [1
 
 ## Before: postage nobody could see
 
-By my account, ShippingEasy's reports were poor and CSV-only, and an export longer than about two weeks could take around 30 minutes, so cost questions went to Excel [4]. The repo doesn't record how ShippingEasy chose rates.
+By my account, ShippingEasy's reports were poor and CSV-only, so cost questions went to Excel [4]. The repo doesn't record how ShippingEasy chose rates.
 
 Early on, spend figures came from Stamps.com's reports. On 1 April I excluded the `usps_first_class_mail` service code from rate shopping at 02:02 and reverted it at 02:17, because "Stamps.com reports confirm 85% of spending is Ground Advantage" and ShipEngine sends Ground Advantage under that old code [5]. On 8 April the shipping tab began showing postage against what the customer paid [6].
 
@@ -25,7 +25,7 @@ By the handoff, one pass decided every label [9]:
 4. Apply carrier policy: no media mail; UPS Ground only for a qualifying box and an opted-in packer; next-day air only for paid speed.
 5. Sort on the billed total and recommend the cheapest.
 
-One function, `selectPinnedOrCheapest`, makes the final call for every path that buys a label [9]. On 10 June the engine moved ahead of the packer: a worker shops each order before it is packed and pins the carrier, service and price on it, and I built a path that buys a pinned order with a single `POST /v2/labels` call [10]. Pinning before the pack also made the guessed box matter.
+One function, `selectPinnedOrCheapest`, made the final call for every path that bought a label [9]. On 10 June the engine moved ahead of the packer: a worker shopped each order before it was packed and pinned the carrier, service and price on it, and I built a path that bought a pinned order with a single `POST /v2/labels` call [10]. Because the pin came before packing, it was priced on the guessed box, which is how Priority Mail came back in August.
 
 A page called the rate calculator, a managers' quote tool added on 13 May, was something else; I deleted it on 13 August as an orphan "reachable only by typed URL", 3 commits ever [11].
 
@@ -34,7 +34,7 @@ A page called the rate calculator, a managers' quote tool added on 13 May, was s
 Running the system cost far less than postage.
 
 - **Hosting.** By my account Railway usually ran about $50–70 a month for the whole system [4].
-- **Sign-in.** Clerk handled auth from February [12]. My build plan of 24 August priced it at "Pro $25 + B2B $100 ≈ $125/mo", and the $100 add-on was forced only because all 30 staff sat in one organization and crossed Clerk's 20-member limit [12]. I built first-party auth to the spec and removed Clerk from the backend on 25 August [12]. By my account that saved $100 a month [4].
+- **Sign-in.** Clerk handled sign-in from February until I replaced it in August [12], as [chapter 13](../security-and-permissions/) tells. By my account that saved $100 a month [4].
 - **CI.** The one bill the repo measures: August's 693 pushes to main, each a ~24-job CI run, cost $237 in GitHub Actions minutes [13].
 - **The carrier API.** The largest line was the API-only plan the company negotiated with ShipStation/ShipEngine, about $9k a year by my account [4].
 
@@ -59,7 +59,7 @@ I chose volume over 1,728, each side rounded up as USPS bills it. Below the clif
 
 ### The pilot is a person, and it fails closed
 
-The two candidate stores carried ~97% of qualifying volume, so "opting one in is not a pilot, it is the entire rollout on day one" [16]. I made the switch a per-packer permission instead. A failed lookup reads as not opted in, because "a carrier choice must never be made by a DB timeout", and failing closed prints the USPS label the floor always printed [17]. From 26 August to 2 September, the six packers holding it moved 562 orders a day [18]. The handoff note records stage 1 as shadow-only and stage 2, the first store, as blocked on an account decision [3][19]; the per-packer pilot ran alongside it.
+The two candidate stores carried ~97% of qualifying volume, so "opting one in is not a pilot, it is the entire rollout on day one" [16]. I made the switch a per-packer permission instead. A failed lookup read as not opted in, because "a carrier choice must never be made by a DB timeout", and failing closed printed the USPS label the floor always printed [17]. From 26 August to 2 September, the six packers holding it moved 562 orders a day [18]. The handoff note records stage 1 as shadow-only and stage 2, the first store, as blocked on an account decision [3][19]; the per-packer pilot ran alongside it.
 
 ## What broke
 
@@ -71,7 +71,7 @@ The two candidate stores carried ~97% of qualifying volume, so "opting one in is
 
 **After.** Priority Mail was 1.4% of labels in March and 9.0% in April, then 3.7% in May, 0.6% in June and 0.2% in July, before rising to 0.8% in August [1].
 
-The guess came back twice. From 15 July labels were rated on the box the packer picked [21], but the rate pinned before packing still used the guess. On 19 August I found that 367 of 368 Priority labels in the previous 30 days had been bought on a boxless pin; on 271 orders checked, we paid $29.94 a label while Ground Advantage was quoted at $17.86 on 271 of 271 [22]. The fix: a pin beats a cheaper rate only when the customer named a service level. Five days later came the third leak: ShipEngine returns a carrier's whole packaging menu, so a 14×14×14 came back with a flat-rate envelope at $11.12, was selected against it, and was billed $62.83; 75 of the 79 oversize labels since 20 August had bought Priority this way [23]. I filtered out rates for packaging we don't ship. August's Priority labels averaged $32.72 [1].
+The guess came back twice. From 15 July labels were rated on the box the packer picked [21], but the rate pinned before packing still used the guess. On 19 August I found that 367 of 368 Priority labels in the previous 30 days had been bought on a boxless pin; on 271 orders checked, we paid $29.94 a label while Ground Advantage was quoted at $17.86 on 271 of 271 [22]. The fix: a pin beat a cheaper rate only when the customer named a service level. Five days later came the third leak: ShipEngine returns a carrier's whole packaging menu, so a 14×14×14 came back with a flat-rate envelope at $11.12, was selected against it, and was billed $62.83; 75 of the 79 oversize labels since 20 August had bought Priority this way [23]. I filtered out rates for packaging we don't ship. August's Priority labels averaged $32.72 [1].
 
 **The estimate.** April's Priority labels averaged $18.06 against $7.77 for Ground Advantage [1]. If each label that left Priority between April and July could have gone Ground Advantage, the gap is about $49k a month [2]. It is not a measurement: volume and product mix changed over those months too, and no table recorded what each April parcel would have cost on Ground Advantage.
 
