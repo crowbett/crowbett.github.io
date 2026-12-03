@@ -270,8 +270,8 @@ html:active-view-transition-type(filter)::view-transition-old(root), html:active
 @keyframes it-lead { from { transform: translateX(5vw); } }
 
 /* Code peek: the panel's screen flips over to its first excerpt. */
-.it-peek { padding: var(--sp-2) var(--sp-4); border: 1px solid color-mix(in oklab, var(--band-ink) 45%, transparent); border-radius: 0; background: none; color: var(--band-ink); font: 400 var(--t-small)/1.5 var(--sans); cursor: pointer; }
-.it-peek:hover { background: color-mix(in oklab, var(--band-ink) 8%, transparent); }
+.it-peek { min-height: 42px; padding: 0 var(--sp-4); border: 1px solid color-mix(in oklab, var(--band-ink) 30%, transparent); border-radius: 999px; background: none; color: var(--band-ink); font: 500 var(--t-meta)/1 var(--sans); cursor: pointer; transition: var(--tr), border-color var(--d-fast) var(--ease-in); }
+.it-peek:hover { border-color: var(--band-ink); }
 .it-peek[aria-pressed=true] { border-color: var(--band-signal); background: var(--band-signal); color: var(--band); }
 .it-view { position: relative; perspective: 1800px; }
 .it-face { position: absolute; z-index: 2; inset: 0; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; gap: var(--sp-2); padding: var(--sp-4); border-radius: 12px; background: var(--screen); color: var(--screen-ink); box-shadow: 0 0 0 1px oklch(1 0 0 / 0.14), 0 24px 64px -24px oklch(0 0 0 / 0.8); font: 400 var(--t-label)/1.5 var(--mono); }

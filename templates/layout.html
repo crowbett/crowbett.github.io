@@ -20,8 +20,8 @@
 <meta name="twitter:card" content="summary_large_image">
 {{if eq .Path "/404.html"}}<meta name="robots" content="noindex">
 {{end}}<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f4f3ef" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f0e0c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f4f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0d0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -55,9 +55,15 @@
 {{define "foot"}}
 </main>
 <footer class="foot">
-  <p class="foot-k">Contact</p>
-  <a class="foot-mail" href="mailto:{{.Owner.Email}}">{{.Owner.Email}}</a>
-  <p class="foot-s"><span>No tracking, no cookies.</span> <button class="foot-keys" type="button" data-keys hidden>Keyboard shortcuts</button> <a href="/numbers/">Every number, and where it was measured</a> {{if .Cases}}<a href="/cases/">Case studies</a> {{end}}{{if .LiveCount}}<a href="/live/">Every demo, side by side</a> {{end}}<span>© {{.Year}} {{.Owner.Name}}</span></p>
+  <div class="foot-cta">
+    <p class="foot-k">Get in touch</p>
+    <a class="foot-mail" href="mailto:{{.Owner.Email}}">{{.Owner.Email}}</a>
+  </div>
+  <nav class="foot-cols" aria-label="Footer">
+    <div><p class="foot-h">Site</p><a href="/">Home</a><a href="/#work">Work</a>{{if .Cases}}<a href="/cases/">Case studies</a>{{end}}<a href="/numbers/">Numbers</a></div>
+    <div><p class="foot-h">More</p>{{if .LiveCount}}<a href="/live/">Every demo, side by side</a>{{end}}<button class="foot-keys" type="button" data-keys hidden>Keyboard shortcuts</button></div>
+  </nav>
+  <p class="foot-s"><span><img src="/assets/icon.svg" alt="" width="18" height="18"> © {{.Year}} {{.Owner.Name}}</span><span>No tracking, no cookies.</span></p>
 </footer>
 <script type="module" src="/assets/motion.js"></script>
 <script type="module" src="/assets/feel.js"></script>

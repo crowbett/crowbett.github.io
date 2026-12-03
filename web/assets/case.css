@@ -35,13 +35,20 @@
 .case-sources code { font-size: 0.92em; }
 
 .case-list { display: grid; gap: var(--sp-3); margin: 0; padding: 0; list-style: none; }
-.case-card { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: var(--sp-1) var(--sp-4); padding: var(--sp-4); border-radius: var(--r-2); background: var(--surface); box-shadow: 0 0 0 1px var(--line-strong); color: var(--text); text-decoration: none; transition: var(--tr); }
-.case-card:hover { box-shadow: 0 0 0 1px var(--accent); }
-.case-card > :not(.case-n) { grid-column: 2; }
-.case-n { grid-row: 1 / span 3; font: 400 var(--t-label)/2 var(--mono); color: var(--text-3); }
-.case-t { font: 600 var(--t-lede)/1.2 var(--display); letter-spacing: -0.02em; }
-.case-s { max-width: var(--measure); color: var(--text-2); }
+.case-card { display: grid; gap: var(--sp-6); padding: var(--sp-6); border-radius: 20px; background: var(--surface); box-shadow: 0 0 0 1px var(--line), 0 18px 40px -28px oklch(0.2 0.01 80 / 0.35); color: var(--text); text-decoration: none; transition: box-shadow var(--d-base) var(--ease-in), translate var(--d-spring) var(--spring-soft); }
+.case-card:hover { translate: 0 -2px; box-shadow: 0 0 0 1px var(--line-strong), 0 26px 50px -26px oklch(0.2 0.01 80 / 0.45); }
+@media (min-width: 60rem) { .case-card { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--sp-8); padding: var(--sp-7); } }
+.case-main { display: grid; gap: var(--sp-3); align-content: start; }
+.case-n { font: 500 var(--t-meta)/1.4 var(--sans); color: var(--accent); }
+.case-t { font: 600 clamp(1.75rem, 1.2rem + 2vw, 2.75rem)/1.05 var(--display); letter-spacing: -0.035em; text-wrap: balance; }
+.case-s { max-width: var(--measure); font-size: var(--t-lede); line-height: 1.45; color: var(--text-2); }
 .case-m { font-size: var(--t-small); color: var(--text-3); }
+.case-cta { justify-self: start; margin-top: var(--sp-3); padding: var(--sp-3) var(--sp-5); border-radius: 999px; background: var(--block); color: var(--on-block); font: 500 var(--t-meta)/1 var(--sans); transition: background-color var(--d-fast) var(--ease-in); }
+.case-cta::after { content: "\00a0\2192"; }
+.case-card:hover .case-cta { background: var(--block-hover); }
+.case-ch { display: grid; align-content: start; border-top: 1px solid var(--line); }
+.case-ch > span { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); padding: 7px 0; border-bottom: 1px solid var(--line); font-size: var(--t-small); line-height: 1.35; color: var(--text-2); }
+.case-ch b { font: 400 var(--t-label)/1.9 var(--mono); color: var(--text-3); }
 
 .ch-list { display: grid; gap: var(--sp-2); margin: 0 0 var(--sp-6); padding: 0; list-style: none; counter-reset: none; }
 .case-body .ch-list li { padding: 0; }
@@ -146,8 +153,8 @@
    the hub lists the chapters in its body and each chapter ends with a pager. */
 .case-rail { display: none; }
 @media (min-width: 72rem) {
-  .case .sheet-in { grid-template-columns: minmax(0, var(--measure)) minmax(15rem, 19rem); justify-content: space-between; column-gap: var(--sp-7); align-items: start; }
-  .case .sheet-in > :not(.case-rail) { grid-column: 1; }
+  .case .sheet-in:has(> .case-rail) { grid-template-columns: minmax(0, var(--measure)) minmax(15rem, 19rem); justify-content: space-between; column-gap: var(--sp-7); align-items: start; }
+  .case .sheet-in:has(> .case-rail) > :not(.case-rail) { grid-column: 1; }
   .case-rail { display: grid; gap: var(--sp-2); align-content: start; grid-column: 2; grid-row: 1 / span 3; position: sticky; top: calc(var(--top-h) + var(--sp-5)); max-height: calc(100vh - var(--top-h) - 2 * var(--sp-5)); overflow-y: auto; overscroll-behavior: contain; padding: var(--sp-1) var(--sp-1) var(--sp-4) var(--sp-4); border-left: 1px solid var(--line); scrollbar-width: thin; }
   .case-rail ol { display: grid; gap: 2px; margin: 0 0 var(--sp-4); padding: 0; list-style: none; }
   .rail-k { margin: 0; font: 400 var(--t-label)/1.6 var(--mono); color: var(--text-3); text-transform: uppercase; letter-spacing: 0.06em; }

@@ -39,7 +39,7 @@ const setTheme = (t) => {
   try { follow ? localStorage.removeItem("theme") : localStorage.setItem("theme", t); } catch {}
   if (follow) delete root.dataset.theme;
   else root.dataset.theme = t;
-  for (const [m, c] of metas) m.content = follow ? c : t === "dark" ? "#0a0d13" : "#f2f5f7";
+  for (const [m, c] of metas) m.content = follow ? c : t === "dark" ? "#0e0d0b" : "#f5f4f0";
   syncMode();
   dispatchEvent(new Event("themechange"));
 };

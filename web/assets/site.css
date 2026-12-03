@@ -300,18 +300,9 @@ main:has(> :is(.stage, .project, .nums)) { width: auto; }
 .notfound .lede a { color: var(--band-ink); }
 body:has(.notfound) { display: flex; flex-direction: column; min-height: 100vh; }
 body:has(.notfound) main { flex: 1 0 auto; }
-.foot { display: grid; gap: var(--sp-3); margin-top: var(--section); padding: var(--sp-7) 0 max(var(--sp-6), env(safe-area-inset-bottom)); border-top: 1px solid var(--line-strong); }
-.foot-k, .foot-s { margin: 0; font: 400 var(--t-meta)/1.5 var(--sans); color: var(--text-3); }
-.foot-mail { justify-self: start; font: 600 clamp(1.1rem, 0.2rem + 3.6vw, 3.25rem)/1.05 var(--display); letter-spacing: -0.04em; color: var(--text); text-decoration: none; overflow-wrap: anywhere; }
-.foot-mail:hover { color: var(--accent); }
-.foot-mail { font-kerning: none; }
 .fl { display: inline-block; transition: translate 420ms var(--spring-snappy); }
 .fl:hover { translate: 0 -0.18em; transition-duration: 90ms; }
 .fl:hover + .fl, .fl:has(+ .fl:hover) { translate: 0 -0.09em; transition-duration: 140ms; }
-.foot-keys { padding: 0; border: 0; background: none; color: var(--accent); font: inherit; text-decoration: underline 1px; text-underline-offset: 0.22em; cursor: pointer; }
-.foot-keys:hover { color: var(--accent-hover); text-decoration-thickness: 2px; }
-@media (hover: none) { .foot-keys { display: none; } }
-.foot-s { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-2) var(--sp-4); margin-top: var(--sp-5); }
 
 /* Command palette (palette.js): a modal sheet over the page */
 .pal { width: min(42rem, 100% - 2 * var(--edge)); max-height: min(38rem, 100dvh - 6rem); margin: 10dvh auto auto; padding: 0; border: 1px solid var(--line-strong); background: var(--line-strong); color: var(--text); opacity: 0; translate: 0 -0.5rem; transition: opacity var(--d-base) var(--ease-in), translate var(--d-base) var(--ease-in), display var(--d-base) allow-discrete, overlay var(--d-base) allow-discrete; }
@@ -399,3 +390,20 @@ body:has(.notfound) main { flex: 1 0 auto; }
   @view-transition { navigation: none; }
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
+
+/* Footer: the address as the call to action, then the site in two columns */
+.foot { display: grid; gap: var(--sp-7) var(--sp-8); margin-top: var(--section); padding: var(--sp-8) 0 max(var(--sp-6), env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
+@media (min-width: 56rem) { .foot { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } }
+.foot-cta { display: grid; gap: var(--sp-3); align-content: start; }
+.foot-k, .foot-h { margin: 0; font: 500 var(--t-meta)/1.4 var(--sans); color: var(--text-3); }
+.foot-mail { justify-self: start; font: 600 clamp(1.25rem, 0.6rem + 2.6vw, 2.5rem)/1.1 var(--display); letter-spacing: -0.035em; color: var(--text); text-decoration: underline 2px color-mix(in oklab, var(--accent) 0%, transparent); text-underline-offset: 0.18em; overflow-wrap: anywhere; font-kerning: none; transition: color var(--d-fast) var(--ease-in), text-decoration-color var(--d-base) var(--ease-in); }
+.foot-mail:hover { color: var(--accent); text-decoration-color: var(--accent); }
+.foot-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5); }
+.foot-cols > div { display: grid; gap: var(--sp-2); align-content: start; justify-items: start; }
+.foot-h { margin-bottom: var(--sp-1); }
+.foot-cols a, .foot-keys { padding: 0; border: 0; background: none; color: var(--text-2); font: 400 var(--t-small)/1.5 var(--sans); text-decoration: none; cursor: pointer; transition: var(--tr); }
+.foot-cols a:hover, .foot-keys:hover { color: var(--text); }
+@media (hover: none) { .foot-keys { display: none; } }
+.foot-s { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-2) var(--sp-4); margin: 0; padding-top: var(--sp-5); border-top: 1px solid var(--line); font: 400 var(--t-meta)/1.5 var(--sans); color: var(--text-3); }
+.foot-s span { display: inline-flex; align-items: center; gap: var(--sp-2); }
+.foot-s img { border-radius: 4px; }
