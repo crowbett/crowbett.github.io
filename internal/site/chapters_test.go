@@ -268,3 +268,15 @@ func TestFurtherFigures(t *testing.T) {
 		t.Errorf("placement: %s", got)
 	}
 }
+
+func TestHighlightCode(t *testing.T) {
+	got := highlightCode("<pre><code class=\"language-go\">\t\tif x {\n\t\t\treturn &quot;a&lt;b&quot; // why\n\t\t}\n</code></pre>")
+	for _, want := range []string{`<pre class="code" tabindex="0" data-lang="go"><code>`, `<span class="tk">if</span> x {` + "\n\t", `<span class="ts">&#34;a&lt;b&#34;</span>`, `<span class="tc">// why</span>`} {
+		if !strings.Contains(got, want) {
+			t.Errorf("missing %q in %s", want, got)
+		}
+	}
+	if plain := highlightCode("<pre><code>a &lt; b\n</code></pre>"); plain != `<pre class="code" tabindex="0"><code>a &lt; b`+"\n"+`</code></pre>` {
+		t.Errorf("plain block: %s", plain)
+	}
+}

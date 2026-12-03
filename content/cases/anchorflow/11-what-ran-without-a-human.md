@@ -23,6 +23,27 @@ By the handoff, `internal/workers` held 44 Go files, a few of them helpers rathe
 
 The lock only worked if every loop asked for it, and every loop carried its own hand-written copy of the same twelve lines: a ticker, a select, the leader check, the call [15]. On 1 September I found that a loop rebuilding a queue cache every 2 minutes, reading all 667,631 order items each pass, had shipped without the check [16]. That night I replaced 23 copies with one `leaderTickLoop` [15], 35 lines long [17], and the codebase came out 261 lines shorter [15]. The same night, panics: a panic in a tick used to end its loop for the life of the process, with the health check still green. I moved the recover inside the tick in 33 loops across 30 files, then in the last two [18]. The alert checker and the carrier funder, which had never been gated, were gated just after midnight; the funder read a balance and then inserted a funding, and 23 funding events had gone through with no duplicate pair yet [8].
 
+By the handoff every timed worker shared this loop: a ticker, the leader check that let only one copy run, and the call [33].
+
+```go
+func leaderTickLoop(ctx context.Context, name string, interval time.Duration, tick func(context.Context)) {
+	t := time.NewTicker(interval)
+	defer t.Stop()
+	for {
+		select {
+		case <-ctx.Done():
+			slog.Info(name + " stopping")
+			return
+		case <-t.C:
+			if !leader.IsLeader() {
+				continue
+			}
+			tick(ctx)
+		}
+	}
+}
+```
+
 ::figure
 
 ## The Daily and the digests
@@ -127,5 +148,6 @@ Keeping that one process deployed, backed up and handed over is [chapter 15](../
 30. `anchorflow` ade7e96e3 — one unbound printer produced 6,213 identical events in a day; capture throttled to once per hour per printer, 2026-09-01
 31. `anchorflow` docs/HANDOFF.md@4460c5f9e, line 46 — no Sentry events since 2026-08-20 02:10 UTC; the org error quota exhausted and not yet reset, measured 2026-09-09
 32. `anchorflow` aadae472d — a 3-minute edge outage produced zero Sentry events and zero alerts; `serving_quiet` measures the largest gap in audit_log over 30 minutes; cannot fire if the process is dead, 2026-09-01
+33. `anchorflow` internal/workers/tick_loop.go:20-35@4460c5f9e — `leaderTickLoop`: run the tick on each interval only while this process holds the leader lock
 
 Source is private; available on request.

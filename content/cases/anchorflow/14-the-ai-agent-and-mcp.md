@@ -46,6 +46,35 @@ The commit names "the one defect class that erodes trust permanently: a confiden
 
 On 28 July I added a check: every figure of 100 or more in an answer was compared with the exact bytes the model read, allowing verbatim matches, two-term arithmetic, percentages and numbers the asker supplied. A failing answer got one corrective round, then shipped stamped for review. I also began storing each tool result, because replaying one session's recorded filter later returned 124 where the answer had said 115. Without the stored bytes, "the agent was wrong" and "the world changed" looked the same [19].
 
+The check itself is short: every number in the answer that is not a year, and not below the floor, has to be found among, or derived from, the numbers in the tool results the model read and the asker's own text, or it is returned as ungrounded [33].
+
+```go
+func ungroundedFigures(answer string, results []string, askerText string) []string {
+	// ...
+	src := newGroundingSources(results, askerText)
+	stripped := isoDate.ReplaceAllString(answer, " ")
+
+	base := func(v float64) bool {
+		return src.verbatim(commaGroup(int64(v))) || src.verbatim(strconv.FormatFloat(v, 'f', -1, 64)) ||
+			src.derivable(v) || src.approximates(v)
+	}
+	// ...
+	var out []string
+	seen := make(map[string]bool)
+	for _, raw := range numberToken.FindAllString(stripped, -1) {
+		bare := strings.ReplaceAll(raw, ",", "")
+		v, err := strconv.ParseFloat(bare, 64)
+		if err != nil || v < groundingMinValue || isYear(v) || seen[bare] {
+			continue
+		}
+		if grounded(v) || shownPercentChange(v, answerNums, grounded) {
+			continue
+		}
+		seen[bare] = true
+		out = append(out, raw)
+		// ...
+```
+
 Two looser rules were rejected, both pinned by tests: an unbounded percentage rule derived 100*560/14 = 4000 and certified the very figure the check exists to catch; a 10% band certified 3,000 against 1,597+1,646 [19].
 
 ### The eval is the deploy gate, graded by another model
@@ -122,5 +151,6 @@ The rule behind that check, that a number has to come from a tool, is the projec
 30. `anchorflow` final production database, aggregate query of MCP tool calls — 2,990 calls in the week starting 2026-08-31, eval runs included, measured 2026-12-02
 31. `anchorflow` ff88275d0 — the MCP log, begun 2026-08-31, held 2,300 calls across 38 tools, of 61 registered, 2026-09-03
 32. `anchorflow` 819d1fe55 — durable tool-call log from 2026-08-31; before it, application logs were the only record and rotated away
+33. `anchorflow` internal/agent/grounding.go:175-214@4460c5f9e — `ungroundedFigures`: each figure in the answer must appear in, or be derived from, the tool results or the asker's text
 
 Source is private; available on request.

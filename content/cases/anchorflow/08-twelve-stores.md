@@ -41,6 +41,23 @@ The same 9 June commit made the lock matter less. When I partitioned `orders` by
 
 Each lock rewrite fixed the last failure and exposed the next; the alternative to a fifth lock was a constraint. On 9 June I added `order_external_claims`, an unpartitioned table keyed on store and Shopify order id, written in the same transaction as the order and backfilled with about 175k rows. A second create then failed with a duplicate error and went to the update path. The commit states the new contract: "Expiry is now a liveness backstop only — correctness comes from the claim table." [17]
 
+The claim was one insert inside the order's own transaction; a unique violation came back as a sentinel error, which the ingest path turned into an update [29].
+
+```go
+	if req.ShopifyOrderID != "" && req.StoreID != nil {
+		if _, err := tx.Exec(ctx, `
+			INSERT INTO order_external_claims (store_id, shopify_order_id, order_id)
+			VALUES ($1, $2, $3)
+		`, req.StoreID, req.ShopifyOrderID, order.ID); err != nil {
+			var pgErr *pgconn.PgError
+			if errors.As(err, &pgErr) && pgErr.Code == "23505" {
+				return nil, fmt.Errorf("order %s already claimed for store %s: %w", req.ShopifyOrderID, *req.StoreID, ErrDuplicateExternalOrder)
+			}
+			return nil, fmt.Errorf("claim external order id: %w", err)
+		}
+	}
+```
+
 ### Assume webhooks get lost
 
 Shopify's delivery is best-effort, and an order whose `orders/create` was dropped may never send another webhook. On 10 June I added an hourly sweep that asks each store for orders by `updated_at` rather than `created_at`, through the same serialised queue as the Sync button [22]. The outbound direction had followed the same rule since 21 April, when the best-effort writeback became a Redis-backed queue with backoff at 1m, 5m, 15m, 1h and 6h, a dead letter on the fifth failure, and a 30-minute sweep that re-queued recent shipments with no Shopify fulfilment [23].
@@ -113,5 +130,6 @@ The same lesson, that the database is the referee and a lock only a courtesy, sh
 26. `anchorflow` internal/database/migrations/390_shopify_webhooks_one_per_topic.up.sql:1-40@4460c5f9e — 62,831 deliveries in 24h across five stores, 35,127 (55.9%) under a second after the previous delivery of the same store and topic, against 0-31% for single-subscription stores, measured on production 2026-08-18; unique index on store and topic
 27. `anchorflow` 187d01df5 — the webhook audit runs at boot; a 6h ticker reset by every deploy never fired on a day with five deploys; "A repair that only runs when nobody deploys is not a scheduled repair.", 2026-08-18
 28. `anchorflow` e832359a3 — orders partitioned by monthly range on `created_at`, 2026-03-11
+29. `anchorflow` internal/repository/order_repo.go:189-200@4460c5f9e — the claim row inserted in the order's transaction; a unique violation (23505) returned as `ErrDuplicateExternalOrder`, which internal/services/shopify_sync_ingest.go:409-413 applies as an update
 
 Source is private; available on request.

@@ -31,6 +31,34 @@ Sessions became opaque tokens, stored hashed [6] and checked in the database on 
 
 The figure is the order in the code at handoff [12]. Identity comes first; then one function answers for one key: an owner-only key is decided by the person's stored flag alone; an admin is allowed; an explicit per-person flag decides either way; then any role they hold can grant; then the catalogue default; then the old columns; otherwise 403. The route gate and the permissions panel answer through the same function, so the screen and the 403 cannot disagree [12].
 
+The top of that function shows the order: an owner-only key is settled before the admin check, and a person's own flag decides in either direction before any role is consulted [31].
+
+```go
+func Decide(perm *models.UserPermission, key string) Decision {
+	if permissions.IsRawOnly(key) {
+		if perm != nil && perm.Flags[key] {
+			return Decision{true, RuleExplicit}
+		}
+		return Decision{false, RuleRawOnly}
+	}
+	if perm.Has(permissions.IsAdmin) {
+		return Decision{true, RuleInAppAdmin}
+	}
+	if perm == nil {
+		if permissions.IsDefaultOn(key) {
+			return Decision{true, RuleDefault}
+		}
+		return Decision{false, RuleDenied}
+	}
+	if v, explicit := perm.Flags[key]; explicit {
+		if v {
+			return Decision{true, RuleExplicit}
+		}
+		return Decision{false, RuleExplicit}
+	}
+	// ... (role grants, defaults, then denied)
+```
+
 ## The permission system that never said no
 
 The catalogue replaced the boolean columns on 19 May with 61 keys, and later that day 47 of them were made on by default. It reached 76 keys on 29 May, and on 3 June 59 keys were on by default [13]. A checkbox panel with that many keys per person had one practical answer, and on 3 August a commit noted that "~all org users here are admins" [14].
@@ -119,5 +147,6 @@ The same permission keys decided what an AI client could do: [chapter 14](../the
 28. `anchorflow` docs/audits/2026-09-01-ops-surface-audit.md:3,19,29@4460c5f9e — read-only, Phase 1 "findings only, nothing applied"; Sentry dark since 2026-08-20; override needs omit `secret-scan`, 2026-09-01
 29. `anchorflow` 2039a577e, e06abf32b — one-off gitleaks scan of history before the CI job was added: 22 findings across 5,451 commits, 2 real, both dead (2026-08-28); a gitleaks finding now holds the deploy as well as the merge (2026-09-01)
 30. `anchorflow` 9dae2366a, 81e030580 — OAuth 2.1 authorization server mounted for MCP: discovery documents, then registration, 2026-08-25 14:31 to 14:34
+31. `anchorflow` internal/middleware/authz.go:76-97@4460c5f9e — `Decide`: an owner-only key is settled before the admin check; an explicit per-person flag allows or denies before roles
 
 Source is private; available on request.
