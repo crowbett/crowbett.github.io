@@ -163,7 +163,7 @@
   .case-rail li a { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); padding: 3px var(--sp-2); margin-left: calc(-1 * var(--sp-2)); border-radius: var(--r-1, 4px); font-size: var(--t-small); line-height: 1.35; color: var(--text-2); text-decoration: none; transition: var(--tr); }
   .rail-toc li a { display: block; }
   .case-rail li a:hover { color: var(--text); background: var(--sunken); }
-  .case-rail li a[aria-current] { color: var(--text); font-weight: 700; background: var(--accent-tint); }
+  .case-rail li a[aria-current] { color: var(--accent); background: var(--accent-tint); }
   .rail-ch span { font: 400 var(--t-label)/1.9 var(--mono); color: var(--text-3); }
   .rail-toc { counter-reset: none; }
 }
