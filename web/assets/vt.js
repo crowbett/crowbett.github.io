@@ -9,7 +9,7 @@
     const t = localStorage.getItem("theme");
     if (t === "light" || t === "dark") {
       document.documentElement.dataset.theme = t;
-      for (const m of document.querySelectorAll('meta[name="theme-color"]')) m.content = t === "dark" ? "#0e0d0b" : "#f5f4f0";
+      for (const m of document.querySelectorAll('meta[name="theme-color"]')) m.content = t === "dark" ? "#0f1115" : "#f4f5f7";
     }
   } catch {}
   // The home intro (home.css): once, when a visit lands on home with motion
