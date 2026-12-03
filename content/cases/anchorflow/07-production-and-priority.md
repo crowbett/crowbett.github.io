@@ -5,15 +5,15 @@ figure: Order arrivals by weekday and hour, Chicago time; the dark column on the
 ---
 Production was the department that made the company's clothes, in-house and after the order arrived. Most of the company's orders, though, were supplement subscriptions that renewed in the midnight hour: 213,739 of the 395,650 orders that arrived between 18 March and 8 October 2026 came in between 00:00 and 00:59 Chicago time [2]. By my account, the two people in production worked out every morning, by hand, what had come in overnight and which shirts it needed [1].
 
-From late May a job at 00:05 did that work instead. The midnight roster was the report AnchorFlow pushed into the production system every night so production could make the units: every unshipped line from the day before [3]. From 22 May it recorded exactly what it had asked for [6]. Its worst stretch was my own doing: from 10 June to 3 July, a rule I added to the roster held back units that should have gone to production [29][24].
+From late May a job at 00:05 did that work instead. Every night AnchorFlow pushed the midnight roster to the production system: every unshipped line from the day before, for production to make [3]. From 22 May it recorded exactly what it had asked for [6]. Its worst stretch was my own doing: from 10 June to 3 July, a rule I added to the roster held back units that should have gone to production [29][24].
 
 ::figure
 
-Each row is a weekday and each column an hour. The busiest cell is Thursday's midnight hour, 31,510 orders between 18 March and 8 October, out of 395,650 in all [2]. Outside the midnight column, no hour comes close.
+Each row is a weekday and each column an hour. The busiest cell is Thursday's midnight hour, 31,510 orders between 18 March and 8 October, out of 395,650 in all [2].
 
 ## Before: a morning report, a spreadsheet and sticky notes
 
-By my account, every morning production pulled ShippingEasy's unshipped-products report and parsed it by hand in Excel to decide which apparel to make [1]. Priority was worse. An order missing a unit got a sticky note with the SKU written on it by hand, a Google Sheet listed the priority units, and the production manager checked the sheet and made them. In my words, "a nightmare" [1].
+The morning count started from ShippingEasy's unshipped-products report, parsed in Excel [1]. Priority was worse. An order missing a unit got a sticky note with the SKU written on it by hand, a Google Sheet listed the priority units, and the production manager checked the sheet and made them. I called it "a nightmare" [1].
 
 The make-list reached production as a 15-column CSV that an operator uploaded into the production manager's app [3], which ran on a Raspberry Pi [11]. AnchorFlow did not help at first. On 24 February I removed the "production" status entirely and set every imported order straight to ready [4], so until April the system had no idea that a shirt might not exist yet.
 
@@ -29,10 +29,10 @@ By August the system was asking production for 107,363 units a month, against 10
 
 Priority was the workflow for missing apparel units: orders already waiting on a shirt that had not been made, asked for ahead of the normal run. Between April and August it went through five designs.
 
-1. **A wall** (13 April). I ported the alpha's priority wall, the screen that had convinced management ([chapter 1](../from-a-dashboard-to-a-system/)), with slots 1 to 100 [9]. On 24 April I deleted it, about 1,750 lines of code, because production's job list now showed the whole pipeline: "The priority wall existed only because we lacked that visibility" [10].
+1. **A wall** (13 April). I ported the alpha's priority wall, the screen that had convinced management ([chapter 1](../from-a-dashboard-to-a-system/)) [9]. On 24 April I deleted it, because production's job list now showed the whole pipeline: "The priority wall existed only because we lacked that visibility" [10].
 2. **An export and a button** (24 and 28 April). AnchorFlow computed the deficit, demand minus inventory minus what was already in the pipeline, and showed it on screen [10]. A Push to Production button replaced the CSV download [11].
-3. **A machine reconciler** (11 May). A worker computed deficits and pushed them into production's priority queue itself [12]: every 60 seconds as first built, then that same night once a day at midnight, the cadence the production manager was used to, then every 60 seconds again from 19 May [12][13]. Its mirror table logged 4,057 pushes, and 3,310 of them ended cancelled [14].
-4. **A production-blind manual pusher** (3 July). An admin reviews open apparel demand and pushes it, and a ledger keyed on the order line means a daily re-run never pushes the same line twice [15]. It carried 418 units in July and 47 in August [16].
+3. **A machine reconciler** (11 May). A worker computed deficits and pushed them into production's priority queue itself [12]: every 60 seconds as first built, then that same night once a day at midnight, as production was used to, then every 60 seconds again from 19 May [12][13]. Its mirror table logged 4,057 pushes, and 3,310 of them ended cancelled [14].
+4. **A production-blind manual pusher** (3 July). An admin reviewed open apparel demand and pushed it, and a ledger keyed on the order line meant a daily re-run never pushed the same line twice [15]. It carried 418 units in July and 47 in August [16].
 5. **The Bridge** (21 July). A read-only needs compute over local mirrors of production's state [17]: deficit = demand − on hand − in flight − pending priority [18]. A person pressed Compute, then pushed. Until 10 August its make-list was a CSV that someone retyped into the priority queue; from then it pushed directly, naming the deficit allocated oldest order first, never the raw demand [19].
 
 On 20 August, 60 of the Bridge's 71 deficit units turned out to have been rostered within four days with nothing yet built; counting units already asked for took the deficit from 71 to 11 [20].
@@ -41,7 +41,7 @@ On 20 August, 60 of the Bridge's 71 deficit units turned out to have been roster
 
 ### Lose a night or send it twice
 
-The double fire forced a choice about the roster's bookmark, the date it had last sent. I claimed it before posting, because AnchorFlow could not tell a post production had committed from one it never received: "Loss-of-day is recoverable… double-write is the bug" [7]. On 28 June one HTTP 500 from production came back after the claim had already advanced, and the night's 1,695 orders were stranded until the next day's fix [21]. The missed-roster alert checked when the job last ran, which the claim had just updated, so nothing noticed [21]. The fix on 29 June reversed the trade: retries with backoff, advance only after a successful push, catch up as many as 7 days, and leave double fires to production's own idempotency [21]. A silent loss had cost more than a duplicate the other side could absorb.
+The double fire forced a choice about the roster's bookmark, the date it had last sent. I claimed it before posting, because AnchorFlow could not tell a post production had committed from one it never received: "Loss-of-day is recoverable… double-write is the bug" [7]. On 28 June one HTTP 500 from production came back after the claim had already advanced, and the night's 1,695 orders were stranded until the next day's fix [21]. The missed-roster alert checked when the job last ran, which the claim had just updated, so nothing noticed [21]. The fix on 29 June reversed the trade: retries with backoff, advance only after a successful push, catch up as many as 7 days, and leave double fires to production's own idempotency [21].
 
 ### Take the machine out of priority
 
@@ -49,13 +49,13 @@ By July the deficit number had oscillated for weeks, partly because hand pushes 
 
 ### Deal mystery tees into colours
 
-This was my idea. A mystery tee is one SKU per size with no components in Shopify; the customer doesn't pick the colour, and higher tiers held several shirts. By my account, production had to guess how many to make and in which colours [1]. The production system had never tracked the mystery SKU itself: it had been pushed 7 nights running, 337 units, and never appeared in production's in-flight feed [25].
+This was my idea. A mystery tee is one SKU per size with no components in Shopify; the customer doesn't pick the colour, and higher tiers held several shirts. By my account, production had to guess how many to make and in which colours [1]. The production system never tracked the mystery SKU itself: it had been pushed 7 nights running, 337 units, and never appeared in production's in-flight feed [25].
 
 On 1 September the roster began dealing each mystery line round-robin across real colour SKUs, with a cursor per mystery SKU that carried across the night: 7 units over 3 colours dealt 3/2/2 [26]. My plan had been to refuse a line longer than its colour set, but lines of 74 and 40 units existed in the previous 90 days, and refusing one would cost the whole night's push, so colours repeated instead [27]. On the first dealt night production staged 102 units across 12 colour rows, 34 of them navy [28]. By my account it "solved a massive pain" [1].
 
 ## What broke: the rule that ate our units
 
-**Symptom.** Units went missing. By my account, "I was SO confused where all of our units were and why we were missing so much" [1]. Orders were waiting on shirts that production had never been asked to make.
+**Symptom.** Units went missing. By my account, "I was SO confused where all of our units were and why we were missing so much" [1]. Orders waited on shirts production had never been asked to make.
 
 **Diagnosis.** On 10 June I had added on-hand netting to the roster [29]. Agreed with production, it subtracted shelf stock from the night's demand: each order's own allocations first, then the SKU's free pool, on hand minus allocated, greedily in roster order. A netted line was "neither pushed nor minted" [29], so production never heard of it. The commit that deleted it says it "over-credited and stranded units for ~2 weeks" [24]. My reading of the code now: it read the free pool every night but never reserved what it credited, so the same shelf units could excuse a new night's orders while the orders they had excused the night before still waited [29]. And because the roster was one day wide [5], a line it netted was never offered again.
 

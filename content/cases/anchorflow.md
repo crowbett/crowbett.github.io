@@ -45,6 +45,7 @@ Measured on the final production database, whose dump ran to 8 October 2026; eac
 | orders labelled on the busiest day, 4 May | 5,615 [16] |
 | of orders received 18 March to 8 October, arrived in the midnight hour | 54.0% [17] |
 | median order to label for stock-only orders, by month, placed 20 May to 10 September | 9.4–10.6 h [18] |
+| share of labels on Priority Mail, April to July | 9.0% → 0.2% [28] |
 | stores: 11 on Shopify, 1 on WooCommerce | 12 [19] |
 | tables in the database, 218 counting monthly partitions | 149 [20] |
 | days with a commit, first commit to my last day | 175 of 225 [21] |
@@ -59,7 +60,7 @@ By my account about 14 pickers and packers, about 10 people in customer service,
 
 AnchorFlow was one Go service over PostgreSQL and Redis, a Next.js app on every screen, and print agents at the pack stations. Orders arrived from the stores by webhook; labels were bought through the ShipStation/ShipEngine API; the night's demand went to production; Slack carried the Daily and an agent that answered questions from the data, and Discord carried the alerts. Every department in the figure worked in the same database, so a question that once took an export and a pivot table became a query.
 
-Some parts of the system sit under no single department above. The box each parcel shipped in is [chapter 4](/cases/anchorflow/packaging-and-the-fit-engine/), and the rate engine that priced it is [chapter 5](/cases/anchorflow/the-rate-engine-and-costs/). The orders from the 12 stores came in through [chapter 8](/cases/anchorflow/twelve-stores/)'s integration; the floor saw its own numbers on the wall in [chapter 9](/cases/anchorflow/screens-on-the-floor/); [chapter 10](/cases/anchorflow/race-conditions/) covers the guards on buying a label; and [chapter 13](/cases/anchorflow/security-and-permissions/) covers who could do what.
+Some parts of the system sit under no single department above. The box each parcel shipped in is [chapter 4](/cases/anchorflow/packaging-and-the-fit-engine/), and the rate engine that priced it is [chapter 5](/cases/anchorflow/the-rate-engine-and-costs/): it took Priority Mail from 9.0% of labels in April to 0.2% in July [28], which at April's prices is worth about $49k a month, an estimate whose assumption chapter 5 gives [29]. The orders from the 12 stores came in through [chapter 8](/cases/anchorflow/twelve-stores/)'s integration; the floor saw its own numbers on the wall in [chapter 9](/cases/anchorflow/screens-on-the-floor/); [chapter 10](/cases/anchorflow/race-conditions/) covers the guards on buying a label; and [chapter 13](/cases/anchorflow/security-and-permissions/) covers who could do what.
 
 ## Timeline
 
@@ -118,5 +119,7 @@ I built it with Claude Code as my pair programmer throughout. I chose the proble
 25. `anchorflow` 02cc27598 — the manual priority pusher and its `priority_sends` ledger, deduplicated per order line, 2026-07-03
 26. `anchorflow` 3f9931eb0 — the needs compute behind the Bridge, 2026-07-21
 27. `anchorflow` final production database, aggregate query — of the 216,032 orders placed 00:00–00:59 Chicago time, 207,347 (96.0%) carried a subscription tag; every not-deleted order to the final dump of 2026-10-08, measured 2026-12-02
+28. `anchorflow` final production database, aggregate export of labels by month and service — `usps_priority_mail` share of labels: March 2026 33 of 2,289 (1.4%); April 4,927 of 54,928 (9.0%), average $18.06 against $7.77 for `usps_ground_advantage`; May 2,562 (3.7%); June 388 (0.6%); July 123 of 61,409 (0.2%); August 407 of 48,831 (0.8%), average $32.72; measured 2026-12-02
+29. Estimate, not a measurement: (4,927 − 123) Priority labels × ($18.06 − $7.77) is about $49k a month, assuming each could have gone Ground Advantage; inputs from item 28
 
 Source is private; available on request.

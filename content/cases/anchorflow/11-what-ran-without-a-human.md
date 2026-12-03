@@ -5,11 +5,11 @@ figure: How work that ran on its own reached a person: one process holds the clo
 ---
 Some work had to happen when nobody was at a desk. Most orders arrived just after midnight, and production needed to know by morning what apparel to make. Managers wanted to start the day knowing what had shipped and what could. Webhooks went missing and stock counters drifted. By my last day all of that ran inside one Go process on a clock, and the people who needed the result found it in Slack.
 
-The part worth reading is what went wrong. The alert checker grew to 27 checks [1]. Its three loudest alerts fired 9,159 times on 8 distinct subjects [2]: a few stuck conditions repeating for weeks. And when Sentry stopped receiving events, no alert noticed. An audit did [3].
+The alert checker grew to 27 checks [1]. Its three loudest alerts fired 9,159 times on 8 distinct subjects [2]: a few stuck conditions repeating for weeks. And when Sentry stopped receiving events, no alert noticed. An audit did [3].
 
 ## Before: a person was the scheduler
 
-By my account, production pulled an unshipped-products report out of ShippingEasy every morning and parsed it by hand in Excel to decide what to make, and management relied on me to pull every report they wanted [4]. Nothing ran unless someone remembered to run it.
+By my account, production worked out each morning by hand what to make ([chapter 7](../production-and-priority/)), and management relied on me to pull every report they wanted [4]. Nothing ran unless someone remembered to run it.
 
 From 3 February errors went to Sentry [5]. Nothing watched for work that had quietly stopped. The first threshold checks arrived on 22 May, five of them, every 5 minutes, posted to a Discord channel [6].
 
@@ -17,11 +17,11 @@ From 3 February errors went to Sentry [5]. Nothing watched for work that had qui
 
 The first background worker was a label queue, added on 3 February in a commit called "scale for 7k+ labels/day". By 27 March label creation lived elsewhere, the worker's job handler did nothing, and I deleted it [7].
 
-From May the timed work multiplied. Railway "runs two processes side by side at every deploy" [8], so anything on a timer could run twice: two wallet top-ups, two copies of every alert. On 10 May I added a leader lock in Redis so that a second replica could not run the timers twice. One process holds it and keeps refreshing it, and only the holder runs the timed loops. Queue consumers were left ungated on purpose, because taking a job off a Redis list is already exclusive [9].
+From May the timed work multiplied. Railway "runs two processes side by side at every deploy" [8], so anything on a timer could run twice: two wallet top-ups, two copies of every alert. On 10 May I added a leader lock in Redis so that a second replica could not run the timers twice. One process held it and kept refreshing it, and only the holder ran the timed loops. Queue consumers were left ungated on purpose, because taking a job off a Redis list is already exclusive [9].
 
 By the handoff, `internal/workers` held 44 Go files, a few of them helpers rather than workers [10], and the server started more loops of its own, such as the wall board's canary and the kiosk projector [11]. Some fired at a fixed hour: the midnight roster for production at 00:05 [12], the Daily at 06:00 [13], a wrap digest at 17:05 [14]. The rest swept, reconciled and checked every few minutes.
 
-The lock only worked if every loop asked for it, and every loop carried its own hand-written copy of the same twelve lines: a ticker, a select, the leader check, the call [15]. On 1 September I found that a loop rebuilding a queue cache every 2 minutes, reading all 667,631 order items each pass, had shipped without the check [16]. That night I replaced 23 copies with one `leaderTickLoop` [15], 35 lines long [17], and the codebase came out 261 lines shorter [15]. The same night, panics: a panic in a tick used to end its loop for the life of the process, with the health check still green. I moved the recover inside the tick in 33 loops across 30 files, then in the last two [18]. The alert checker and the carrier funder, which had never been gated, were gated just after midnight; the funder reads a balance and then inserts a funding, and 23 funding events had gone through with no duplicate pair yet [8].
+The lock only worked if every loop asked for it, and every loop carried its own hand-written copy of the same twelve lines: a ticker, a select, the leader check, the call [15]. On 1 September I found that a loop rebuilding a queue cache every 2 minutes, reading all 667,631 order items each pass, had shipped without the check [16]. That night I replaced 23 copies with one `leaderTickLoop` [15], 35 lines long [17], and the codebase came out 261 lines shorter [15]. The same night, panics: a panic in a tick used to end its loop for the life of the process, with the health check still green. I moved the recover inside the tick in 33 loops across 30 files, then in the last two [18]. The alert checker and the carrier funder, which had never been gated, were gated just after midnight; the funder read a balance and then inserted a funding, and 23 funding events had gone through with no duplicate pair yet [8].
 
 ::figure
 
@@ -43,21 +43,21 @@ On 20 May I tried Inngest, a hosted job platform, as a proof of concept [23]. On
 
 ### Alerts speak when something changes
 
-The first checker deduplicated each alert for 30 minutes [6]. That works when the key names a wave or an order. But, in the commit's words, "Twenty of the twenty-two checks passed a CONSTANT key", so a condition that stayed true "re-fires every 30 minutes, forever" [24]. On 27 August eighteen checks moved to edges: an alert speaks at onset, again when the measure doubles, and once on recovery, then re-arms. The band is a doubling because "a raw count differs from itself every tick" [24]. On 1 September the audit measured the forever-alerts quiet [3].
+The first checker deduplicated each alert for 30 minutes [6]. That worked when the key named a wave or an order. But, in the commit's words, "Twenty of the twenty-two checks passed a CONSTANT key", so a condition that stayed true "re-fires every 30 minutes, forever" [24]. On 27 August eighteen checks moved to edges: an alert spoke at onset, again when the measure doubled, and once on recovery, then re-armed. The band is a doubling because "a raw count differs from itself every tick" [24]. On 1 September the audit measured the forever-alerts quiet [3].
 
 ### Name the fact, not the attempt
 
-The writeback dead-letter queue (Shopify fulfillments that kept failing) was keyed on a fresh ID per attempt, so every retry of the same parcel added an entry. On 27 August it held 2,794 entries while the shipments actually missing a fulfillment numbered four, and its alarm had fired 1,300 times in 30 days [25]. The commit rejects the tempting alternative: "Raising the threshold would have been the wrong fix twice over." The key became the order and its tracking number, and a drain removed entries the database proved settled, in dry-run first [25].
+The writeback dead-letter queue (Shopify fulfilments that kept failing) was keyed on a fresh ID per attempt, so every retry of the same parcel added an entry. On 27 August it held 2,794 entries while the shipments actually missing a fulfilment numbered four, and its alarm had fired 1,300 times in 30 days [25]. The commit rejected the tempting alternative: "Raising the threshold would have been the wrong fix twice over." The key became the order and its tracking number, and a drain removed entries the database proved settled, in dry-run first [25].
 
 ### Send, then record
 
-On 22 May I chose to write the dedupe row before sending: "We'd rather miss an alert than spam" [6]. Its cost: a Discord rate limit or a rotated token could silence an alert until its condition cleared. On 1 September the order flipped, so a failed send retries on the next tick. Each check got its own recover, the checker got a heartbeat row, and a new check fires when no process has held the leader lock for 5 minutes [26].
+On 22 May I chose to write the dedupe row before sending: "We'd rather miss an alert than spam" [6]. Its cost: a Discord rate limit or a rotated token could silence an alert until its condition cleared. On 1 September the order flipped, so a failed send retried on the next tick. Each check got its own recover, the checker got a heartbeat row, and a new check fired when no process had held the leader lock for 5 minutes [26].
 
 ## What broke
 
 ### The alerts that measured the wrong thing
 
-Most of the noise came from three alerts, all their fires on or before my last day: `stranded_production_orders` 3,650, `webhook_dlq_depth` 2,756 and `pipeline_tracker_stale` 2,753, on 8 distinct subjects [2].
+Most of the noise came from three alerts, every fire on or before my last day: `stranded_production_orders` 3,650, `webhook_dlq_depth` 2,756 and `pipeline_tracker_stale` 2,753, on 8 distinct subjects [2].
 
 Noise showed early. On 5 June a commit removed or narrowed three other checks that fired on non-conditions, "drowning the real signal and getting the channel muted" [27]. Each was wrong in its own way:
 
@@ -69,9 +69,9 @@ In those 30 days `webhook_dlq_depth` fired 1,300 times, `stranded_production_ord
 
 ### Sentry went dark, and nothing said so
 
-On 1 September I ran a read-only audit of everything that ran in production. Its first finding: Sentry had received nothing since 2026-08-20 02:10 UTC, and 6,213 of its 6,220 events in the previous 14 days came from one loop [3]. The print dispatcher retried a pending job every few seconds and captured a Sentry message on every miss. One printer with no binding produced 6,213 identical events in a day and used up the organization's error quota [30]. Sentry stayed blind through a production outage and the move to Postgres 18. The Discord checks kept running, 54 printer-offline fires in that stretch, but every error capture went nowhere [3].
+The first finding of the read-only audit I ran on 1 September ([chapter 15](../running-it/)) was that Sentry had received nothing since 2026-08-20 02:10 UTC, and that 6,213 of its 6,220 events in the previous 14 days came from one loop [3]: a print dispatcher capturing a message on every retry for a printer with no binding, which [chapter 3](../labels-printers-and-the-end-of-the-day/) follows [30]. Sentry stayed blind through a production outage and the move to Postgres 18. The Discord checks kept running, 54 printer-offline fires in that stretch, but every error capture went nowhere [3].
 
-The fix throttled that capture to once per hour per printer [30]. The quota had not reset by the handoff on 9 September [31]. The 1 September outage showed the other blind spot. A 3-minute outage at Railway's edge "produced zero Sentry events and zero alerts", because requests never reached the process. The new `serving_quiet` check measures the largest gap in the audit log over 30 minutes, "because the tick is 5m and the outage was 3m" [32].
+The fix throttled that capture to once per hour per printer [30]. The quota had not reset by the handoff on 9 September [31]. The 1 September outage showed the other blind spot. A 3-minute outage at Railway's edge "produced zero Sentry events and zero alerts", because requests never reached the process. The new `serving_quiet` check measured the largest gap in the audit log over 30 minutes, "because the tick is 5m and the outage was 3m" [32].
 
 ## What it measured
 
@@ -90,6 +90,8 @@ The fix throttled that capture to once per hour per printer [30]. The quota had 
 - Make the checker prove it is alive, and check that Sentry is still receiving, from the first day. The heartbeat arrived in September; a check on Sentry itself never did.
 - Count fires per subject every week: 8 subjects behind 9,159 fires [2] would have pointed at the constant keys in June.
 - Add a prober outside the process. `serving_quiet` cannot fire if the process itself is dead [32].
+
+Keeping that one process deployed, backed up and handed over is [chapter 15](../running-it/).
 
 ## Sources
 

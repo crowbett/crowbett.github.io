@@ -98,6 +98,8 @@ Not measured, so not in the table: the Priority Mail drop at about $49k a month,
 - Store the full quote pool with every label. The 254 ledger rows were lost for want of it [25], and it is why the $49k is an estimate [2].
 - Never let a guessed box reach a purchase. The 7 May fix put an invented box into the rate request [20], and that same guess bought Priority labels again in August [22].
 
+Once a label was bought, the parcel still had to reach the customer, and sometimes come back: [chapter 6](../after-the-label/).
+
 ## Sources
 
 1. `anchorflow` final production database, aggregate export of labels by month and service — `usps_priority_mail` share of labels: March 2026 33 of 2,289 (1.4%); April 4,927 of 54,928 (9.0%), average $18.06 against $7.77 for `usps_ground_advantage`; May 2,562 (3.7%); June 388 (0.6%); July 123 of 61,409 (0.2%); August 407 of 48,831 (0.8%), average $32.72; measured 2026-12-02

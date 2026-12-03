@@ -3,9 +3,9 @@ title: Screens on the floor
 summary: The wall TV went through fourteen design rounds between 7 and 24 August, under one rule: a person compares only to their own history.
 figure: The wall's design rounds from 7 August to 9 September, read left to right and top to bottom; the outlined frame is the look on main at the end, the dashed one never merged.
 ---
-On ShippingEasy nobody on the floor could see their own work. ShippingEasy could not track users, by my account [1]. The alpha fixed that first: from January a TV on the floor showed a podium leaderboard, sized for all 11 workers [2].
+From January a TV on the floor showed a podium leaderboard sized for all 11 workers, run by the alpha, the small app I built on ShippingEasy's API before AnchorFlow [2]. ShippingEasy itself could not track users, by my account, so until then nobody on the floor could see their own work [1].
 
-AnchorFlow's own wall went up on 7 August 2026 [3]. By 24 August it had been through fourteen design rounds on main, and a fifteenth, a rebuild on a branch, was paused at the handoff [4][5]. The result I care about most is not in the database: the pickers and packers loved seeing their own data, by my account [1].
+AnchorFlow's own wall went up on 7 August 2026 [3]. By 24 August it had been through fourteen design rounds on main, and a fifteenth, a rebuild on a branch, was paused at the handoff [4][5]. By my account, the pickers and packers loved seeing their own data [1]. No table in this chapter can measure that.
 
 ## Before the wall
 
@@ -15,9 +15,9 @@ The January board belonged to the alpha. In AnchorFlow's first months my attempt
 
 The home dashboard was the first screen everyone saw, and I kept rebuilding it: 112 commits touch its file by the handoff [8].
 
-- **2 April.** I turned a static analytics page into a launchpad of 4 action cards: "First day at the warehouse? You see 4 cards telling you what to do. Tap one. Go." The same night it became a dense command center of 6 sections [9].
+- **2 April.** I turned a static analytics page into a launchpad of 4 action cards: "First day at the warehouse? You see 4 cards telling you what to do. Tap one. Go." The same night it became a dense command centre of 6 sections [9].
 - **June.** Tiles you could drag and pin, and the one-day wallboard mode. On 30 June I removed the drag-and-drop for a static KPI grid [7].
-- **4 August.** The command center that lasted, built from one open-orders pass "so no two bands can disagree". It ran for admins for a day, then went to everyone, because "Two live dashboards would mean two sets of numbers to keep honest" [10].
+- **4 August.** The command centre that lasted, built from one open-orders pass "so no two bands can disagree". It ran for admins for a day, then went to everyone, because "Two live dashboards would mean two sets of numbers to keep honest" [10].
 
 The rule was there from 4 August [10], and by the handoff the page was two objects, a table of stores and a shipped trend, under a header that still carries it: "No named people anywhere — per-person output lives on the Team tab only." [11] Three days later the names went somewhere else: the wall.
 
@@ -31,11 +31,11 @@ The repo records the room as "facts about the room and the hardware, not design 
 - **9 August.** One scorecard per packer, because the table put five numbers on every row and "a passer-by had to parse all of them to find the one they came for" [14]. That evening I asked for a light board. The assistant's commit retracted its own earlier comment, "a light board on a wall TV is glare", as "my inference about a room I have never seen, from someone who has" [15]. It is the plainest case of a rule I kept: inference is not measurement.
 - **17 to 20 August.** Six looks and five colourways went in as auditions. "Console was on the wall when the call came", and the rest came out, 1,118 lines from one file [16].
 - **20 August.** A generative wall: cards rotating through five slots, each on its own clock, in a look called Pit Wall [17]. The racing metaphor went too far, and that night I asked: "what is a LAP? it's an order. we have never used the word lap." Every racing word came off the glass [18].
-- **21 August.** My verdict that morning was "it just looks like every other dashboard. the goal was 1 of 1". The brief that followed set the method: "MOCK THE REAL OUTPUT first; he decides from pixels" [13]. I picked a dark umber ground called Asphalt, and the wall's design document was rewritten from the built wall [19].
+- **21 August.** My verdict that morning was "it just looks like every other dashboard. the goal was 1 of 1". The brief that followed set the method: "MOCK THE REAL OUTPUT first" [13]. I picked a dark umber ground called Asphalt, and the wall's design document was rewritten from the built wall [19].
 - **24 August.** A census found 20 of the wall's 26 cards were only a word and a number, so the first cards got graphical forms. The same day a card titled "AGAINST THE BOOK", "our own codename leaked onto the glass", became "TODAY · LAST 90 DAYS" [20].
 - **2 September.** A rebuild called Main TV, one composed picture instead of a grid of cards, started on a branch. I paused it; the handoff records it as "Paused by the owner, not abandoned" [5].
 
-Taste set the look; measurement set the content. A carrier-mix card died because 90.3% of a week's labels were one service, and an inventory-motion card because 78% of tracked SKUs read out of stock. The day-rank card exists because only 6 of 63 days came within 20% of the record, so a gap would sit dead most days while a rank climbs all afternoon. Even the typeface was measured: Libre Franklin's digit widths differ ~28%, so every number that ticks in place uses Archivo [21].
+Taste set the look; measurement set the content. A carrier-mix card died because 90.3% of a week's labels were one service, and an inventory-motion card because 78% of tracked SKUs read out of stock. The day-rank card existed because only 6 of 63 days came within 20% of the record, so a gap would sit dead most days while a rank climbed all afternoon. Even the typeface was measured: Libre Franklin's digit widths differ ~28%, so every number that ticked in place used Archivo [21].
 
 ## Decisions
 
@@ -45,11 +45,11 @@ On 9 August I widened the board to 30 days and measured what that cost. A 30-day
 
 ### Rank on units, and compare a person only to their own history
 
-On 11 August I moved the ranking from orders to units, because "ranking on orders quietly rewarded whoever drew the small ones" [25]. The wall still ordered people by position, so I limited what it said about them. Green has "exactly one meaning: a named person above their OWN 30-day pace". The leader is never drawn bigger. There are no deficit columns, because "a person compares only to their own history" [26]. When a roster outgrew its card, the same people sat behind "+13 more" every showing, so lists now page through everyone [27].
+On 11 August I moved the ranking from orders to units, because "ranking on orders quietly rewarded whoever drew the small ones" [25]. The wall still ordered people by position, so I limited what it said about them. Green has "exactly one meaning: a named person above their OWN 30-day pace". The leader was never drawn bigger. There were no deficit columns, because "a person compares only to their own history" [26]. When a roster outgrew its card, the same people sat behind "+13 more" every showing, so lists were made to page through everyone [27].
 
 ### The server decides; a phone steers
 
-The first wall picked its own board. On 10 August the desired state became a row per display that a phone writes and the screen rereads on every reconnect, and pins carry an expiry the server enforces, so "a slide nobody remembers setting cannot outlive the meeting" [28]. Separately, the TV had "one power button and no remote", so the Pi that drives it learned to reach the TV's own settings over the network [29]. By 24 August every one of the 32 entries in the wall's card registry could be switched on and off a screen without a deploy [30].
+The first wall picked its own board. On 10 August the desired state became a row per display that a phone writes and the screen rereads on every reconnect, and pins carried an expiry the server enforced, so "a slide nobody remembers setting cannot outlive the meeting" [28]. Separately, the TV had "one power button and no remote", so the Pi that drives it learned to reach the TV's own settings over the network [29]. By 24 August every one of the 32 entries in the wall's card registry could be switched on and off a screen without a deploy [30].
 
 ## What broke
 
@@ -59,7 +59,7 @@ At 07:09 on 12 August the wall showed an amber dot over numbers from some earlie
 
 ### Two numbers for one day
 
-On 21 August the wall carried "shipped today 2238" and "shipped so far today 2239" side by side. Seven registry entries computed the day on their own timers, 1m to 15m, from two definitions: an hourly rollup and the orders table. The difference was one order the rollup had not absorbed. The fix made the orders table the definition and computed the day's figures once per compose [32]. Earlier, a hand-written count had put 2,660 orders in the pick queue on the wall over a real queue of 218; the queue now comes from the pick queue's own code [33].
+On 21 August the wall carried "shipped today 2238" and "shipped so far today 2239" side by side. Seven registry entries computed the day on their own timers, 1m to 15m, from two definitions: an hourly rollup and the orders table. The difference was one order the rollup had not absorbed. The fix made the orders table the definition and computed the day's figures once per compose [32]. Earlier, a hand-written count had put 2,660 orders in the pick queue on the wall over a real queue of 218; the queue was then taken from the pick queue's own code [33].
 
 ## What it measured
 
@@ -77,9 +77,11 @@ On 21 August the wall carried "shipped today 2238" and "shipped so far today 223
 
 ## What I'd change
 
-- Mock the real output on the real TV from the first round. I learned on 21 August that I decide from pixels, after rounds argued in commit messages.
+- Mock the real output on the real TV from the first round. On 21 August I moved to judging rendered pixels, after rounds argued in commit messages.
 - Give "today" one definition before the first card, not after two cards disagreed by one order.
 - Measure the wall's effect. The repo records what the wall showed, not whether it changed how the floor packed.
+
+The rule that a person compares only to their own history also shaped the people metrics behind the reports: [chapter 12](../reporting-and-people/).
 
 ## Sources
 

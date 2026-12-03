@@ -9,7 +9,7 @@ The other half of this chapter is people. ShippingEasy could not say who had pac
 
 ## Before: every report went through Excel
 
-This section is my account [1]. ShippingEasy had four kinds of report: unshipped products, shipped products, shipped orders and custom reports. They came out as CSV only, so everything went through Excel. Exporting more than about two weeks could take around 30 minutes to load, or fail outright. Inventory did not use ShippingEasy except to ask how many orders or units of a product were in the queue when stock looked low, and every answer was an export, a paste into Excel and a pivot table for one product at a time: about five minutes, asked constantly. And the system had no record of which person had picked or packed anything.
+By my account [1], ShippingEasy had four kinds of report: unshipped products, shipped products, shipped orders and custom reports. They came out as CSV only, so everything went through Excel. Exporting more than about two weeks could take around 30 minutes to load, or fail outright. Inventory did not use ShippingEasy except to ask how many orders or units of a product were in the queue when stock looked low, and every answer was an export, a paste into Excel and a pivot table for one product at a time: about five minutes, asked constantly. And the system had no record of which person had picked or packed anything.
 
 ## What I built: reports in the floor's words
 
@@ -25,25 +25,25 @@ Every one of these reports reads the same stream of labels. Over the label era t
 
 Attribution started from nothing. On 26 February I added a `printed_by` column "to track which user packed each order" [12], and on 2 April a `picked_by` column, with both names shown on the order [13]. On 13 May migration 211 added hourly rollup tables for orders, shipments, picks and packs, each row written in the same transaction as the work it counted [14]. Over its life, from 1 May to 15 September, the packing rollup credited 543,906 units across 226,489 orders to 23 packers [15].
 
-The Team tab, rebuilt on 28 July, put one card per station on one screen: each person's share, a sparkline on a shared day axis, a delta and a real personal best [16]. On 25 August I added what a number was made of: a drill-down under each name by product category, store and cart. Each breakdown sums to the tile above it by construction. Across August the packing tiles and their breakdowns read 9,984 against 9,992, 14,144 against 14,181 and 12,055 against 12,063, the gap being the few orders with no packer recorded [17].
+The Team tab, rebuilt on 28 July, put one card per station on one screen: each person's share, a sparkline on a shared day axis, a delta and a real personal best [16]. On 25 August I added what a number was made of: a drill-down under each name by product category, store and cart. Each breakdown summed to the tile above it by construction. Across August the packing tiles and their breakdowns read 9,984 against 9,992, 14,144 against 14,181 and 12,055 against 12,063, the gap being the few orders with no packer recorded [17].
 
-By my account about 14 pickers and packers used it, and they loved seeing their own data [1]. Eight to ten managers wanted sub-second reporting; with the MCP and the Slack agent they "stared and questioned and used the data for hours" [1]. Marketing never used ShippingEasy; what influence AnchorFlow had there came from the sheer volume of data it collected [1]. The shipped-products rollup alone holds 770,319 units across 3,817 SKUs, 18 March to 15 September, one row per SKU, store and day [18].
+By my account about 14 pickers and packers used it, and 8 to 10 managers wanted sub-second reporting [1]; [chapter 9](../screens-on-the-floor/) tells what seeing their own numbers meant to the floor. Marketing never used ShippingEasy; what influence AnchorFlow had there came from the sheer volume of data it collected [1]. The shipped-products rollup alone holds 770,319 units across 3,817 SKUs, 18 March to 15 September, one row per SKU, store and day [18].
 
 ## Decisions
 
 ### Prebuilt reports, not a report builder
 
-The plan's goal was that every department could use its data, and its answer was a report builder [4]. On 7 March I moved to prebuilt reports instead [5], and on 21 April removed the Custom Reports tab as "unused surface area" [19]. The final database holds 0 saved custom reports [20]. The builder's engine stayed behind the API, which is why a bug in it was still being fixed on 2 September: order-level metrics were summed over item rows, so revenue came out multiplied by the number of lines [21]. A surface nobody uses still has to be kept correct.
+The plan's goal was that every department could use its data, and its answer was a report builder [4]. On 7 March I moved to prebuilt reports instead [5], and on 21 April removed the Custom Reports tab as "unused surface area" [19]. The final database holds 0 saved custom reports [20]. The builder's engine stayed behind the API, which is why a bug in it was still being fixed on 2 September: order-level metrics were summed over item rows, so revenue came out multiplied by the number of lines [21].
 
 ### Precompute what grows with the business
 
 The shipped-products report re-derived every answer from raw order lines on every page load: 1,849 ms for the 30-day default and 5,292 ms for year to date, and it slowed as order volume grew [2]. I measured the cheaper fixes first and rejected each one: rewriting the postage join gained 1.29x, parallel query 1.14x, partition pruning did not apply because an April order can ship in July, and the database was 94% idle, so hardware was not the problem [2]. Precomputing was the only change that worked: 87 ms for year to date and 48 ms for 30 days [2].
 
-What mattered was the shape, not the multiple. The rollup grows by about 370 rows a day, with the SKUs shipped, not the order count [2]. Past days come from the rollup and today from the live tables, joined at a watermark so that a dead worker makes the report slow but never wrong. Days are bucketed in Chicago time because the server ran on UTC [2]. Before I wired it in, I checked it on production: live and precomputed agreed on all 2,303 rows over the same snapshot [2].
+What mattered was the shape, not the multiple. The rollup grew by about 370 rows a day, with the SKUs shipped, not the order count [2]. Past days came from the rollup and today from the live tables, joined at a watermark so that a dead worker makes the report slow but never wrong. Days are bucketed in Chicago time because the server ran on UTC [2]. Before I wired it in, I checked it on production: live and precomputed agreed on all 2,303 rows over the same snapshot [2].
 
 ### Counts for people, not rates
 
-I held surfaces that measure named people to a higher bar than surfaces that measure work, and wrote down that "a confident zero is worse than an em dash" [22]. That ruled out pace numbers. The hourly packing table's `seconds_active` was 0 on all 3,702 rows in 90 days, so there was no clocked time to divide by. A picker with 182 items inside a 0.6-hour span would have shown 311 items an hour beside a full-timer's 158 [16]. The 06:00 morning report made the same call: pack clocks covered 21.9% of orders, and 677 units in 28 minutes would have read as 1,455 units an hour beside a full shift's 343 [23]. So the Team tab shows counts and shares, and on the wall a person "compares only to their own history", with no deficit columns [24].
+I held surfaces that measure named people to a higher bar than surfaces that measure work, and wrote down that "a confident zero is worse than an em dash" [22]. That ruled out pace numbers. The hourly packing table's `seconds_active` was 0 on all 3,702 rows in 90 days, so there was no clocked time to divide by. A picker with 182 items inside a 0.6-hour span would have shown 311 items an hour beside a full-timer's 158 [16]. The Daily, the 06:00 report, made the same call: pack clocks covered 21.9% of orders, and 677 units in 28 minutes would have read as 1,455 units an hour beside a full shift's 343 [23]. So the Team tab showed counts and shares, and on the wall a person "compares only to their own history", with no deficit columns [24].
 
 ## What broke
 
@@ -76,6 +76,8 @@ July looks like the best month on every measure: a median of 25.1 hours from ord
 - Clock the work before measuring people. `seconds_active` was never written, so no honest rate could be shown [16].
 - Audit exports as exports from day one. When I checked, production held 0 EXPORT rows since 1 August, because every export had been stored as a read [29].
 - Precompute any report that grows with order volume as soon as it exists, rather than after it slows down.
+
+In the end managers asked most of their questions not of a report but of an agent: [chapter 14](../the-ai-agent-and-mcp/).
 
 ## Sources
 

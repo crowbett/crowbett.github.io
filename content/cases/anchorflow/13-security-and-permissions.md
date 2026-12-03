@@ -3,19 +3,19 @@ title: Security and permissions
 summary: I replaced Clerk overnight on 24–25 August, and rebuilt a permission system that had denied nothing in 253,647 audited writes; it ended at 3 admins.
 figure: The path every request takes: first who the person is, then a ladder of permission rungs where the first rung with an answer decides.
 ---
-Every action in AnchorFlow, from buying a label to voiding one, ran as a named person. Until August that identity came from Clerk, a hosted sign-in service, and the permissions on top of it existed mostly on paper. On 19 August the audit log showed 253,647 mutating requests recorded in August and not one denial; 18 people were in-app admins [15].
+Every action in AnchorFlow, from buying a label to voiding one, ran as a named person. Until August that identity came from Clerk, a hosted sign-in service. On 19 August the audit log showed 253,647 mutating requests recorded in August and not one permission denial; 18 people were in-app admins [15].
 
 Both changed within weeks. My own authentication went live overnight on 24–25 August and Clerk was deleted from the code that afternoon, 25 August [6][10]. By 28 August production had exactly three admins [23], and the catalogue had stopped granting permissions to people nobody had granted them to [22].
 
 ## Before: nobody was anybody
 
-On ShippingEasy, by my account, the company couldn't track users [1]. AnchorFlow had the opposite problem early on. Early on, the web app shipped a catch-all route that gave any signed-in user direct database reads and writes. I deleted it on 9 February, before go-live; the commit records that "any authenticated user could access all resources across all tenants" [3]. Clerk had handled sign-in since 2 February [2].
+On ShippingEasy, by my account, the company couldn't track users [1]. AnchorFlow had the opposite problem: early on, the web app shipped a catch-all route that gave any signed-in user direct database reads and writes. I deleted it on 9 February, before go-live; the commit records that "any authenticated user could access all resources across all tenants" [3]. Clerk had handled sign-in since 2 February [2].
 
 Permissions arrived on 11 March as 9 boolean columns, all defaulting to true. New users switched to deny-by-default on 27 March, but only after every existing user had been backfilled with true [4].
 
 ## Leaving Clerk in one night
 
-By my account, Clerk had become too expensive, so I researched authentication properly and built it to the spec, saving $100 a month [1]. The build plan records the cost: Pro at $25 plus a $100 add-on for organizations, because all 30 staff sat in one organization and it had crossed 20 members. That is about $125 a month, of which $100 bought a multi-tenant feature for a single tenant [5]. The plan measured the "buy" option too: Keycloak 26.7.2, run locally, needed 557 MiB of memory [5]. The spec I built to was NIST SP 800-63B, including sessions that carry an assurance level [5].
+By my account, Clerk had become too expensive, so I researched authentication properly and built it to the spec, saving $100 a month [1]. The build plan records the cost: Pro at $25 plus a $100 add-on for organisations, because all 30 staff sat in one organisation and it had crossed 20 members. That is about $125 a month, of which $100 bought a multi-tenant feature for a single tenant [5]. The plan measured the "buy" option too: Keycloak 26.7.2, run locally, needed 557 MiB of memory [5]. The spec I built to was NIST SP 800-63B, including sessions that carry an assurance level [5].
 
 The history has the timeline:
 
@@ -25,7 +25,7 @@ The history has the timeline:
 - **07:01 to 10:03.** 16 new passwords were set through the migration path as the shift started [9].
 - **13:45 and 13:46.** Clerk ripped out of the backend and the frontend, 6,565 and 2,848 lines deleted; the Clerk key had already been removed from production [10].
 
-Sessions became opaque tokens, stored hashed [6] and checked in the database on every request [27]. Under Clerk a revoked person kept working until their token expired: on 19 August I worked out that window as 20 minutes ("fire someone at 9:00 and their pack station still buys labels until 9:20") and cut it to 3 [11]. The same afternoon I mounted an OAuth 2.1 authorization server so the MCP clients could sign in as a person [30]; that belongs to the next chapter.
+Sessions became opaque tokens, stored hashed [6] and checked in the database on every request [27]. Under Clerk a revoked person kept working until their token expired: on 19 August I worked out that window as 20 minutes ("fire someone at 9:00 and their pack station still buys labels until 9:20") and cut it to 3 [11]. The same afternoon I mounted an OAuth 2.1 authorization server so the MCP clients could sign in as a person [30]; [chapter 14](../the-ai-agent-and-mcp/) tells that part.
 
 ::figure
 
@@ -35,7 +35,7 @@ The figure is the order in the code at handoff [12]. Identity comes first; then 
 
 The catalogue replaced the boolean columns on 19 May with 61 keys, and later that day 47 of them were made on by default. It reached 76 keys on 29 May, and on 3 June 59 keys were on by default [13]. A checkbox panel with that many keys per person had one practical answer, and on 3 August a commit noted that "~all org users here are admins" [14].
 
-On 19 August I measured it: 18 live in-app admins against 5 Clerk organization admins, and "0 denials in 253,647 audited mutating requests in August" [15]. To be exact about that figure: the audit log stopped storing reads on 8 June, so the count covers mutating requests (writes) only [16], from 1 August to the day of the commit. It does not cover sign-in, reads, or the months before. It says that in August, up to that day, no permission gate refused a write, because almost everyone was an admin or held the key by default.
+On 19 August I measured it: 18 live in-app admins against 5 Clerk organisation admins, and "0 denials in 253,647 audited mutating requests in August" [15]. To be exact about that figure: the audit log stopped storing reads on 8 June, so the count covers mutating requests (writes) only [16], from 1 August to the day of the commit. It does not cover sign-in, reads, or the months before. It says that in August, up to that day, no permission gate refused a write, because almost everyone was an admin or held the key by default.
 
 That night I added roles: seven of them, from owner to receiver, held additively, so a person who picks and packs holds both and gets the union [15]. Roles only grant. A role storing false is silence, never a denial, because otherwise "which role wins" depends on row order [15]. On 26 August came owner-only keys that no admin bypass reaches, after a canary meant for one packer would have routed UPS for the entire floor [21].
 
@@ -43,7 +43,7 @@ That night I added roles: seven of them, from owner to receiver, held additively
 
 ### Build, not stay on a cheaper Clerk
 
-Dropping the add-on would have kept Clerk at $25, but it required dissolving the organization: the same decoupling work as building my own. The plan put it as doing that work "once or twice" [5]. Building also ended a vendor dependency: "Clerk being down means the floor cannot log in" [5].
+Dropping the add-on would have kept Clerk at $25, but it required dissolving the organisation: the same decoupling work as building my own. The plan put it as doing that work "once or twice" [5]. Building also ended a vendor dependency: "Clerk being down means the floor cannot log in" [5].
 
 ### Migrate at the sign-in box, not by forced reset
 
@@ -51,7 +51,7 @@ Clerk password hashes were not exportable without a support request [5], so ever
 
 ### Default-deny without moving anyone
 
-On 28 August, 38 action keys lost their default and only 6 default-on views stayed. Before the deploy I measured 274 (user, key) pairs that resolved true on nothing but the default; role grants absorbed 18 and the other 256 were written as explicit grants, so the flip changed what the next account would get, not what anyone working that day could do [22]. A route census the same day found 52 write routes with no gate, where my hand count had found 16; every write route now has to name a gate or a reason, and a test enforces it [24].
+On 28 August, 38 action keys lost their default and only 6 default-on views stayed. Before the deploy I measured 274 (user, key) pairs that resolved true on nothing but the default; role grants absorbed 18 and the other 256 were written as explicit grants, so the flip changed what the next account would get, not what anyone working that day could do [22]. A route census the same day found 52 write routes with no gate, where my hand count had found 16; from then on every write route had to name a gate or a reason, and a test enforced it [24].
 
 ## What broke
 
@@ -61,9 +61,9 @@ On 28 August, 38 action keys lost their default and only 6 default-on views stay
 
 ## The 1 September audits
 
-A security audit that day produced numbered findings. Finding #1 was an account-takeover chain through setup links that could reach owner accounts; a setup link now works only for an account that has never held a password, and an admin reset emails the person a code [26]. Finding #5: enrolling a second factor did not protect any business route, because sign-in minted a full session from the password alone. Now an enrolled person must prove the second factor first [27].
+A security audit that day produced numbered findings. Finding #1 was an account-takeover chain through setup links that could reach owner accounts; from then on a setup link worked only for an account that had never held a password, and an admin reset emailed the person a code [26]. Finding #5: enrolling a second factor did not protect any business route, because sign-in minted a full session from the password alone. From then on an enrolled person had to prove the second factor first [27].
 
-The read-only ops audit that afternoon applied nothing in its first phase [28]. Two of its findings bear on security. Sentry, the error tracker, had been dark since 20 August, so no capture path was reporting [28]. And the deploy gate's overrides left out the secret scan, so a leaked credential would turn a run red while Railway still deployed [28]. That was deliberate until the scan had a run history; I had only added it on 28 August, after a one-off scan of 5,451 commits found 22 hits, 2 of them real and both already dead [29]. On 1 September I folded it into the security job, so a finding now holds the deploy as well as the merge [29].
+The read-only audit of the operational surface that afternoon ([chapter 15](../running-it/)) applied nothing in its first phase [28]. One finding bore on security: the deploy gate's overrides left out the secret scan, so a leaked credential would turn a run red while Railway still deployed [28]. That was deliberate until the scan had a run history; I had only added it on 28 August, after a one-off scan of 5,451 commits found 22 hits, 2 of them real and both already dead [29]. On 1 September I folded it into the security job, so from then on a finding held the deploy as well as the merge [29].
 
 ## What it measured
 
@@ -84,6 +84,8 @@ The read-only ops audit that afternoon applied nothing in its first phase [28]. 
 - Count denials from day one and put the number on a dashboard. Zero was the signal, and I only read it in August.
 - Ship roles before the catalogue. 71 checkboxes per person produced 18 admins [15].
 - Run a secret scanner from the first commit, not the 28 August one.
+
+The same permission keys decided what an AI client could do: [chapter 14](../the-ai-agent-and-mcp/).
 
 ## Sources
 
