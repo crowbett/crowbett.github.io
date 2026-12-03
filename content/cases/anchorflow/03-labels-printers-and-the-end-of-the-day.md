@@ -8,10 +8,10 @@ figure: The five places AnchorFlow bought a label, from earliest in an order's l
 
 - **Problem.** On ShippingEasy, the company's shipping software before AnchorFlow, the label (the postage bought to ship an order) printed before anyone knew what was on the shelf, and by my account labels misprinted [1].
 - **What I built.** Label buying moved later, step by step, to the pack station where orders were boxed [2]; a Go agent on each station's PC printed it [25]; one person closed each day's USPS mail in one run [23].
-- **Key decision.** No label before the pack station, because "Label creation is a money-spending, hard-to-reverse action" [2]. It reversed my own 25 March path that bought a label on the last scan of the picker, who pulled items off shelves [14].
+- **Key decision.** No label before the pack station, because "Label creation is a money-spending, hard-to-reverse action" [2]. It reversed my own 25 March path that bought a label when the picker scanned an order's last item [14].
 - **Result.** From 30 June to 14 September the USPS closes filed 765 SCAN forms, the carrier's end-of-day manifests, covering 119,180 labels [3]; in August, 48,242 of 48,314 USPS labels rode a real SCAN form [39].
 
-On ShippingEasy the label came first. It printed with the packing slip before anyone knew whether the items were on the shelf. In AnchorFlow I moved the purchase later, a step at a time, until the product doc could state the rule: "Labels never print before the pack station" [2]. A small Go agent on each pack station's PC put the label on paper, and at the end of the day one person closed out the USPS mail. From 30 June to 14 September the USPS closes filed 765 SCAN forms (the carrier's end-of-day manifest) covering 119,180 labels [3].
+On ShippingEasy the label came first. It printed with the packing slip before anyone knew whether the items were on the shelf. In AnchorFlow I moved the purchase later, a step at a time, until the product doc could state the rule: "Labels never print before the pack station" [2]. A small Go agent on each pack station's PC put the label on paper. At the end of the day one person closed out the USPS mail and printed the SCAN forms (the carrier's end-of-day manifest) handed to the driver [21][23].
 
 ## Milestones
 
@@ -43,13 +43,13 @@ Then the moment moved later:
 - **24 February.** Finishing a cart stopped buying labels. The cart went to the pack station, where the packer scanned each tote (the container on the cart holding one order) and bought its label [10].
 - **3 March.** "Orders now import without auto-shipping" [11], before the warehouse went live on 18 March [12].
 - **11 April.** The picker's last scan stopped buying labels: "Labels are ONLY created at the pack station, never during picking" [13]. On 25 March I had formalised that very path, "picker scans last item → auto-buy label", so this reversed my own decision [14].
-- **10 June.** Serial Pack: the label was bought when the packer presses Enter on the one order in their hands [15].
+- **10 June.** Serial Pack: the label was bought when the packer pressed Enter on the one order in their hands [15].
 
 ::figure
 
 The product doc gives the reason: "Label creation is a money-spending, hard-to-reverse action" [2]. My own line in the serial-pack plan was blunter: "pre-batched would also limit our skepticism against ourselves". A pre-bought stack asks packers to trust a decision made minutes ago that they can't question. The plan also found why labels came out of order: "nothing orders BETWEEN bursts", which one label per Enter "dissolves … by construction" [16].
 
-The first serial print was slow ([chapter 2](../picking-and-packing/) has the number). By September a ground label on the one-call path (the label bought in a single carrier call, at the rate pinned earlier) took a median 1.65 s from commit to stored label, measured on production [17].
+The first serial print was slow ([chapter 2](../picking-and-packing/) has the number). By September a ground label on the one-call path (the label bought in a single carrier call, at the rate pinned earlier) took a median 1.65 s from commit to stored label, measured on the live system [17].
 
 Bulk printing never went away: an admin could still stage a run and print it at once [18]. The rule the code enforced was "never before the pack station". "Only on Enter" held for serial packing alone.
 

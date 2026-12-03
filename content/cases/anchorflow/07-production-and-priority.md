@@ -12,17 +12,9 @@ figure: Order arrivals by weekday and hour, Chicago time; the dark column on the
 - **Key decision.** On 3 July I deleted the automatic reconciler, which pushed deficits (units still needed) to production itself, and made priority operator-driven: a person decided what to rush [24]. That gave up automatic pushes after the deficit number had oscillated for weeks [22].
 - **Result.** After I removed the netter, a June rule that held back units, the share of units never sent to production fell from 8.2% to 1.1% [30]. July was also a slow month, so the fall is not the fix alone [1].
 
-Production was the department that made the company's clothes, in-house and after the order arrived. Most of the company's orders, though, were supplement subscriptions that renewed in the midnight hour: 213,739 of the 395,650 orders that arrived between 18 March and 8 October 2026 came in between 00:00 and 00:59 Chicago time [2]. By my account, the two people in production worked out every morning, by hand, what had come in overnight and which shirts it needed [1].
+Every morning, by my account, the two people in production sat down with what had come in overnight and worked out by hand which shirts it needed [1]. Production made the company's clothes in-house, after the order arrived, and overnight was when the orders came: most were supplement subscriptions that renewed in the midnight hour, and 213,739 of the 395,650 orders that arrived between 18 March and 8 October 2026 came in between 00:00 and 00:59 Chicago time [2].
 
 From late May a job at 00:05 did that work instead. Every night AnchorFlow pushed the midnight roster to the production system, the separate software production worked from: every unshipped line from the day before, for production to make [3]. From 22 May it recorded exactly what it had asked for [6]. Its worst stretch was my own doing: from 10 June to 3 July, a rule I added to the roster held back units that should have gone to production [29][24].
-
-::figure
-
-Each row is a weekday and each column an hour. The busiest cell is Thursday's midnight hour, 31,510 orders between 18 March and 8 October, out of 395,650 in all [2].
-
-::figure clock
-
-Side by side, the two clocks barely overlap. 54.0% of orders arrived in the midnight hour [2], while the floor, the warehouse team that picked, packed and shipped the orders, bought 299,762 of its 319,584 labels (shipping labels bought from a carrier, which pay the postage) between 07:00 and 15:59, and the busiest hour for labels was 08:00, with 16.8% of them [33].
 
 ## Milestones
 
@@ -47,6 +39,14 @@ The make-list reached production as a 15-column CSV that an operator uploaded in
 
 ## The midnight roster
 
+::figure
+
+Each row is a weekday and each column an hour. The busiest cell is Thursday's midnight hour, 31,510 orders between 18 March and 8 October, out of 395,650 in all [2].
+
+::figure clock
+
+Side by side, the two clocks barely overlap. 54.0% of orders arrived in the midnight hour [2], while the floor (the warehouse team) bought 299,762 of its 319,584 labels between 07:00 and 15:59, and the busiest hour for labels was 08:00, with 16.8% of them [33].
+
 The roster's code landed late on 19 May, and by 21 May it was firing every night [3][7]. At 00:05 Chicago it pulled every unshipped order line for the previous day, the full intake rather than a deficit calculation, and posted it to production as JSON in place of the CSV upload [3]. It was one day wide: a line was offered to production exactly once, on the day after its order date, and nothing offered it again [5]. That made it a timestamp of exactly what came in and exactly what apparel had to be made.
 
 After each successful push the roster minted one `order_units` row per unit, as proof that the ask landed [6]. On 21 May the roster fired twice in one night, and production mirrored 2,744 order lines twice [7].
@@ -59,7 +59,7 @@ Priority was the workflow for missing apparel units: orders already waiting on a
 
 1. **A wall** (13 April). I ported the priority wall of the alpha, the small app I built on ShippingEasy's API in December 2025, the screen that had convinced management ([chapter 1](../from-a-dashboard-to-a-system/)) [9]. On 24 April I deleted it, because production's job list now showed the whole pipeline: "The priority wall existed only because we lacked that visibility" [10].
 2. **An export and a button** (24 and 28 April). AnchorFlow computed the deficit, demand minus inventory minus what was already in the pipeline, and showed it on screen [10]. A Push to Production button replaced the CSV download [11].
-3. **A machine reconciler** (11 May). A worker computed deficits and pushed them into production's priority queue itself [12]: every 60 seconds as first built, then that same night once a day at midnight, as production was used to, then every 60 seconds again from 19 May [12][13]. Its mirror table logged 4,057 pushes, and 3,310 of them ended cancelled [14].
+3. **A machine reconciler** (11 May). A worker computed deficits and pushed them into production's priority queue itself [12]: every 60 seconds as first built; that same night, once a day at midnight, the cadence production was used to; and from 19 May every 60 seconds again [12][13]. Its mirror table logged 4,057 pushes, and 3,310 of them ended cancelled [14].
 4. **A production-blind manual pusher** (3 July). An admin reviewed open apparel demand and pushed it, and a ledger keyed on the order line meant a daily re-run never pushed the same line twice [15]. It carried 418 units in July and 47 in August [16].
 5. **The Bridge** (21 July). A read-only needs compute over local mirrors of production's state [17]: deficit = demand − on hand − in flight − pending priority [18]. A person pressed Compute, then pushed. Until 10 August its make-list was a CSV that someone retyped into the priority queue; from then it pushed directly, sending the deficit allocated oldest order first, never the raw demand [19].
 
@@ -73,7 +73,7 @@ The double fire forced a choice about the roster's bookmark, the date it had las
 
 ### Take the machine out of priority
 
-By July the deficit number had oscillated for weeks, partly because hand pushes made straight to production were recorded nowhere the engines read [22]. The alternative I built on 2 July was a SKU-level engine behind a flag, on the argument that per-order keys slip whenever an interchangeable unit ships to a neighbouring order [23]. On 3 July I chose neither: I deleted the automatic reconciler along with the roster's netter, 2,158 lines, and made priority operator-driven: a person decided what to rush [24].
+By July the deficit number had oscillated for weeks, partly because hand pushes made straight to production were recorded nowhere the engines read [22]. The alternative I built on 2 July was a SKU-level engine behind a flag, on the argument that per-order keys slip whenever an interchangeable unit ships to a neighbouring order [23]. On 3 July I kept neither the reconciler nor the new engine: I deleted the automatic reconciler along with the roster's netter, 2,158 lines, and made priority operator-driven: a person decided what to rush [24].
 
 ### Deal mystery tees into colours
 
@@ -85,9 +85,11 @@ On 1 September the roster began dealing each mystery line round-robin across rea
 
 **Symptom.** Units went missing. By my account, "I was SO confused where all of our units were and why we were missing so much" [1]. Orders waited on shirts production had never been asked to make.
 
-**Diagnosis.** On 10 June I had added on-hand netting to the roster [29]. Agreed with production, it subtracted shelf stock from the night's demand: each order's own allocations first, then the SKU's free pool, on hand minus allocated, greedily in roster order. A netted line was "neither pushed nor minted" [29], so production never heard of it. The commit that deleted it says it "over-credited and stranded units for ~2 weeks" [24]. My reading of the code now: it read the free pool every night but never reserved what it credited, so the same shelf units could excuse a new night's orders while the orders they had excused the night before still waited [29]. And because the roster was one day wide [5], a line it netted was never offered again.
+**Diagnosis.** The netter credited shelf stock without reserving it. On 10 June I had added on-hand netting to the roster [29]. My reading of the code now: it read the free pool every night but never reserved what it credited, so the same shelf units could excuse a new night's orders while the orders they had excused the night before still waited [29]. The commit that deleted it says it "over-credited and stranded units for ~2 weeks" [24].
 
-For units still unshipped at their roster, in SKUs production made, the share never sent to production was 6.2% for order dates 05-25 to 06-09, 8.2% while the netter ran, and 1.1% from 07-02 to 08-09 [30]. Units never sent and then shipped more than four days after the order ran 36 to 64 a day from 06-04 to 06-09, 126 on 06-10, and 143 to 195 a day from 06-16 to 06-30 [30]. It is a proxy: lines pushed later as priority also mint, which lowers the never-sent share.
+The mechanics made it worse. Agreed with production, the netter subtracted shelf stock from the night's demand: each order's own allocations first, then the SKU's free pool, on hand minus allocated, greedily in roster order. A netted line was "neither pushed nor minted" [29], so production never heard of it. And because the roster was one day wide [5], a line it netted was never offered again.
+
+For units still unshipped at their roster, in SKUs production made, the share never sent to production was 6.2% for order dates 05-25 to 06-09, 8.2% while the netter ran, and 1.1% from 07-02 to 08-09 [30]. Units never sent and then shipped more than four days late rose from 36 to 64 a day before the netter to 143 to 195 a day in late June [30]. It is a proxy: lines pushed later as priority also mint, which lowers the never-sent share.
 
 **Fix.** On the night of 1 July, 520 units sat pending in production's priority queue from pushes made by hand [22]. On 3 July I deleted the netter, and the roster went back to sending "the full un-netted book" [24]. On 10 July the priority deficit still read 1,160 units, or 1,048 once units already pushed were credited by SKU [31]. I remember it as around 1,000 priority units [1]. July was also a slow month, so production and the floor caught up [1]; the fall to 1.1% [30] is not the fix alone.
 

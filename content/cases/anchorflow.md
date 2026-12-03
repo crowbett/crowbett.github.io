@@ -8,7 +8,7 @@ stack: Go, Chi, PostgreSQL 18, Redis, Next.js, TypeScript, Shopify, WooCommerce,
 status: Labelled the floor's orders from 2026-03-18 to 2026-09-15; I left the company on 2026-09-08
 order: 1
 figure-milestones: The project's phases and milestones, from the alpha in December 2025 to the last AnchorFlow label on 15 September 2026, each with the chapter that tells it.
-figure-labels: Every label the floor bought in AnchorFlow, added up day by day from the first on 23 March to the last on 15 September; each dot is the total at a month's end.
+figure-labels: Every label the floor bought in AnchorFlow, added up day by day by when it was labelled, from 23 March to the last on 15 September; each dot is the total at a month's end.
 figure: The company on one system: each department, the screens it used, and what flowed in and out.
 ---
 ::brief
@@ -34,10 +34,10 @@ Each line below is my account of how the department worked on ShippingEasy, pair
 
 - **Fulfilment** (my department). Batches were assigned by hand, and I put bin locations on packing slips "so we kind of had a chance". Labels were printed before anyone knew whether the items were on the shelf. Afterwards, pickers scanned QR codes on phones and iPads [1], and a label was bought only at the pack station, once the order was in hand [7].
 - **Production**. Every morning someone exported an unshipped-products report and parsed it in Excel to decide which apparel to make. From late May a job at 00:05 pushed the night's full demand to production, replacing the daily CSV upload into the production system [8].
-- **Priority**. An order missing a unit got a sticky note with the SKU written on it, and a Google Sheet listed what production had to rush. Afterwards, priority became a ledger that never pushed the same order line twice [24], and then the Bridge, which netted demand against stock and work already in progress [25].
+- **Priority**. An order missing a unit got a sticky note with the SKU written on it, and a Google Sheet listed what production had to rush. Afterwards, priority went through several designs, among them a ledger that never pushed the same order line twice [24] and, last, the Bridge, which netted demand against stock and work already in progress [25].
 - **Customer service**. CS created manual orders in ShippingEasy, and once a manual label was printed that unit became a priority. In AnchorFlow they used its own manual-order form, which pushed the order to the store [9].
 - **Inventory**. "How many of this are in the queue?" meant exporting a CSV, pasting it into Excel and building a pivot table for one product, about five minutes each time, by my count [1]. An unshipped-units-by-SKU report answered it for every product at once [10].
-- **Management** relied on me to pull ShippingEasy reports. Exports longer than about two weeks could take around 30 minutes, by my account [1]. The year-to-date shipped-products report in AnchorFlow went from 5,292 ms to 87 ms once it was precomputed, measured on production [11]. Managers also got the Daily, a 06:00 report on what had happened yesterday and what could ship today [12], and a Slack agent they could ask: 328 questions from people in July and 273 in August [13].
+- **Management** relied on me to pull ShippingEasy reports. Exports longer than about two weeks could take around 30 minutes, by my account [1]. The year-to-date shipped-products report in AnchorFlow went from 5,292 ms to 87 ms once it was precomputed, measured on the live system [11]. Managers also got the Daily, a 06:00 weekday report on what had happened yesterday and what could ship today [12], and a Slack agent they could ask: 328 questions from people in July and 273 in August [13].
 
 ## By the numbers
 
@@ -51,13 +51,13 @@ Measured on the final production database, whose dump ran to 8 October 2026; eac
 | postage bought through it | $2,164,335 [15] |
 | orders labelled on the median weekday, April to August | 2,762 [16] |
 | orders labelled on the busiest day, 4 May | 5,615 [16] |
-| of orders received 18 March to 8 October, arrived in the midnight hour | 54.0% [17] |
+| orders received 18 March to 8 October that arrived in the midnight hour | 54.0% [17] |
 | median order to label for stock-only orders, by month, placed 20 May to 10 September | 9.4–10.6 h [18] |
 | share of labels on Priority Mail, April to July | 9.0% → 0.2% [27] |
-| stores: 11 on Shopify, 1 on WooCommerce | 12 [19] |
+| stores (11 Shopify, 1 WooCommerce) | 12 [19] |
 | days with a commit, first commit to my last day | 175 of 225 [20] |
 
-Most of the company's orders were supplement subscriptions that renewed just after midnight. 213,739 of the 395,650 orders received by the final dump arrived between 00:00 and 00:59 [17], and in a separate count over every order in the database, 96.0% of those placed in that hour carried a subscription tag [26]. That one fact shaped the whole system: a midnight roster of exactly what had come in and what apparel had to be made, a morning wave on the floor, and a day measured in hours from order to label.
+Most of the company's orders were supplement subscriptions that renewed just after midnight. 213,739 of the 395,650 orders received by the final dump arrived between 00:00 and 00:59 [17]. Counted instead by placement time, over every not-deleted order to the final dump, 207,347 of the 216,032 orders placed 00:00–00:59 Chicago time (96.0%) carried a subscription tag [26]. That one fact shaped the whole system: a midnight roster of exactly what had come in and what apparel had to be made, a morning wave on the floor, and a day measured in hours from order to label.
 
 By my account about 14 pickers and packers, about 10 people in customer service, 8 to 10 managers and 2 in production used it [1].
 
@@ -90,10 +90,10 @@ The map shows the five phases of the project and where each milestone falls; the
 | 2026-05 | Orders labelled outside AnchorFlow fall to 55 for the month, from 16,660 in April [6] |
 | 2026-05-21 | The midnight roster fires every night at 00:05, replacing the morning upload [8] |
 | 2026-06-10 | Serial Pack Mode: the label is bought only when the packer presses Enter [29] |
-| 2026-07-15 | The Daily ships, and labels are rated on the box the packer picked [30][31] |
-| 2026-07-21 | The Bridge: production's rush list computed from demand, stock and work in progress [32] |
+| 2026-07-15 | The Daily ships, and labels are rated on the box the packer picked [12][30] |
+| 2026-07-21 | The Bridge: production's rush list computed from demand, stock and work in progress [25] |
 | 2026-08-25 | Clerk is removed; sign-in runs on my own auth [21] |
-| 2026-08-31 | Production moves to Postgres 18 [33] |
+| 2026-08-31 | The production database moves to Postgres 18 [31] |
 | 2026-09-01 | A read-only audit of the operational surface [22] |
 | 2026-09-08 | My last day at the company [20] |
 | 2026-09-09 | I write the handoff the next morning [23] |
@@ -114,11 +114,11 @@ The warehouse, the company and the code each had their own words. This is what e
 - **Production.** The department that made the company's clothes in-house, after the orders arrived.
 - **The production system.** The separate software production worked from. AnchorFlow sent it what to make.
 - **The midnight roster.** The job that ran at 00:05 every night and sent production every order line that came in the day before.
-- **Priority** (not Priority Mail). An order that was waiting on a piece of clothing production had not made yet. The priority list was the units production had to rush. It began as sticky notes and a Google Sheet, became a wall, then a ledger, then the Bridge.
+- **Priority** (not Priority Mail). An order that was waiting on a piece of clothing production had not made yet. The priority list was the units production had to rush. It began as sticky notes and a Google Sheet, then went through five designs: a wall, an export and a button, a machine reconciler, a manual pusher with a ledger, and the Bridge.
 - **Deficit.** The units still needed: demand, minus stock on hand, minus units already being made.
 - **The Bridge.** The console, from July 2026, that computed the deficit and sent production its rush list.
 - **The wall.** A TV on the warehouse wall showing the floor's live numbers.
-- **The Daily.** A report posted to Slack at 06:00 every morning: what happened yesterday and what could ship today.
+- **The Daily.** A report posted to Slack at 06:00 on weekdays: what happened yesterday and what could ship today.
 - **The Slack agent.** An AI assistant in Slack that answered managers' questions from the database.
 - **MCP.** Model Context Protocol, a standard way to give an AI model tools. AnchorFlow's MCP server let a manager's own Claude read the data with that manager's permissions.
 - **ShippingEasy.** The shipping software the company ran on before AnchorFlow.
@@ -175,14 +175,12 @@ I built it with Claude Code as my pair programmer throughout. I chose the proble
 22. `anchorflow` e23e15a4e docs/audits/2026-09-01-ops-surface-audit.md — the read-only ops-surface audit, 2026-09-01
 23. `anchorflow` docs/HANDOFF.md@4460c5f9e — the handoff, "Last verified: 2026-09-09"
 24. `anchorflow` 02cc27598 — the manual priority pusher and its `priority_sends` ledger, deduplicated per order line, 2026-07-03
-25. `anchorflow` 3f9931eb0 — the needs compute behind the Bridge, 2026-07-21
+25. `anchorflow` 3f9931eb0, dd59e8abf — the needs compute over production's in-flight work behind the Bridge, and the Bridge console, 2026-07-21
 26. `anchorflow` final production database, aggregate query — of the 216,032 orders placed 00:00–00:59 Chicago time, 207,347 (96.0%) carried a subscription tag; every not-deleted order to the final dump of 2026-10-08, measured 2026-12-02
 27. `anchorflow` final production database, aggregate export of labels by month and service — `usps_priority_mail` share of labels: March 2026 33 of 2,289 (1.4%); April 4,927 of 54,928 (9.0%), average $18.06 against $7.77 for `usps_ground_advantage`; May 2,562 (3.7%); June 388 (0.6%); July 123 of 61,409 (0.2%); August 407 of 48,831 (0.8%), average $32.72; measured 2026-12-02
-28. Estimate, not a measurement: (4,927 − 123) Priority labels × ($18.06 − $7.77) is about $49k a month, assuming each could have gone Ground Advantage; inputs from item 28
+28. Estimate, not a measurement: (4,927 − 123) Priority labels × ($18.06 − $7.77) is about $49k a month, assuming each could have gone Ground Advantage; inputs from item 27
 29. `anchorflow` ba8a1c294 docs/plans/2026-06-10-serial-pack-mode.md — Serial Pack Mode: "the label does not exist until the packer commits", 2026-06-10
-30. `anchorflow` 9486cf4ce — the Daily, a 06:00 morning report, 2026-07-15
-31. `anchorflow` e60c5f1fe — labels rated and bought on the box the packer picked, 2026-07-15
-32. `anchorflow` 3f9931eb0, dd59e8abf — needs compute over production's in-flight work, and the Bridge console, 2026-07-21
-33. `anchorflow` docs/stack-roadmap-2026-08-28.md:66-67@4460c5f9e — production moved to Postgres 18.6 by dump and restore, 2026-08-31
+30. `anchorflow` e60c5f1fe — labels rated and bought on the box the packer picked, 2026-07-15
+31. `anchorflow` docs/stack-roadmap-2026-08-28.md:66-67@4460c5f9e — production moved to Postgres 18.6 by dump and restore, 2026-08-31
 
 Source is private; available on request.

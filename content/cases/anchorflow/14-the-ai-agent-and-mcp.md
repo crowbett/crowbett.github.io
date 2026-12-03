@@ -7,13 +7,13 @@ figure: Two doors into the same MCP tools, a manager's own Claude signed in over
 ::brief
 
 - **Problem.** By my account, every number a manager wanted went through me and an export from ShippingEasy, the shipping software the company ran on before AnchorFlow [1].
-- **What I built.** A Slack agent, an AI assistant in Slack that answered managers' questions from the database [8], and an MCP server, which let a manager's own Claude read the data, whose 61 tools each carried the permission the app already enforced [2].
+- **What I built.** A Slack agent, an AI assistant in Slack that answered managers' questions from the database [8], and an MCP server that let a manager's own Claude read the data, with each of its 61 tools carrying the permission the app already enforced [2].
 - **Key decision.** A number has to come from a tool: from 28 July every figure of 100 or more was checked against the bytes the model read [19]. The price: a failing answer got one corrective round, then shipped stamped for review [19].
 - **Result.** People asked the Slack agent 328 questions in July and 273 in August [3]. At handoff (9 September, the notes I left for whoever ran AnchorFlow next), all 61 tools carried a permission key [2].
 
-By the end, a manager could ask a Slack agent in plain English, or connect their own Claude to AnchorFlow, which reached 61 MCP tools (Model Context Protocol, the standard way to hand a model a set of tools), each tied to the permission the app already enforced for that data [2]. The Slack agent used a fixed set of the same tools [11]. People asked the Slack agent 328 questions in July and 273 in August [3].
+One answer from the Slack agent, an AI assistant in Slack that answered managers' questions from the database, listed out-of-stock rows correctly, the largest 1,646 units, and then wrote "over 4,000 blocked units apiece". No tool had returned 4,000 [19]. This chapter is built around the rule that answer broke, easy to state and hard to hold: a number in an answer has to come from a tool call.
 
-By my account the managers loved the MCP and the Slack bot: they "stared and questioned and used the data for hours" [1]. What made that safe was one rule, easy to state and hard to hold: a number in an answer has to come from a tool call.
+By the end, a manager could ask the Slack agent in plain English, or connect their own Claude to AnchorFlow, which reached 61 MCP tools (Model Context Protocol, the standard way to hand a model a set of tools), each tied to the permission the app already enforced for that data [2]. The Slack agent used a fixed set of the same tools [11], and people asked it 328 questions in July and 273 in August [3]. By my account the managers loved the MCP connection and the Slack agent: they "stared and questioned and used the data for hours" [1].
 
 ::figure
 
@@ -40,9 +40,9 @@ Letting a model read the floor's data (the floor being the warehouse team that p
 
 ## The Slack agent
 
-I built the agent on 8 July. The first commit gave Slack a way in, with a fast path that answered a bare order number without any model and a pilot allowlist that admitted nobody when it is empty [7]. The second commit was the agent: a bounded tool-use loop on a Claude model, `claude-sonnet-5`, over the read-only MCP tools, called in-process through the same checks as HTTP. Every question and its tool calls went into an audit table [8].
+I built the agent on 8 July. The first commit gave Slack a way in, with a fast path that answered a bare order number without any model and a pilot allowlist that admitted nobody when it was empty [7]. The second commit was the agent: a bounded tool-use loop on a Claude model, `claude-sonnet-5`, over the read-only MCP tools, called in-process through the same checks as HTTP. Every question and its tool calls went into an audit table [8].
 
-That evening I widened its tools from 10 to 25 and ran an effort sweep. Low effort held the eval (a set of test questions whose answers were already known) at 5.31 s, high took 9.59 s, and medium failed it, 28 of 29. Low shipped, passing 33 of 33 at 5.7 s on average [9]. The next day I fixed five correctness bugs before ten people got access. One was a low-stock tool that flagged full shelves as low; the fix cut its result from 5,292 rows to 1,239 [10].
+That evening I widened its tools from 10 to 25 and tried three reasoning-effort settings against the eval (a set of test questions whose answers were already known). Medium failed it, 28 of 29; low took 5.31 s and high 9.59 s. Low shipped, passing 33 of 33 at 5.7 s on average [9]. The next day I fixed five correctness bugs before ten people got access. One was a low-stock tool that flagged full shelves as low; the fix cut its result from 5,292 rows to 1,239 [10].
 
 People asked 328 questions in July and 273 in August. Fewer came in August, and each took more work: the agent dispatched 382 tool calls for people's questions in July and 860 in August. The busiest weeks were the week of 6 July, with 131 questions, and the week of 17 August, with 133 [3].
 
@@ -65,11 +65,11 @@ Permissions were resolved on every request and never stored on the grant, becaus
 
 ### A number has to come from a tool
 
-The commit names "the one defect class that erodes trust permanently: a confidently wrong number" [19]. From the first day, the receipts under an answer were rendered from the calls actually made [8]. That was not enough. One live answer rendered out-of-stock rows correctly, the largest 1,646 units, and then wrote "over 4,000 blocked units apiece". No tool had returned 4,000 [19].
+The commit names "the one defect class that erodes trust permanently: a confidently wrong number" [19]. From the first day, the receipts under an answer were rendered from the calls actually made [8]. That was not enough: the "over 4,000" answer above rendered its rows correctly and still wrote a number no tool had returned [19].
 
 On 28 July I added a check: every figure of 100 or more in an answer was compared with the exact bytes the model read, allowing verbatim matches, two-term arithmetic, percentages and numbers the asker supplied. A failing answer got one corrective round, then shipped stamped for review. I also began storing each tool result, because replaying one session's recorded filter later returned 124 where the answer had said 115. Without the stored bytes, "the agent was wrong" and "the world changed" looked the same [19].
 
-The check itself is short: every number in the answer that is not a year, and not below the floor, has to be found among, or derived from, the numbers in the tool results the model read and the asker's own text, or it is returned as ungrounded [33].
+The check itself is short: every number in the answer that is not a year, and not below 100, has to be found among, or derived from, the numbers in the tool results the model read and the asker's own text, or it is returned as ungrounded [33].
 
 ```go
 func ungroundedFigures(answer string, results []string, askerText string) []string {
@@ -102,7 +102,7 @@ Two looser rules were rejected, both pinned by tests: an unbounded percentage ru
 
 ### The eval is the deploy gate, graded by another model
 
-The eval harness asked a golden set of questions whose answers came from independent SQL, and checked which tools were called, the exact numbers, and a judge's verdict [8]. The bar was 100% on numeric, trap, floor, lookup and conversation questions, and at least 95% on the judge-graded ones [20]. On 10 July I found the judge ran on the same model that wrote the answers, and a single sample was the deploy gate. It moved to an Opus model, gave its reason before its verdict, and took a majority of three votes; the final run passed 60 of 60 with zero split votes [21]. On 13 July six current-state questions got small tolerance bands, because a live count could move between reads (3920 against 3919): "a flappy gate is worse than none" [22].
+The eval harness asked a golden set of questions whose answers came from independent SQL, and checked which tools were called, the exact numbers, and a judge's verdict [8]. The bar was 100% on numeric, trap, state-of-the-floor, lookup and conversation questions, and at least 95% on the judge-graded ones [20]. On 10 July I found the judge ran on the same model that wrote the answers, and a single sample was the deploy gate. It moved to an Opus model, gave its reason before its verdict, and took a majority of three votes; the final run passed 60 of 60 with zero split votes [21]. On 13 July six current-state questions got small tolerance bands, because a live count could move between reads (3920 against 3919): "a flappy gate is worse than none" [22].
 
 A failing run held the backend deploy [23]. The harness ran 10,111 eval questions in July and 5,242 in August [3]. On 11 August it failed twice on a routing miss after three commits that touched no agent or MCP file. I reverted them anyway: "that is an argument, not a measurement, and main is blocking deploys for everyone" [24].
 

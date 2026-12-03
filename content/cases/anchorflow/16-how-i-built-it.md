@@ -8,8 +8,10 @@ figure: The loop every change went around, from my plan to a measurement on prod
 
 - **Problem.** With no engineering team, I had to build a system for a warehouse that was working at the same time, while co-managing it [1]. By my account, the AI model I paired with loved to assume and make things up [1].
 - **What I built.** A loop every change went around, from my plan through review and tests to a measurement on production, and working rules in the root `CLAUDE.md` that grew out of what went wrong [3].
-- **Key decision.** Shipping to production while the floor (the warehouse team and the room they worked in) worked: `main` deployed itself [3]. By my account the start was rough, and fine once I learned to roll out mid-shift [1].
+- **Key decision.** Shipping to production while the floor (the warehouse team) was working: `main` deployed itself [3]. By my account the start was rough, and fine once I learned to roll out mid-shift [1].
 - **Result.** Commits on 175 of the 225 days from the first commit (27 January) to my last day at the company (8 September), in 1,651 distinct clock-hours [2]; Go test functions went from 85 to 5,026 [23].
+
+At 08:18 on 17 March, the day before the warehouse went live on AnchorFlow, a "comprehensive codebase audit" of 33 fixes went to production in one commit. I reverted it at 08:32 and reapplied it at 08:40 [22]. If one of those fixes was wrong, I could only take back all 33.
 
 I built AnchorFlow with Claude Code as my pair programmer throughout, from the first commit on 27 January 2026 to my last day on 8 September. The plan was mine. The code came out of sessions I ran, reviewed and shipped into a warehouse that was working at the same time, and I was co-managing that warehouse while I did it [1]. Counted from git, main has commits on 175 of the 225 days from the first commit to my last day, in 1,651 distinct clock-hours [2].
 
@@ -32,7 +34,7 @@ The result I care most about in this chapter is a sentence, not a number. The fi
 
 ## Before: one alpha and a friend's advice
 
-Before AnchorFlow I had built one thing: the alpha, a small Python app that read ShippingEasy's API (ShippingEasy was the shipping software the company ran on before AnchorFlow), which I rewrote in Go in about two days on a developer friend's advice [1]; [chapter 1](../from-a-dashboard-to-a-system/) tells that part.
+Before AnchorFlow I had built one thing: the alpha, a small Python app that read the API of ShippingEasy, the shipping software the company ran on. On a developer friend's advice I rewrote it in Go in about two days [1]; [chapter 1](../from-a-dashboard-to-a-system/) tells that part.
 
 The plan for AnchorFlow was entirely mine, and I started it before management formally asked me to build anything, by my account [1]. The first commit carried the plan alongside the code: a migration plan listing the problems I wanted gone [4]. There was no engineering team. For most of the project it was me, the model and the floor.
 
@@ -56,7 +58,7 @@ The rules were not there on day one. The first `CLAUDE.md` was a project overvie
 - **2 May.** One rules file became 11, each sitting beside the code it governed: the migrations folder got its own rules, the repository layer its own, and so on [9].
 - **10 June.** A former colleague who had left about a year earlier came back, learned the system and worked under me. I reviewed and merged their pull requests [1]. The repo records the switch: a two-developer onboarding pass, and a review gate on `main` [10]. Their 25 commits landed between 2026-06-10 and 2026-07-15 [11].
 - **15 July.** "Inference is not measurement" became rule #1, and the old first rule moved to #2 [12]. It went to the top because, in my experience, the model loves to assume and make stuff up: it fills a gap with something that sounds right [1]. The rule makes every claim say where it came from: what was run, what was read, and what is a guess [3].
-- **1 September.** The busiest day in the history: 247 commits from 20 distinct Claude Code sessions [14]. They ran in parallel and spread over about 20 hours, with review agents and subagent workflows checking the work, by my account [1].
+- **1 September.** The busiest day in the history: 247 commits from 20 distinct Claude Code sessions [14]. They ran in parallel, with review agents and subagent workflows checking the work, by my account [1].
 
 ## Decisions
 
@@ -66,19 +68,19 @@ The rules were not there on day one. The first `CLAUDE.md` was a project overvie
 
 ### Pushes are checkpoints, not every commit
 
-Rule 5 used to say "one concern per deploy". The commit that changed it on 1 September recorded what that had cost: "693 pushes to main" in August and "$237 in Actions minutes". The rule moved down a level: a commit is one concern, and a push is a batch released at a checkpoint [17]. The same evening the sub-minute CI jobs were folded into one `Gate` job [18].
+Rule 5 used to say "one concern per deploy". On 1 September I moved it down a level: a commit is one concern, and a push is a batch released at a checkpoint. The commit cited August's 693 pushes to main [17]; [chapter 15](../running-it/) counts what they cost. The same evening the sub-minute CI jobs were folded into one `Gate` job [18].
 
 ### Delete what nothing uses, and say how you know
 
-Counted from commit subjects and bodies, I built and later removed 31 features; grouped differently, about 30 [19]. By August each removal carried a count in its commit body. Saved views went with "zero clients, zero rows". The Inngest job layer, a hosted job platform I tried and later removed, "carried exactly one job in prod". And I found I had built three picking engines and deleted the dead one, a duplicate literally named "waves" that no screen called [19].
+Counted from commit subjects and bodies, I built and later removed 31 features (about 30, depending on how they are grouped) [19]. By August each removal carried a count in its commit body. Saved views went with "zero clients, zero rows". The Inngest job layer, a hosted job platform I tried and later removed, "carried exactly one job in prod". And I found I had built three picking engines and deleted the dead one, a duplicate literally named "waves" that no screen called [19].
 
 The paperwork went the same way. On 4 August one commit deleted 89,635 lines: "170 markdown files describing work that shipped months ago" [20]. On 27 August 18 commits stripped narrative comments out of the Go code, package by package [21].
 
 ## What broke
 
-**The audit the day before go-live.** On the morning of 17 March, the day before the warehouse went live on AnchorFlow, a "comprehensive codebase audit" of 33 fixes went to production at 08:18. I reverted it at 08:32 and reapplied it at 08:40 [22]. The record doesn't say which fix broke what. Thirty-three fixes in one commit could only come out together; rule 5 now asks for one concern per commit, so any one can be reverted alone [3].
+**The audit the day before go-live.** The 33-fix audit that opens this chapter was reverted and reapplied within the same morning [22]. The record doesn't say which fix broke what. Thirty-three fixes in one commit could only come out together; rule 5 now asks for one concern per commit, so any one can be reverted alone [3].
 
-**The tests that never ran.** On 27 July I found the testcontainer suite, the tests that ran against a real database in a container, "has never run once" in CI: an unset variable made every test skip, and a skip reports green. I wired it in and made it hold the backend deploy. On 7 August I found the rest: 34 integration call sites across 14 files in the services package "that executed nowhere", covering batch finalize, pack-station resume and receiving. They passed, "337s locally on first measure", and they too gated the deploy, because "a suite that cannot hold a deploy is decorative" [13].
+**The tests that never ran.** On 27 July I found the testcontainer suite, the tests that ran against a real database in a container, "has never run once" in CI: an unset variable made every test skip, and a skip reports green. On 7 August I wired it in to hold the backend deploy, and found the rest: 34 integration call sites across 14 files in the services package "that executed nowhere", covering batch finalize, pack-station resume and receiving. They passed, "337s locally on first measure", and they too gated the deploy, because "a suite that cannot hold a deploy is decorative" [13].
 
 ## What it measured
 
@@ -88,7 +90,7 @@ The paperwork went the same way. On 4 August one commit deleted 89,635 lines: "1
 | distinct clock-hours with a commit | 1,651 [2] |
 | Go test functions, end of January to the handoff | 85 → 5,026 [23] |
 | commits on 1 September, from 20 Claude Code sessions | 247 [14] |
-| features built and later removed | 31, about 30 [19] |
+| features built and later removed | 31 [19] |
 | lines deleted in one docs purge | 89,635 [20] |
 | pushes to `main` in August | 693 [17] |
 
@@ -105,7 +107,7 @@ My last day was 8 September 2026. I wrote the handoff the next morning, 9 Septem
 
 ## Sources
 
-1. My own account, recorded 2026-12-02 — not a measurement. Claude Code used throughout; the plan was mine; Python to Go on a developer friend's advice; co-managing the floor; the model "loves to assume and make stuff up"; 1 September spread over about 20 hours; rough at the start, fine once I learned to roll out mid-shift; a former colleague who had left about a year earlier, whose pull requests I reviewed and merged; what I am proudest of.
+1. My own account, recorded 2026-12-02 — not a measurement. Claude Code used throughout; the plan was mine; Python to Go on a developer friend's advice; co-managing the floor; the model "loves to assume and make stuff up"; rough at the start, fine once I learned to roll out mid-shift; a former colleague who had left about a year earlier, whose pull requests I reviewed and merged; what I am proudest of.
 2. `anchorflow` main history — commits on 175 of the 225 days from 2026-01-27 to 2026-09-08, in 1,651 distinct clock-hours (author time), measured 2026-12-02 by `git log`
 3. `anchorflow` CLAUDE.md@4460c5f9e — "main auto-deploys to production" (line 7); rule 1 "Do NOT present INFERENCE as MEASUREMENT" (13); rule 4 verify before claiming (21); rule 5 one concern per commit, "so any one can be reverted alone" (27); rule 6 DRY-RUN before destructive SQL (30); rule 7 fail loud at boundaries (34)
 4. `anchorflow` e0ca18220 MIGRATION_PLAN.md — first commit, "Labels must print BEFORE picking", 2026-01-27
