@@ -53,7 +53,10 @@
   <div class="sheet">
     <div class="sheet-in">
       <ol class="case-list">{{range $i, $c := .Cases}}
-        <li><a class="case-card" href="/cases/{{$c.Slug}}/"><span class="case-n">{{printf "%02d" (add $i 1)}}</span><span class="case-t">{{$c.Title}}</span><span class="case-s">{{$c.Summary}}</span><span class="case-m">{{$c.Role}} · {{$c.Timeline}}</span></a></li>{{end}}
+        <li><a class="case-card" href="/cases/{{$c.Slug}}/">
+          <span class="case-main"><span class="case-n">Case {{printf "%02d" (add $i 1)}}{{with $c.Chapters}} · {{len .}} chapters{{end}}</span><span class="case-t">{{$c.Title}}</span><span class="case-s">{{$c.Summary}}</span><span class="case-m">{{$c.Role}} · {{$c.Timeline}}</span><span class="case-cta">Start reading</span></span>{{with $c.Chapters}}
+          <span class="case-ch">{{range .}}<span><b>{{printf "%02d" .N}}</b> {{.Title}}</span>{{end}}</span>{{end}}
+        </a></li>{{end}}
       </ol>
     </div>
   </div>

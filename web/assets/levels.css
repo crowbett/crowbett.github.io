@@ -1,7 +1,7 @@
 /* Levels: every byte of a demo binary, one level per open (numbers page and project pages). */
-:root { --k-go: oklch(0.459 0.232 269); --k-rust: oklch(0.467 0.105 157); --k-cpp: oklch(0.530 0.180 35); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) { --k-go: oklch(0.66 0.16 276); --k-rust: oklch(0.66 0.15 156); --k-cpp: oklch(0.64 0.18 37); } }
-:root[data-theme=dark] { --k-go: oklch(0.66 0.16 276); --k-rust: oklch(0.66 0.15 156); --k-cpp: oklch(0.64 0.18 37); }
+:root { --k-go: oklch(0.480 0.175 262); --k-rust: oklch(0.467 0.105 157); --k-cpp: oklch(0.515 0.165 42); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) { --k-go: oklch(0.725 0.135 262); --k-rust: oklch(0.66 0.15 156); --k-cpp: oklch(0.765 0.135 52); } }
+:root[data-theme=dark] { --k-go: oklch(0.725 0.135 262); --k-rust: oklch(0.66 0.15 156); --k-cpp: oklch(0.765 0.135 52); }
 .lv-sec, .lv-sec-head { display: grid; gap: var(--sp-3); }
 .lv-sec-head > * { margin: 0; }
 .lv-sec-head p { max-width: var(--measure); color: var(--text-2); }
