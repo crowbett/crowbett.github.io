@@ -1,0 +1,51 @@
+<svg viewBox="0 0 720 264" role="img" aria-labelledby="fig-labels-printers-and-the-end-of-the-day-t fig-labels-printers-and-the-end-of-the-day-d">
+<title id="fig-labels-printers-and-the-end-of-the-day-t">When the label is born</title>
+<desc id="fig-labels-printers-and-the-end-of-the-day-d">Five places AnchorFlow bought a shipping label, ordered from earliest in an order's life to latest. On order import, from February to March, retired before go-live. At the picker's last scan, from January to April, retired. When a whole cart was done, for a few days in February, retired. At the tote at the pack station, from February, still used. On the packer's Enter with the order in hand, from June, still used. A line before the pack station marks the rule from April: never before the pack station.</desc>
+<defs>
+<marker id="fig-labels-printers-and-the-end-of-the-day-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="f-dim" d="M0 0L8 4L0 8z"/></marker>
+</defs>
+<g>
+<text class="t-dim" x="16" y="22">earlier in the order's life</text>
+<text class="t-dim end" x="698" y="22">later</text>
+<path class="s-dim w-2" d="M16 36H694" marker-end="url(#fig-labels-printers-and-the-end-of-the-day-a)"/>
+</g>
+<g>
+<rect class="f-sunken s-line dash" x="16" y="56" width="124" height="124" rx="10"/>
+<text class="t-head t-dim mid" x="78" y="84">On import</text>
+<text class="t-dim mid" x="78" y="102">order arrives</text>
+<text class="t-mono t-dim mid" x="78" y="134">Feb to Mar</text>
+<text class="t-dim mid" x="78" y="158">retired before</text>
+<text class="t-dim mid" x="78" y="174">go-live</text>
+<rect class="f-sunken s-line dash" x="150" y="56" width="124" height="124" rx="10"/>
+<text class="t-head t-dim mid" x="212" y="84">Picker's last</text>
+<text class="t-head t-dim mid" x="212" y="102">scan</text>
+<text class="t-mono t-dim mid" x="212" y="134">Jan to Apr</text>
+<text class="t-dim mid" x="212" y="158">retired</text>
+<rect class="f-sunken s-line dash" x="284" y="56" width="124" height="124" rx="10"/>
+<text class="t-head t-dim mid" x="346" y="84">Whole cart</text>
+<text class="t-head t-dim mid" x="346" y="102">done</text>
+<text class="t-mono t-dim mid" x="346" y="134">days in Feb</text>
+<text class="t-dim mid" x="346" y="158">retired</text>
+</g>
+<g>
+<rect class="f-acc-tint s-acc" x="440" y="56" width="124" height="124" rx="10"/>
+<text class="t-head mid" x="502" y="84">Tote at the</text>
+<text class="t-head mid" x="502" y="102">pack station</text>
+<text class="t-mono t-acc mid" x="502" y="134">from Feb</text>
+<text class="t-2 mid" x="502" y="158">carts and</text>
+<text class="t-2 mid" x="502" y="174">bulk runs</text>
+<rect class="f-block" x="574" y="56" width="124" height="124" rx="10"/>
+<text class="t-head t-on mid" x="636" y="84">Packer's Enter</text>
+<text class="t-on mid" x="636" y="102">order in hand</text>
+<text class="t-mono t-on mid" x="636" y="134">from Jun</text>
+<text class="t-on mid" x="636" y="158">one order,</text>
+<text class="t-on mid" x="636" y="174">one label</text>
+</g>
+<g>
+<line class="s-acc w-2 dash" x1="424" y1="46" x2="424" y2="208"/>
+<text class="t-dim mid" x="212" y="204">picking side</text>
+<text class="t-dim mid" x="569" y="204">pack station</text>
+<text class="t-acc t-head mid" x="424" y="232">never before the pack station</text>
+<text class="t-dim mid" x="424" y="252">the rule from April</text>
+</g>
+</svg>

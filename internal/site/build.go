@@ -49,6 +49,11 @@ type pageData struct {
 	Path      string // site-absolute, e.g. "/" or "/projects/quorum/"
 	Projects  []Project
 	Project   *Project
+	Cases     []Case // every case study, by order
+	Case      *Case  // a case page: its case; a chapter page: its hub
+	Chapter   *Chapter
+	ChPrev    *chapterLink // a chapter page: the page before (the hub for chapter 1)
+	ChNext    *chapterLink // a chapter page: the page after (none after the last)
 	Year      int
 	LiveCount int
 	Groups    []groupView
@@ -72,6 +77,11 @@ type pagerLink struct {
 	P          *Project
 }
 
+// chapterLink is one previous / next card at the foot of a chapter page.
+type chapterLink struct {
+	Rel, Label, URL, Title string
+}
+
 type groupView struct {
 	Group
 	Projects []Project
@@ -82,10 +92,15 @@ type prepared struct {
 	tmpl     *template.Template
 	base     pageData
 	projects []Project
+	cases    []Case
 }
 
 func prepare(cfg Config) (*prepared, error) {
 	projects, err := LoadProjects(cfg.Src)
+	if err != nil {
+		return nil, err
+	}
+	cases, err := LoadCases(cfg.Src, projects)
 	if err != nil {
 		return nil, err
 	}
@@ -144,6 +159,12 @@ func prepare(cfg Config) (*prepared, error) {
 			b, err := fs.ReadFile(cfg.Src, "web/demos/"+slug+"/tour.js")
 			return err == nil && bytes.Contains(b, []byte("export const share"))
 		},
+		"caseFor": func(slug string) *Case {
+			if i := slices.IndexFunc(cases, func(c Case) bool { return c.Project == slug }); i >= 0 {
+				return &cases[i]
+			}
+			return nil
+		},
 		"bind":    bindNumbers,
 		"figures": figures,
 		"pg": func(rel, label string, p *Project) pagerLink {
@@ -161,7 +182,7 @@ func prepare(cfg Config) (*prepared, error) {
 	}
 	// Home lists projects by group, live demos first within each, then by
 	// order; every page that numbers or walks the projects uses this order.
-	base := pageData{Owner: cfg.Owner, Year: cfg.Now.Year(), Stage: stage, LiveCap: WallCap}
+	base := pageData{Owner: cfg.Owner, Year: cfg.Now.Year(), Stage: stage, LiveCap: WallCap, Cases: cases}
 	base.Arena = slices.ContainsFunc(projects, func(p Project) bool { return p.Slug == "netcode" && p.Live() })
 	for _, g := range Groups {
 		gv := groupView{Group: g}
@@ -197,7 +218,7 @@ func prepare(cfg Config) (*prepared, error) {
 	if len(bins) > 0 {
 		base.Levels = buildLevels(bins, kinds)
 	}
-	return &prepared{tmpl: tmpl, base: base, projects: projects}, nil
+	return &prepared{tmpl: tmpl, base: base, projects: projects, cases: cases}, nil
 }
 
 // Build renders the site into cfg.Out.
@@ -222,13 +243,19 @@ func Build(cfg Config) error {
 			return err
 		}
 	}
+	if err := CheckCases(s.cases); err != nil {
+		return err
+	}
 	if err := os.RemoveAll(cfg.Out); err != nil {
 		return err
 	}
 	tmpl, base, projects := s.tmpl, s.base, s.projects
-	render := func(name, urlPath, title string, p *Project) error {
+	render := func(name, urlPath, title string, p *Project, cs ...*Case) error {
 		d := base
 		d.Title, d.Path, d.Project = title, urlPath, p
+		for _, c := range cs {
+			d.Case = c
+		}
 		if i := slices.IndexFunc(base.Projects, func(q Project) bool { return p != nil && q.Slug == p.Slug }); i >= 0 {
 			n := len(base.Projects)
 			d.Prev, d.Next = &base.Projects[(i+n-1)%n], &base.Projects[(i+1)%n]
@@ -250,6 +277,20 @@ func Build(cfg Config) error {
 	for i := range projects {
 		p := &projects[i]
 		if err := render("project", "/projects/"+p.Slug+"/", p.Title, p); err != nil {
+			return err
+		}
+	}
+	if len(s.cases) > 0 {
+		if err := render("cases", "/cases/", "Case studies", nil); err != nil {
+			return err
+		}
+	}
+	for i := range s.cases {
+		c := &s.cases[i]
+		if err := render("case", "/cases/"+c.Slug+"/", c.Title, nil, c); err != nil {
+			return err
+		}
+		if err := renderChapters(cfg, tmpl, base, c); err != nil {
 			return err
 		}
 	}
@@ -279,7 +320,7 @@ func Build(cfg Config) error {
 	if err := writeFile(filepath.Join(cfg.Out, ".nojekyll"), nil); err != nil {
 		return err
 	}
-	return writeSitemap(cfg, projects, base.LiveCount > 0)
+	return writeSitemap(cfg, projects, s.cases, base.LiveCount > 0)
 }
 
 // writeSearch writes the command palette's index (web/assets/palette.js): every
@@ -437,7 +478,34 @@ func demoSizes(src fs.FS) (map[string]demoSize, error) {
 	return sizes, nil
 }
 
-func writeSitemap(cfg Config, projects []Project, wall bool) error {
+// renderChapters writes each chapter of c at /cases/<case>/<chapter>/, with
+// the hub before chapter 1 and the next chapter after each.
+func renderChapters(cfg Config, tmpl *template.Template, base pageData, c *Case) error {
+	for i := range c.Chapters {
+		ch := &c.Chapters[i]
+		d := base
+		d.Title, d.Path, d.Case, d.Chapter = ch.Title, ch.URL(), c, ch
+		d.Canonical = cfg.Owner.URL + d.Path
+		d.ChPrev = &chapterLink{Rel: "prev", Label: "Overview", URL: "/cases/" + c.Slug + "/", Title: c.Title}
+		if p := c.Chapter(ch.N - 1); p != nil {
+			d.ChPrev = &chapterLink{Rel: "prev", Label: fmt.Sprintf("Chapter %d", p.N), URL: p.URL(), Title: p.Title}
+		}
+		if n := c.Chapter(ch.N + 1); n != nil {
+			d.ChNext = &chapterLink{Rel: "next", Label: fmt.Sprintf("Chapter %d", n.N), URL: n.URL(), Title: n.Title}
+		}
+		var b bytes.Buffer
+		if err := tmpl.ExecuteTemplate(&b, "chapter", d); err != nil {
+			return fmt.Errorf("render %s: %w", d.Path, err)
+		}
+		file := filepath.Join(cfg.Out, filepath.FromSlash(strings.TrimPrefix(d.Path, "/")), "index.html")
+		if err := writeFile(file, b.Bytes()); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func writeSitemap(cfg Config, projects []Project, cases []Case, wall bool) error {
 	var b strings.Builder
 	b.WriteString(`<?xml version="1.0" encoding="UTF-8"?>` + "\n" + `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">` + "\n")
 	urls := []string{"/", "/numbers/"}
@@ -446,6 +514,15 @@ func writeSitemap(cfg Config, projects []Project, wall bool) error {
 	}
 	for _, p := range projects {
 		urls = append(urls, "/projects/"+p.Slug+"/")
+	}
+	if len(cases) > 0 {
+		urls = append(urls, "/cases/")
+	}
+	for _, c := range cases {
+		urls = append(urls, "/cases/"+c.Slug+"/")
+		for _, ch := range c.Chapters {
+			urls = append(urls, ch.URL())
+		}
 	}
 	for _, u := range urls {
 		fmt.Fprintf(&b, "  <url><loc>%s%s</loc></url>\n", cfg.Owner.URL, u)

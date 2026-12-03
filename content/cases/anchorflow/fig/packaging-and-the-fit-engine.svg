@@ -1,0 +1,57 @@
+<svg viewBox="0 0 720 484" role="img" aria-labelledby="fig-packaging-and-the-fit-engine-t fig-packaging-and-the-fit-engine-d">
+<title id="fig-packaging-and-the-fit-engine-t">The packaging decision ladder</title>
+<desc id="fig-packaging-and-the-fit-engine-d">An order walks down four rungs: rules, then the fit engine where every rule is silent, then shape history, and otherwise no suggestion. A dashed rung of fallbacks, added later, sits above the last step. Every answer goes to the pack station, is frozen beside the box the packer picked, and is graded per rung in the agreement report.</desc>
+<defs>
+<marker id="fig-packaging-and-the-fit-engine-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="f-dim" d="M0 0L8 4L0 8z"/></marker>
+</defs>
+<text class="t-dim t-mono" x="30" y="20">an order arrives at the pack station</text>
+<path class="s-dim w-2" d="M110 26V40" marker-end="url(#fig-packaging-and-the-fit-engine-a)"/>
+<g>
+<rect class="f-surface s-line" x="30" y="44" width="360" height="66" rx="10"/>
+<text class="t-head" x="48" y="68">Rules</text>
+<text class="t-2" x="48" y="90">dictated off the floor; speak only</text>
+<text class="t-2" x="48" y="104">when the basket is certain</text>
+<path class="s-dim w-2" d="M110 110V140" marker-end="url(#fig-packaging-and-the-fit-engine-a)"/>
+<text class="t-dim t-mono" x="122" y="130">silent</text>
+<rect class="f-acc-tint s-acc w-2" x="30" y="144" width="360" height="66" rx="10"/>
+<text class="t-head t-acc" x="48" y="168">Fit engine</text>
+<text class="t-2" x="48" y="190">packs the items in three dimensions;</text>
+<text class="t-2" x="48" y="204">live only on slices that passed the bar</text>
+<path class="s-dim w-2" d="M110 210V240" marker-end="url(#fig-packaging-and-the-fit-engine-a)"/>
+<text class="t-dim t-mono" x="122" y="230">silent</text>
+<rect class="f-surface s-line" x="30" y="244" width="360" height="66" rx="10"/>
+<text class="t-head" x="48" y="268">Shape history</text>
+<text class="t-2" x="48" y="290">what the floor shipped the last</text>
+<text class="t-2" x="48" y="304">times this basket came through</text>
+<path class="s-dim w-2" d="M110 310V340" marker-end="url(#fig-packaging-and-the-fit-engine-a)"/>
+<text class="t-dim t-mono" x="122" y="330">silent</text>
+<rect class="f-surface s-dim dash" x="30" y="344" width="360" height="52" rx="10"/>
+<text class="t-head t-dim" x="48" y="366">Fallback rungs, added later</text>
+<text class="t-dim" x="48" y="386">each stamped and graded apart</text>
+<path class="s-dim w-2 dash" d="M110 396V420" marker-end="url(#fig-packaging-and-the-fit-engine-a)"/>
+<rect class="f-sunken" x="30" y="424" width="360" height="52" rx="10"/>
+<text class="t-head" x="48" y="446">No suggestion</text>
+<text class="t-dim" x="48" y="466">the packer chooses, as before</text>
+</g>
+<g>
+<path class="s-dim w-2" d="M390 77H430M390 177H430M390 277H430M390 370H430M430 77V370"/>
+<path class="s-dim w-2" d="M430 120H486" marker-end="url(#fig-packaging-and-the-fit-engine-a)"/>
+<text class="t-dim t-mono" x="438" y="112">answer</text>
+<rect class="f-surface s-line" x="490" y="82" width="210" height="78" rx="10"/>
+<text class="t-head" x="506" y="106">Pack station</text>
+<text class="t-2" x="506" y="128">suggested box shown first;</text>
+<text class="t-2" x="506" y="146">the packer still picks</text>
+<path class="s-dim w-2" d="M595 160V198" marker-end="url(#fig-packaging-and-the-fit-engine-a)"/>
+<rect class="f-surface s-line" x="490" y="202" width="210" height="78" rx="10"/>
+<text class="t-head" x="506" y="226">Frozen at commit</text>
+<text class="t-2" x="506" y="248">the suggestion and its rung,</text>
+<text class="t-2" x="506" y="266">saved beside the pick</text>
+<path class="s-dim w-2" d="M595 280V318" marker-end="url(#fig-packaging-and-the-fit-engine-a)"/>
+<rect class="f-block" x="490" y="322" width="210" height="78" rx="10"/>
+<text class="t-head t-on" x="506" y="346">Agreement report</text>
+<text class="t-on" x="506" y="368">agreed or overridden,</text>
+<text class="t-on" x="506" y="386">graded per rung</text>
+<text class="t-dim" x="506" y="424">decides which slices</text>
+<text class="t-dim" x="506" y="442">may go live</text>
+</g>
+</svg>

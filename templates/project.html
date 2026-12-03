@@ -11,7 +11,7 @@
           <p class="metric">{{bind .Metric}}</p>
           <figcaption class="source">{{.MetricSource}}</figcaption>
         </figure>{{end}}
-        <p class="ph-go">{{if .Private}}<a class="ph-src" href="mailto:{{$.Owner.Email}}?subject={{.Title}}%20source">Source on request</a>{{else}}<a class="ph-src" href="{{.Repo}}">Source on GitHub</a>{{end}}</p>
+        <p class="ph-go">{{if .Private}}<a class="ph-src" href="mailto:{{$.Owner.Email}}?subject={{.Title}}%20source">Source on request</a>{{else}}<a class="ph-src" href="{{.Repo}}">Source on GitHub</a>{{end}}{{with caseFor .Slug}}<a class="ph-src" href="/cases/{{.Slug}}/">Read the case study</a>{{end}}</p>
       </div>
       {{if .Live}}<div class="ph-fig">
         <section class="demo" id="demo" data-demo="{{.Slug}}" data-ui="{{demoAsset .Slug}}" data-bytes="{{demoBytes .Slug}}"{{with demo .Slug}} data-gz="{{.Gzip}}" data-built="{{.Built}}" data-sha="{{.SHA}}" data-ref="{{.Ref}}"{{end}}{{with demoTour .Slug}} data-tour="{{.}}"{{end}} data-autostart aria-labelledby="demo-title">

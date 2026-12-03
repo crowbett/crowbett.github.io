@@ -57,7 +57,7 @@
 <section id="work" class="work" aria-labelledby="work-h">
   <header class="work-head work-in">
     <h2 id="work-h">Work</h2>
-    <p class="count">{{len .Projects}} projects{{if .LiveCount}}, {{.LiveCount}} with a live demo. <a href="/live/">Run them side by side</a>{{end}}</p>
+    <p class="count">{{len .Projects}} projects{{if .LiveCount}}, {{.LiveCount}} with a live demo. <a href="/live/">Run them side by side</a>{{end}}{{if .Cases}} <a href="/cases/">Read the case studies</a>{{end}}</p>
     <nav class="work-toc" aria-label="Projects by area">{{range .Groups}}
       <div class="toc-g">
         <p class="toc-h"><a href="#g-{{.Key}}">{{.Name}}</a> <span>{{len .Projects}}</span></p>
