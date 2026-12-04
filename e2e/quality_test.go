@@ -337,13 +337,13 @@ func TestSlowConnection(t *testing.T) {
 		}
 		type vitals struct {
 			LCP, CLS, Nav float64
-			El            string
+			El, Shifted   string
 		}
 		v, err := chromedp.Run(ctx, chromedp.Evaluate[vitals](`new Promise((resolve) => {
-			const out = { El: "", LCP: 0, CLS: 0, Nav: performance.getEntriesByType("navigation")[0].responseStart };
+			const out = { El: "", Shifted: "", LCP: 0, CLS: 0, Nav: performance.getEntriesByType("navigation")[0].responseStart };
 			new PerformanceObserver((l) => { for (const e of l.getEntries()) { out.LCP = e.startTime; out.El += "; " + Math.round(e.startTime) + " ms " + (e.element?.outerHTML?.slice(0, 60) ?? "") + (e.url ? " " + new URL(e.url).pathname : ""); } })
 				.observe({ type: "largest-contentful-paint", buffered: true });
-			new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) out.CLS += e.value; })
+			new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) { out.CLS += e.value; for (const src of e.sources ?? []) out.Shifted += "; " + Math.round(e.startTime) + " ms " + (src.node?.outerHTML?.slice(0, 80) ?? "?") + " " + JSON.stringify(src.previousRect) + " -> " + JSON.stringify(src.currentRect); } })
 				.observe({ type: "layout-shift", buffered: true });
 			// Read once the page has loaded and painted its largest element
 			// (a loaded machine can paint after a fixed delay would end), and
@@ -368,7 +368,7 @@ func TestSlowConnection(t *testing.T) {
 			t.Errorf("%s: LCP %.0f ms on a slow link, budget 2500 ms", page, v.LCP)
 		}
 		if v.CLS != 0 {
-			t.Errorf("%s: layout shift %.4f on a slow link, want 0", page, v.CLS)
+			t.Errorf("%s: layout shift %.4f on a slow link, want 0; shifted%s", page, v.CLS, v.Shifted)
 		}
 	}
 }
